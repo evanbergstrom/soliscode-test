@@ -7,6 +7,7 @@ package com.soliscode.test.contract.spliterator;
 
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#getComparator()
-public interface GetComparatorContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface GetComparatorContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that `getComparator()` throws [IllegalStateException] where the spliterator does not report `SORTED`.
     @Test

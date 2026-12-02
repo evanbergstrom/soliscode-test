@@ -7,6 +7,7 @@ package com.soliscode.test.contract.map;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Map#compute
 /// @since 1.0.0
-public interface ComputeContract<M extends Map<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface ComputeContract<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Tests that the [compute][Map#compute] method computes and adds a value if the key is not present.
     ///

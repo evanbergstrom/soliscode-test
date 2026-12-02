@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sequencedcollection;
 import java.util.SequencedCollection;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -28,7 +29,7 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @param <E> the type of elements
 /// @see SequencedCollection#reversed
 /// @since 0.1.6
-public interface ThreadSafeReversedContract<C extends SequencedCollection<E>, E>
+public interface ThreadSafeReversedContract<C extends SequencedCollection<E>, E extends @Nullable Object>
         extends ThreadSafeSequencedCollectionContractSupport<C, E> {
 
     /// Tests that elements added at both ends of reversed views by producers and removed at one end of reversed views

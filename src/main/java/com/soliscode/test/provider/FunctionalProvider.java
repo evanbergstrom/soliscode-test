@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <T> the provided type.
 /// @author evanbergstrom
 /// @since 1.0
-public class FunctionalProvider<T> implements ObjectProvider<T> {
+public class FunctionalProvider<T extends @Nullable Object> implements ObjectProvider<T> {
 
     private final Supplier<T> defaultConstructor;
     private final Function<T, T> copyConstructor;

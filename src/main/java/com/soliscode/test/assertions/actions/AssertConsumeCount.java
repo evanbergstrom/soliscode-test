@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 /// @since 1.0
 /// @see AssertActions
 /// @see java.util.function.Consumer
-public class AssertConsumeCount<T> implements Consumer<T>, CheckableAction {
+public class AssertConsumeCount<T extends @Nullable Object> implements Consumer<T>, CheckableAction {
 
     private final int expected;
     private final AtomicInteger actual = new AtomicInteger(0);
@@ -64,7 +64,7 @@ public class AssertConsumeCount<T> implements Consumer<T>, CheckableAction {
     /// Increments the count of the number of times the consumer has been used.
     /// @param obj the object that is being consumed.
     @Override
-    public void accept(final @Nullable T obj) {
+    public void accept(final T obj) {
         actual.incrementAndGet();
     }
 

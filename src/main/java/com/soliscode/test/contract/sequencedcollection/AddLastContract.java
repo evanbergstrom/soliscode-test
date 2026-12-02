@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sequencedcollection;
 import java.util.List;
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -71,7 +72,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see SequencedCollection#addLast
 /// @since 1.0.0
-public interface AddLastContract<C extends SequencedCollection<E>, E> extends CollectionContractSupport<C, E> {
+public interface AddLastContract<C extends SequencedCollection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [addLast][SequencedCollection#addLast] method successfully adds an element to the back.
     ///

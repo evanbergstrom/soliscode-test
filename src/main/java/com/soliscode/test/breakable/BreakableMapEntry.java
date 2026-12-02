@@ -31,7 +31,8 @@ import com.soliscode.test.methods.MapEntryMethods;
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see Map.Entry
-public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.Entry<K, V> {
+public class BreakableMapEntry<K extends @Nullable Object,
+        V extends @Nullable Object> extends AbstractBreakable implements Map.Entry<K, V> {
 
     /// **Purpose:** `getKey` loses the key.
     ///
@@ -170,6 +171,30 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
     /// **Affected Methods:** [#hashCode()]
     public static final Break MAP_ENTRY_HASH_CODE_IS_STALE_AFTER_SET_VALUE =
             new Break("map entry hashCode is stale after setValue");
+    /// **Purpose:** `equals` is not null safe, where [Map.Entry#equals(Object)]'s formula compares a `null` key or
+    /// value with `==` (#13).
+    ///
+    /// **Effect:** `equals` of an entry throws [NullPointerException] where either entry's key or value is `null`.
+    ///
+    /// **Affected Methods:** [#equals(Object)]
+    public static final Break MAP_ENTRY_EQUALS_IS_NOT_NULL_SAFE =
+            new Break("map entry equals is not null safe");
+    /// **Purpose:** `hashCode` is not null safe, where [Map.Entry#hashCode()]'s formula takes `0` for a `null` key
+    /// or value (#13).
+    ///
+    /// **Effect:** `hashCode()` throws [NullPointerException] where the key or the value is `null`.
+    ///
+    /// **Affected Methods:** [#hashCode()]
+    public static final Break MAP_ENTRY_HASH_CODE_IS_NOT_NULL_SAFE =
+            new Break("map entry hashCode is not null safe");
+    /// **Purpose:** `setValue` treats `null` as no value, where [Map.Entry#setValue(Object)] replaces the value with
+    /// it (#13).
+    ///
+    /// **Effect:** `setValue(null)` returns the old value and changes nothing; another value is set as it should be.
+    ///
+    /// **Affected Methods:** [#setValue(Object)]
+    public static final Break MAP_ENTRY_SET_VALUE_IGNORES_NULL =
+            new Break("map entry setValue ignores null");
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -234,6 +259,7 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
     /// - [#MAP_ENTRY_SET_VALUE_DOES_NOTHING]
     /// - [#MAP_ENTRY_SET_VALUE_DOES_NOT_WRITE_THROUGH]
     /// - [#MAP_ENTRY_SET_VALUE_THROWS_WRONG_EXCEPTION_IF_NOT_SUPPORTED]
+    /// - [#MAP_ENTRY_SET_VALUE_IGNORES_NULL]
     ///
     /// @param value the new value
     /// @return the old value, or the new one if broken
@@ -242,7 +268,8 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
     public @Nullable V setValue(final V value) {
         checkOptionalMethodSupport(MapEntryMethods.MAP_ENTRY_SET_VALUE,
                 MAP_ENTRY_SET_VALUE_THROWS_WRONG_EXCEPTION_IF_NOT_SUPPORTED);
-        if (hasBreak(MAP_ENTRY_SET_VALUE_DOES_NOTHING)) {
+        if (hasBreak(MAP_ENTRY_SET_VALUE_DOES_NOTHING)
+                || (value == null && hasBreak(MAP_ENTRY_SET_VALUE_IGNORES_NULL))) {
             return currentValue();
         }
         if (hasBreak(MAP_ENTRY_SET_VALUE_DOES_NOT_WRITE_THROUGH)) {
@@ -264,6 +291,7 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
     /// - [#MAP_ENTRY_EQUALS_REQUIRES_SAME_CLASS]
     /// - [#MAP_ENTRY_EQUALS_IS_TRUE_FOR_ITS_KEY]
     /// - [#MAP_ENTRY_EQUALS_THROWS_FOR_NON_ENTRY]
+    /// - [#MAP_ENTRY_EQUALS_IS_NOT_NULL_SAFE]
     /// - [#MAP_ENTRY_GET_KEY_RETURNS_NULL], [#MAP_ENTRY_GET_VALUE_RETURNS_NULL],
     ///   [#MAP_ENTRY_SET_VALUE_DOES_NOT_WRITE_THROUGH], through `getKey()` and `getValue()`
     ///
@@ -288,6 +316,12 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
         if (hasBreak(MAP_ENTRY_EQUALS_REQUIRES_SAME_CLASS) && !(o instanceof BreakableMapEntry<?, ?>)) {
             return false;
         }
+        if (hasBreak(MAP_ENTRY_EQUALS_IS_NOT_NULL_SAFE)) {
+            Objects.requireNonNull(getKey(), "key");
+            Objects.requireNonNull(getValue(), "value");
+            Objects.requireNonNull(other.getKey(), "the other entry's key");
+            Objects.requireNonNull(other.getValue(), "the other entry's value");
+        }
         boolean keys = hasBreak(MAP_ENTRY_EQUALS_IGNORES_KEY) || Objects.equals(getKey(), other.getKey());
         boolean values = hasBreak(MAP_ENTRY_EQUALS_IGNORES_VALUE) || Objects.equals(getValue(), other.getValue());
         return keys && values;
@@ -300,6 +334,7 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
     /// - [#MAP_ENTRY_HASH_CODE_IGNORES_VALUE]
     /// - [#MAP_ENTRY_HASH_CODE_IS_OBJECTS_HASH]
     /// - [#MAP_ENTRY_HASH_CODE_IS_STALE_AFTER_SET_VALUE]
+    /// - [#MAP_ENTRY_HASH_CODE_IS_NOT_NULL_SAFE]
     /// - [#MAP_ENTRY_GET_KEY_RETURNS_NULL], [#MAP_ENTRY_GET_VALUE_RETURNS_NULL],
     ///   [#MAP_ENTRY_SET_VALUE_DOES_NOT_WRITE_THROUGH], through `getKey()` and `getValue()`
     ///
@@ -317,6 +352,10 @@ public class BreakableMapEntry<K, V> extends AbstractBreakable implements Map.En
         }
         if (hasBreak(MAP_ENTRY_HASH_CODE_IS_OBJECTS_HASH)) {
             return Objects.hash(getKey(), getValue());
+        }
+        if (hasBreak(MAP_ENTRY_HASH_CODE_IS_NOT_NULL_SAFE)) {
+            return Objects.requireNonNull(getKey(), "key").hashCode()
+                    ^ Objects.requireNonNull(getValue(), "value").hashCode();
         }
         return Objects.hashCode(getKey()) ^ Objects.hashCode(getValue());
     }

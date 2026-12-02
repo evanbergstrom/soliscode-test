@@ -7,6 +7,8 @@ package com.soliscode.test.contract.support;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.CollectionProvider;
 import com.soliscode.test.provider.CollectionProviders;
 
@@ -31,7 +33,8 @@ import com.soliscode.test.provider.CollectionProviders;
 /// @since 1.0
 /// @see CollectionProvider
 /// @see java.util.Collections#synchronizedCollection(Collection)
-public interface WithSynchronizedCollection<E> extends CollectionProviderSupport<Collection<E>, E> {
+public interface WithSynchronizedCollection<E extends @Nullable Object>
+        extends CollectionProviderSupport<Collection<E>, E> {
 
     /// Returns a collection objectProvider for synchronized collection instances.
     ///

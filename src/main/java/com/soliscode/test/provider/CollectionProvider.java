@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 /// Provides instances of collections and other iterable types for use in testing.
 ///
 /// This interface extends `ObjectProvider` to add collection-specific functionality for creating
@@ -70,7 +72,7 @@ import java.util.Collection;
 /// @since 1.0.0
 /// @see ObjectProvider
 /// @see CollectionProviders
-public interface CollectionProvider<I extends Iterable<E>, E> extends ObjectProvider<I> {
+public interface CollectionProvider<I extends Iterable<E>, E extends @Nullable Object> extends ObjectProvider<I> {
 
     /// Returns the element objectProvider used to create elements for collection instances.
     ///

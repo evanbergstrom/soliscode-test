@@ -29,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentMap#replaceAll(BiFunction)
 /// @since 0.1.2
-public interface ReplaceAllContract<M extends ConcurrentMap<K, V>, K, V>
+public interface ReplaceAllContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V> {
 
     /// Tests that `replaceAll(null)` throws `NullPointerException`, on an empty map too.

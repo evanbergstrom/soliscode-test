@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -56,7 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#removeAll
 /// @since 1.0.0
-public interface RemoveAllContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface RemoveAllContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [removeAll][Collection#removeAll] method returns `false` when called on an empty collection.
     ///
@@ -125,7 +127,7 @@ public interface RemoveAllContract<C extends Collection<E>, E> extends Collectio
     default void removeAllWithNullElementHandlesCorrectly() {
         if (supportsMethod(CollectionMethods.REMOVE_ALL)) {
             Collection<E> collection = provider().createInstanceWithUniqueElements();
-            Collection<E> argument = Collections.singleton(null);
+            Collection<@Nullable E> argument = Collections.singleton(null);
             if (permitNulls()) {
                 assertFalse(collection.removeAll(argument));
             } else {

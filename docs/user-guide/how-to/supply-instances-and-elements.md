@@ -70,6 +70,42 @@
 
 4. Run the test class.
 
+### A nullable element type
+
+Since 0.1.8 (#13), the contracts, breakables and providers accept a nullable type argument, such as `@Nullable String`, so a test checked by NullAway, or written in Kotlin, can say that its collection holds nulls. A provider of `String` is not a provider of `@Nullable String`: JSpecify's type arguments are invariant. `Providers.nullable` makes one from it, delegating every method; it makes no `null` itself, and copies `null` as `null`. NullAway does not infer the nullable type arguments of `FunctionalCollectionProvider.from`, so give them:
+
+```java
+import java.util.ArrayList;
+
+import org.jspecify.annotations.Nullable;
+
+import com.soliscode.test.AbstractTest;
+import com.soliscode.test.breakable.BreakableList;
+import com.soliscode.test.contract.list.ListContract;
+import com.soliscode.test.provider.CollectionProvider;
+import com.soliscode.test.provider.FunctionalCollectionProvider;
+import com.soliscode.test.provider.ObjectProvider;
+import com.soliscode.test.provider.Providers;
+
+class NullableElementListTest extends AbstractTest
+        implements ListContract<BreakableList<@Nullable String>, @Nullable String> {
+
+    @Override
+    public ObjectProvider<@Nullable String> elementProvider() {
+        return Providers.nullable(Providers.stringProvider());
+    }
+
+    @Override
+    public CollectionProvider<BreakableList<@Nullable String>, @Nullable String> provider() {
+        return FunctionalCollectionProvider.<BreakableList<@Nullable String>, @Nullable String>from(
+                BreakableList::new, BreakableList::new, elements -> new BreakableList<>(new ArrayList<>(elements)),
+                elementProvider());
+    }
+}
+```
+
+A map's key and value providers are made the same way. The contracts of `BlockingQueue`, `BlockingDeque` and `TransferQueue`, which refuse null elements, and the thread-safety contracts of `ConcurrentMap` keep non-null type parameters.
+
 ## Check that it worked
 
 The contract runs with your elements: `PointListTest` runs the same 139 tests as the `Integer` list of [First steps](../getting-started/first-steps.md).

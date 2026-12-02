@@ -8,6 +8,8 @@ package com.soliscode.test.breakable;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 /// Utility class for creating breakable objects for testing contract classes.
 ///
 /// ## Thread Safety
@@ -26,7 +28,7 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param c the class of the element for the iterable.
     /// @return a builder.
-    public static <E> BreakableIterable.Builder<E> buildIterable(final Class<E> c) {
+    public static <E extends @Nullable Object> BreakableIterable.Builder<E> buildIterable(final Class<E> c) {
         return new BreakableIterable.Builder<>();
     }
 
@@ -35,7 +37,7 @@ public final class Breakables {
     /// @param e the elements to add to the iterable.
     /// @return a builder.
     @SafeVarargs
-    public static <E> BreakableIterable.Builder<E> buildIterable(final E... e) {
+    public static <E extends @Nullable Object> BreakableIterable.Builder<E> buildIterable(final E... e) {
         return new BreakableIterable.Builder<E>()
                 .addElements(e);
     }
@@ -44,7 +46,7 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param c the class of the element for the collection.
     /// @return a builder.
-    public static <E> BreakableCollection.Builder<E> buildCollection(final Class<E> c) {
+    public static <E extends @Nullable Object> BreakableCollection.Builder<E> buildCollection(final Class<E> c) {
         return new BreakableCollection.Builder<>();
     }
 
@@ -53,7 +55,7 @@ public final class Breakables {
     /// @param e the elements to add to the collection.
     /// @return a builder.
     @SafeVarargs
-    public static <E> BreakableCollection.Builder<E> buildCollection(final E... e) {
+    public static <E extends @Nullable Object> BreakableCollection.Builder<E> buildCollection(final E... e) {
         return new BreakableCollection.Builder<E>()
                 .addElements(e);
     }
@@ -63,7 +65,8 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param c the class of the element for the collection.
     /// @return a builder.
-    public static <E> BreakableSequencedCollection.Builder<E> buildSequencedCollection(final Class<E> c) {
+    public static <E extends @Nullable Object> BreakableSequencedCollection.Builder<E> buildSequencedCollection(
+            final Class<E> c) {
         return new BreakableSequencedCollection.Builder<>();
     }
 
@@ -72,7 +75,8 @@ public final class Breakables {
     /// @param e the elements to add to the collection.
     /// @return a builder.
     @SafeVarargs
-    public static <E> BreakableSequencedCollection.Builder<E> buildSequencedCollection(final E... e) {
+    public static <E extends @Nullable Object> BreakableSequencedCollection.Builder<E> buildSequencedCollection(
+            final E... e) {
         return new BreakableSequencedCollection.Builder<E>()
                 .addElements(e);
     }
@@ -81,7 +85,7 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param c the class of the element for the list.
     /// @return a builder.
-    public static <E> BreakableList.Builder<E> buildList(final Class<E> c) {
+    public static <E extends @Nullable Object> BreakableList.Builder<E> buildList(final Class<E> c) {
         return new BreakableList.Builder<>();
     }
 
@@ -90,7 +94,7 @@ public final class Breakables {
     /// @param e the elements to add to the list.
     /// @return a builder.
     @SafeVarargs
-    public static <E> BreakableList.Builder<E> buildList(final E... e) {
+    public static <E extends @Nullable Object> BreakableList.Builder<E> buildList(final E... e) {
         return new BreakableList.Builder<E>()
                 .addElements(e);
     }
@@ -100,7 +104,7 @@ public final class Breakables {
     /// @param e the elements to add to the set.
     /// @return a builder.
     @SafeVarargs
-    public static <E> BreakableSet.Builder<E> buildSet(final E... e) {
+    public static <E extends @Nullable Object> BreakableSet.Builder<E> buildSet(final E... e) {
         return new BreakableSet.Builder<E>()
                 .addElements(e);
     }
@@ -110,7 +114,7 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param i an instance of iterator.
     /// @return an unbroken iterator.
-    public static <E> Iterable<E> ensureUnbroken(final Iterable<E> i) {
+    public static <E extends @Nullable Object> Iterable<E> ensureUnbroken(final Iterable<E> i) {
         if (i instanceof BreakableIterable<E> b) {
             return b.unbroken();
         } else {
@@ -123,7 +127,7 @@ public final class Breakables {
     /// @param <E> the type of the elements.
     /// @param i an instance of collection.
     /// @return an unbroken collection.
-    public static <E> Collection<E> ensureUnbroken(final Collection<E> i) {
+    public static <E extends @Nullable Object> Collection<E> ensureUnbroken(final Collection<E> i) {
         if (i instanceof BreakableCollection<E> b) {
             return b.unbroken();
         } else {

@@ -7,6 +7,7 @@ package com.soliscode.test.contract.future;
 
 import java.util.concurrent.Future;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see Future#isDone()
-public interface IsDoneContract<F extends Future<V>, V> extends FutureContractSupport<F, V> {
+public interface IsDoneContract<F extends Future<V>, V extends @Nullable Object> extends FutureContractSupport<F, V> {
 
     /// Tests that `isDone()` is `false` while the future is pending.
     @Test

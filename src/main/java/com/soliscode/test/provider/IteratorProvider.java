@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 /// Makes the sources an iterator contract tests: each a new source that holds given elements, with the iterators
 /// under test over it.
 ///
@@ -27,7 +29,7 @@ import java.util.List;
 /// @since 0.1.3
 /// @see IteratorProviders
 @FunctionalInterface
-public interface IteratorProvider<I extends Iterator<E>, E> {
+public interface IteratorProvider<I extends Iterator<E>, E extends @Nullable Object> {
 
     /// Returns a new source that holds exactly the given elements, in their order where it is
     /// [ordered][IteratorSource#ordered()].

@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -44,7 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 ///
 /// @see Collection#contains(Object)
 /// @see CollectionContractSupport
-public interface ContainsContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface ContainsContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
 
     /// Verifies the behavior of the [Collection#contains(Object)] method when invoked on an empty collection.
@@ -148,11 +150,14 @@ public interface ContainsContract<C extends Collection<E>, E> extends Collection
     /// @see CollectionMethods#CONTAINS
     @DisplayName("contains(Object) works for a collection with null elements")
     @Test
+    // NullAway: passes a list holding null to the provider on purpose, where permitNulls() says the collection
+    // permits one.
+    @SuppressWarnings("NullAway")
     default void containsWithNullValueReturnsTrue() {
         if (supportsMethod(CollectionMethods.CONTAINS)) {
             if (permitNulls()) {
                 List<E> values = elementProvider().createUniqueInstances(2);
-                List<E> elements = CollectionTestUtils.listOf(values.get(0), null, values.get(1));
+                List<@Nullable E> elements = CollectionTestUtils.listOf(values.get(0), null, values.get(1));
                 Collection<E> collection = provider().createInstance(elements);
 
                 for (final E e : values) {

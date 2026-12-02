@@ -19,6 +19,8 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.IntSupplier;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.MethodStatus;
 import com.soliscode.test.contract.support.CollectionProviderSupport;
@@ -290,7 +292,8 @@ import com.soliscode.test.util.UnbrokenView;
 /// @author evanbergstrom
 /// @param <E> The elements type for the `Iterable`.
 /// @since 1.0
-public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implements UnbrokenView<E> {
+public class BreakableIterable<E extends @Nullable Object> extends BreakableObject<Iterable<E>>
+        implements UnbrokenView<E> {
 
     /// The method `forEach` does not call the action on any of the elements.
     /// **Affected Methods:** [forEach(Consumer)][#forEach(Consumer)]
@@ -492,7 +495,7 @@ public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implement
     /// @author evanbergstrom
     // CHECKSTYLE:OFF: VisibilityModifier
     protected abstract static class AbstractBuilder<B extends AbstractBuilder<B, C, E>,
-            C extends BreakableIterable<E>, E> extends AbstractBreakableBuilder<B, C>
+            C extends BreakableIterable<E>, E extends @Nullable Object> extends AbstractBreakableBuilder<B, C>
             implements BreakableCollectionBuilder<C, E> {
 
         /// The collection of elements that will be used to create the breakable iterable.
@@ -585,7 +588,8 @@ public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implement
     /// @param <E> The type of the elements.
     /// @author evanbergstrom
     /// @since 1.0
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableIterable<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableIterable<E>, E> {
 
         /// Creates a builder for `BreakableIterator`.
         public Builder() {
@@ -632,7 +636,7 @@ public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implement
     /// @param <E> the element type
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableIterable<E>, E> iterableProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableIterable<E>, E> iterableProvider(
             final ObjectProvider<E> elementProvider) {
         return iterableProvider(new Builder<>(), elementProvider);
     }
@@ -643,7 +647,7 @@ public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implement
     /// @param builder the builder that configures each instance; it is copied, so later changes to it are not seen
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableIterable<E>, E> iterableProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableIterable<E>, E> iterableProvider(
             final Builder<E> builder,
             final ObjectProvider<E> elementProvider) {
         return BreakableBuilder.collectionProvider(builder.copy(), elementProvider);
@@ -652,7 +656,8 @@ public class BreakableIterable<E> extends BreakableObject<Iterable<E>> implement
     /// Mixin interface that adds an implementation of the `objectProvider()` method that provides instances of
     /// `BreakableIterable` that do not have any breaks applied.
     /// @param <E> element type
-    public interface WithProvider<E> extends CollectionProviderSupport<BreakableIterable<E>, E>  {
+    public interface WithProvider<E extends @Nullable Object>
+            extends CollectionProviderSupport<BreakableIterable<E>, E>  {
         /// Provides a collection objectProvider for BreakableIterable instances.
         /// @return a collection objectProvider for breakable iterables
         @Override

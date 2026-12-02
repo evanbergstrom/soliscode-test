@@ -346,7 +346,8 @@ public final class Assertions {
     /// @param <T> The type that is not expected.
     /// @throws org.opentest4j.AssertionFailedError if the object is an instance of the expected type.
     /// @since 1.0.0
-    public static <T> void assertNotInstanceOf(final Class<T> expectedType, final Object actual) {
+    public static <T extends @Nullable Object> void assertNotInstanceOf(final Class<T> expectedType,
+            final Object actual) {
         AssertNotInstanceOf.assertNotInstanceOf(expectedType, actual);
     }
 
@@ -358,8 +359,9 @@ public final class Assertions {
     /// @param <T> The type that is not expected.
     /// @throws org.opentest4j.AssertionFailedError if the object is an instance of the expected type.
     /// @since 1.0.0
-    public static <T> void assertNotInstanceOf(final Class<T> expectedType, final Object actual,
-                                               final @Nullable String message) {
+    public static <T extends @Nullable Object> void assertNotInstanceOf(final Class<T> expectedType,
+            final Object actual,
+            final @Nullable String message) {
         AssertNotInstanceOf.assertNotInstanceOf(expectedType, actual, message);
     }
 
@@ -371,8 +373,9 @@ public final class Assertions {
     /// @param <T> The type that is not expected.
     /// @throws org.opentest4j.AssertionFailedError if the object is an instance of the expected type.
     /// @since 1.0.0
-    public static <T> void assertNotInstanceOf(final Class<T> expectedType, final Object actual,
-                                               final @Nullable Supplier<String> messageSupplier) {
+    public static <T extends @Nullable Object> void assertNotInstanceOf(final Class<T> expectedType,
+            final Object actual,
+            final @Nullable Supplier<String> messageSupplier) {
         AssertNotInstanceOf.assertNotInstanceOf(expectedType, actual, messageSupplier);
     }
 

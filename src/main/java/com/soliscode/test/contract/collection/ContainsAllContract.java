@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -60,7 +61,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#containsAll
 /// @since 1.0.0
-public interface ContainsAllContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface ContainsAllContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [containsAll][Collection#containsAll] method works for an empty collection.
     ///
@@ -124,10 +126,13 @@ public interface ContainsAllContract<C extends Collection<E>, E> extends Collect
     /// @since 1.0.0
     @DisplayName("containsAll(Collection) works for a collection with null elements")
     @Test
+    // NullAway: passes a list holding null to the provider on purpose, where permitNulls() says the collection
+    // permits one.
+    @SuppressWarnings("NullAway")
     default void containsAllWithNullElementsReturnsTrue() {
         if (permitNulls() && supportsMethod(CollectionMethods.CONTAINS_ALL)) {
             List<E> values = elementProvider().createUniqueInstances(2);
-            List<E> elements = CollectionTestUtils.listOf(values.get(0), null, values.get(1));
+            List<@Nullable E> elements = CollectionTestUtils.listOf(values.get(0), null, values.get(1));
             Collection<E> collection = provider().createInstance(elements);
             assertTrue(collection.containsAll(unmodifiableCollection(values)));
             //noinspection RedundantCollectionOperation

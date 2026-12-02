@@ -8,6 +8,7 @@ package com.soliscode.test.contract.list;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @since 1.0
 /// @see List#replaceAll(UnaryOperator)
 /// @see ListContract
-public interface ReplaceAllContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface ReplaceAllContract<L extends List<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<L, E> {
 
     /// Tests that [replaceAll(UnaryOperator)][List#replaceAll(UnaryOperator)] replaces every element, the first and
     /// last included, with the operator's result.

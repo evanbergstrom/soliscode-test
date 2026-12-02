@@ -5,6 +5,7 @@
 
 package com.soliscode.test.breakable;
 
+import org.jspecify.annotations.Nullable;
 
 /// A builder for breakable iterables and collections.
 ///
@@ -14,7 +15,7 @@ package com.soliscode.test.breakable;
 /// @param <C> the type of breakable object built
 /// @param <E> the type of elements
 /// @since 1.0.0
-public interface BreakableCollectionBuilder<C extends Breakable, E>
+public interface BreakableCollectionBuilder<C extends Breakable, E extends @Nullable Object>
         extends BreakableBuilder<C> {
 
     /// Builds a breakable object that holds the builder's elements and then those of `i`.

@@ -51,6 +51,7 @@ The rest are in [java-conventions.md](../../design/reference/java-conventions.md
 
 - Every package is `@NullMarked` in its `package-info.java`, so everything is non-null unless it is marked `@Nullable` (`org.jspecify.annotations.Nullable`). There is no `@NonNull`.
 - `@Nullable` is a type annotation, so it sits next to the type: `Map.@Nullable Entry<K, V>`, and `T @Nullable []` for a nullable array.
+- A new type parameter for an element, key, value or result is declared `extends @Nullable Object`, so that callers can use a nullable type argument; one for the object under test, or for a contract of an interface that refuses nulls, stays non-null. Write `@Nullable E` only where `null` is possible even for a non-null `E`: an absent result, a break's `null`, an unset field. No gate checks this; the rules are in [java-conventions.md](../../design/reference/java-conventions.md#nullness), "Nullness" (#13).
 - An argument that must not be null is checked with `Objects.requireNonNull` at the start of the method.
 
 ### Errors and validation

@@ -29,8 +29,8 @@ import org.junit.jupiter.api.function.ThrowingConsumer;
 /// @param <C>              the type of the resource
 /// @since 0.1.3
 /// @see AutoCloseableProvider
-public record ResourceUse<C>(String name, ThrowingConsumer<? super C> action,
-                             @Nullable Class<? extends Throwable> thrownOnceClosed) {
+public record ResourceUse<C extends @Nullable Object>(String name, ThrowingConsumer<? super C> action,
+                                                      @Nullable Class<? extends Throwable> thrownOnceClosed) {
 
     /// Creates a use.
     ///
@@ -52,8 +52,9 @@ public record ResourceUse<C>(String name, ThrowingConsumer<? super C> action,
     /// @param <C>    the type of the resource
     /// @return the use
     /// @throws NullPointerException if an argument is null
-    public static <C> ResourceUse<C> throwsOnceClosed(final String name, final Class<? extends Throwable> type,
-                                                      final ThrowingConsumer<? super C> action) {
+    public static <C extends @Nullable Object> ResourceUse<C> throwsOnceClosed(final String name,
+            final Class<? extends Throwable> type,
+            final ThrowingConsumer<? super C> action) {
         return new ResourceUse<>(name, action, Objects.requireNonNull(type, "type"));
     }
 
@@ -64,7 +65,8 @@ public record ResourceUse<C>(String name, ThrowingConsumer<? super C> action,
     /// @param <C>    the type of the resource
     /// @return the use
     /// @throws NullPointerException if an argument is null
-    public static <C> ResourceUse<C> worksOnceClosed(final String name, final ThrowingConsumer<? super C> action) {
+    public static <C extends @Nullable Object> ResourceUse<C> worksOnceClosed(final String name,
+            final ThrowingConsumer<? super C> action) {
         return new ResourceUse<>(name, action, null);
     }
 

@@ -7,6 +7,8 @@ package com.soliscode.test.contract.deque;
 
 import java.util.Deque;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.queue.QueueContract;
 import com.soliscode.test.contract.sequencedcollection.SequencedCollectionContract;
 import com.soliscode.test.methods.DequeMethods;
@@ -18,7 +20,8 @@ import com.soliscode.test.methods.DequeMethods;
 /// @param <D> The deque type being tested.
 /// @author evanbergstrom
 /// @since 1.0
-public interface DequeContract<D extends Deque<E>, E> extends QueueContract<D, E>, SequencedCollectionContract<D, E>,
+public interface DequeContract<D extends Deque<E>, E extends @Nullable Object>
+        extends QueueContract<D, E>, SequencedCollectionContract<D, E>,
         OfferFirstContract<D, E>,
         OfferLastContract<D, E>,
         PollFirstContract<D, E>,

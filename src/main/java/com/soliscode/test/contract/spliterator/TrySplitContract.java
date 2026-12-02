@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -35,7 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#trySplit()
-public interface TrySplitContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface TrySplitContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that, split until no part splits, the parts cover each element once: prefix first, in order, where the
     /// source documents `ORDERED`.

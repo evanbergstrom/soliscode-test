@@ -11,6 +11,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see Future#get(long, TimeUnit)
-public interface TimedGetContract<F extends Future<V>, V> extends FutureContractSupport<F, V> {
+public interface TimedGetContract<F extends Future<V>, V extends @Nullable Object> extends FutureContractSupport<F, V> {
 
     /// Tests that the timed `get`, with a zero timeout, gives the outcome of a done future: its value once
     /// succeeded, [ExecutionException] with the failure as its cause once failed, and [CancellationException] once

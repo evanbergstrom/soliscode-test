@@ -7,6 +7,8 @@ package com.soliscode.test.contract.sequencedcollection;
 
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Contract for the thread safety of a `SequencedCollection`**
 ///
 /// [SequencedCollection] says nothing about threads; this contract is for a class that documents itself as thread
@@ -50,7 +52,7 @@ import java.util.SequencedCollection;
 /// @param <E> the type of elements
 /// @see SequencedCollection
 /// @since 0.1.6
-public interface ThreadSafeSequencedCollectionContract<C extends SequencedCollection<E>, E>
+public interface ThreadSafeSequencedCollectionContract<C extends SequencedCollection<E>, E extends @Nullable Object>
         extends SequencedCollectionContract<C, E>,
         ThreadSafeAddRemoveFirstLastContract<C, E>,
         ThreadSafeGetFirstLastContract<C, E>,

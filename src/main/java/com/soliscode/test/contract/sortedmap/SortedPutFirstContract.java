@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sortedmap;
 import java.util.SequencedMap;
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see SequencedMap#putFirst
 /// @since 1.0.0
-public interface SortedPutFirstContract<M extends SortedMap<K, V>, K, V> extends PutFirstContract<M, K, V> {
+public interface SortedPutFirstContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends PutFirstContract<M, K, V> {
 
     /// Tests that the [putFirst][SequencedMap#putFirst] method throws
     /// [UnsupportedOperationException] when adding a new entry.

@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -52,7 +53,7 @@ import static com.soliscode.test.assertions.collection.CollectionAssertions.asse
 /// @author evanbergstrom
 /// @see Collection#clear
 /// @since 1.0.0
-public interface ThreadSafeClearContract<C extends Collection<E>, E>
+public interface ThreadSafeClearContract<C extends Collection<E>, E extends @Nullable Object>
         extends ThreadSafeCollectionContractSupport<C, E> {
 
     /// How many elements ({@value}) the clear-under-contention test puts back before each clear.

@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.concurrent.ConcurrentNavigableMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentNavigableMap#tailMap(Object, boolean)
 /// @since 0.1.2
-public interface TailMapTwoArgContract<M extends ConcurrentNavigableMap<K, V>, K, V>
+public interface TailMapTwoArgContract<M extends ConcurrentNavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentNavigableMapContractSupport<M, K, V> {
 
     /// Tests that `tailMap(first, true)` is backed by the map, both ways.

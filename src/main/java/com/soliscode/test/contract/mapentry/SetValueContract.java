@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +18,7 @@ import com.soliscode.test.methods.MapEntryMethods;
 import com.soliscode.test.provider.MapEntrySource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -33,7 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 ///
 /// It reads the Javadoc more loosely in three places. Its [ClassCastException], [NullPointerException] and
 /// [IllegalArgumentException] come from the backing map's refusal of the value, which a contract that knows only the
-/// entry cannot provoke, and no contract tests them yet; values are not null until #13. An unsupported `setValue` is
+/// entry cannot provoke, and no contract tests them yet; `setValue(null)` is tested where the entry permits a `null`
+/// value (`permitNullValues()`, #13), and its refusal is not. An unsupported `setValue` is
 /// checked only for the exception, as [com.soliscode.test.contract.iterator.RemoveContract] does for `Iterator`. And
 /// it does not call `setValue` after the mapping is removed from the backing map, where it "may" throw
 /// [IllegalStateException].
@@ -43,7 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see Map.Entry#setValue(Object)
-public interface SetValueContract<T extends Map.Entry<K, V>, K, V> extends MapEntryContractSupport<T, K, V> {
+public interface SetValueContract<T extends Map.Entry<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapEntryContractSupport<T, K, V> {
 
     /// Tests that `setValue` returns the value the entry held before.
     @Test
@@ -103,6 +107,31 @@ public interface SetValueContract<T extends Map.Entry<K, V>, K, V> extends MapEn
         Optional<V> after = source.backingValue();
         assertTrue(after.isPresent(), "the map no longer holds the key after setValue");
         assertEquals(values.get(1), after.get(), "the map's value after setValue");
+    }
+
+    /// Tests that `setValue(null)` replaces the value with `null` and returns the old one, that the next `setValue`
+    /// returns `null`, and that where a map is behind the entry, the `null` is written through: the map no longer
+    /// holds a value for the key ([MapEntrySource#backingValue()] is empty). Run where `setValue` is supported and the
+    /// entry permits a `null` value.
+    @Test
+    @DisplayName("setValue(null) replaces the value with null and writes it through")
+    // NullAway: passes a null value to setValue on purpose, where permitNullValues() says the entry permits one.
+    @SuppressWarnings("NullAway")
+    default void setValueWithNullReplacesValue() {
+        if (!supportsMethod(MapEntryMethods.MAP_ENTRY_SET_VALUE) || !permitNullValues()) {
+            return;
+        }
+        List<V> values = uniqueValues(2);
+        MapEntrySource<T, K, V> source = sourceOf(uniqueKeys(1).getFirst(), values.get(0));
+        boolean backed = source.backingValue().isPresent();
+        T entry = source.entry();
+        assertEquals(values.get(0), entry.setValue(null), "setValue(null) returns the old value");
+        assertNull(entry.getValue(), "getValue() after setValue(null)");
+        if (backed) {
+            assertTrue(source.backingValue().isEmpty(), "the map still holds a value after setValue(null)");
+        }
+        assertNull(entry.setValue(values.get(1)), "the setValue after setValue(null) returns null");
+        assertEquals(values.get(1), entry.getValue(), "getValue() after the second setValue");
     }
 
     /// Tests that an unsupported `setValue` throws [UnsupportedOperationException].

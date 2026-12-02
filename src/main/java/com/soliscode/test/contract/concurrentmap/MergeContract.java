@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentMap#merge(Object, Object, BiFunction)
 /// @since 0.1.2
-public interface MergeContract<M extends ConcurrentMap<K, V>, K, V>
+public interface MergeContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object, V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V> {
 
     /// Tests that `merge(null, v, f)` throws `NullPointerException`, where null keys are refused.

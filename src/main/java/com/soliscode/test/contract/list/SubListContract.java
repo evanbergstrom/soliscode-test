@@ -7,6 +7,7 @@ package com.soliscode.test.contract.list;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @since 1.0
 /// @see List#subList(int, int)
 /// @see ListContract
-public interface SubListContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface SubListContract<L extends List<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<L, E> {
 
     /// Tests that [subList(int, int)][List#subList(int, int)] returns the elements from the first index, included,
     /// to the second, excluded.

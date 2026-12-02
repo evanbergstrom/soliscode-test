@@ -7,6 +7,7 @@ package com.soliscode.test.contract.map;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -49,7 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Map#size
 /// @since 1.0.0
-public interface SizeContract<M extends Map<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface SizeContract<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Tests that the [size][Map#size] method returns 0 for an empty map.
     ///

@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <T> the type it compares
 /// @since 0.1.4
 /// @see Comparator
-public class BreakableComparator<T> extends AbstractBreakable implements Comparator<T> {
+public class BreakableComparator<T extends @Nullable Object> extends AbstractBreakable implements Comparator<T> {
 
     /// **Purpose:** `compare` reverses the order.
     ///
@@ -412,8 +412,8 @@ public class BreakableComparator<T> extends AbstractBreakable implements Compara
     /// @return the lexicographic comparator
     /// @throws NullPointerException if an argument is null
     @Override
-    public <U> Comparator<T> thenComparing(final Function<? super T, ? extends U> keyExtractor,
-                                           final Comparator<? super U> keyComparator) {
+    public <U extends @Nullable Object> Comparator<T> thenComparing(final Function<? super T, ? extends U> keyExtractor,
+                                                                    final Comparator<? super U> keyComparator) {
         Objects.requireNonNull(keyExtractor);
         Objects.requireNonNull(keyComparator);
         if (hasBreak(THEN_COMPARING_REVERSES_THE_KEY_COMPARATOR)) {

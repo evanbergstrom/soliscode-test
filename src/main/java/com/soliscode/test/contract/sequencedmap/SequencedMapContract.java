@@ -7,6 +7,8 @@ package com.soliscode.test.contract.sequencedmap;
 
 import java.util.SequencedMap;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.map.MapContract;
 
@@ -39,7 +41,8 @@ import com.soliscode.test.contract.map.MapContract;
 /// @see SequencedMap
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface SequencedMapContract<M extends SequencedMap<K, V>, K, V> extends MapContract<M, K, V>,
+public interface SequencedMapContract<M extends SequencedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContract<M, K, V>,
         PutFirstContract<M, K, V>,
         PutLastContract<M, K, V>,
         ReversedContract<M, K, V>,

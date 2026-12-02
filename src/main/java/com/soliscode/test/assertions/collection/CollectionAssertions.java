@@ -175,7 +175,7 @@ public final class CollectionAssertions {
     /// @param actual   the iterable to test for containing all expected elements
     /// @throws org.opentest4j.AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual) {
         AssertContainsAll.assertContainsAll(expected, actual);
     }
 
@@ -189,7 +189,7 @@ public final class CollectionAssertions {
     /// @param actual   the array to test for containing all expected elements
     /// @throws org.opentest4j.AssertionFailedError if the actual array does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual) {
         AssertContainsAll.assertContainsAll(expected, actual);
     }
 
@@ -217,8 +217,8 @@ public final class CollectionAssertions {
     /// @param message  the custom message to include in the failure exception
     /// @throws org.opentest4j.AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual,
-                                            final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual,
+                                                                      final @Nullable String message) {
         AssertContainsAll.assertContainsAll(expected, actual, message);
     }
 
@@ -233,8 +233,8 @@ public final class CollectionAssertions {
     /// @param message  the custom message to include in the failure exception
     /// @throws org.opentest4j.AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual,
-                                         final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual,
+                                                                      final @Nullable String message) {
         AssertContainsAll.assertContainsAll(expected, actual, message);
     }
 
@@ -263,8 +263,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier the supplier to generate a custom failure message
     /// @throws org.opentest4j.AssertionFailedError if the actual array does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual,
-                                         final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual,
+            final @Nullable Supplier<String> messageSupplier) {
         AssertContainsAll.assertContainsAll(expected, actual, messageSupplier);
     }
 
@@ -280,8 +280,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier the supplier to generate a custom failure message
     /// @throws org.opentest4j.AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual,
-                                         final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual,
+            final @Nullable Supplier<String> messageSupplier) {
         AssertContainsAll.assertContainsAll(expected, actual, messageSupplier);
     }
 
@@ -304,7 +304,7 @@ public final class CollectionAssertions {
     /// @param actual    The iterable that should contain the elements.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the iterable arguments is null.
-    public static <E> void assertEquals(final E[] expected, final Iterable<?> actual) {
+    public static <E extends @Nullable Object> void assertEquals(final E[] expected, final Iterable<?> actual) {
         AssertEquals.assertEquals(expected, actual);
     }
 
@@ -316,7 +316,7 @@ public final class CollectionAssertions {
     /// @param actual    The array that should contain the elements.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEquals(final Iterable<?> expected, final E[] actual) {
+    public static <E extends @Nullable Object> void assertEquals(final Iterable<?> expected, final E[] actual) {
         AssertEquals.assertEquals(expected, actual);
     }
 
@@ -329,8 +329,8 @@ public final class CollectionAssertions {
     /// @param message   The message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEquals(final Iterable<?> expected, final E[] actual,
-                                        final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEquals(final Iterable<?> expected, final E[] actual,
+                                                                 final @Nullable String message) {
         AssertEquals.assertEquals(expected, actual, message);
     }
 
@@ -343,8 +343,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEquals(final Iterable<?> expected, final E[] actual,
-                                        final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertEquals(final Iterable<?> expected, final E[] actual,
+                                                                 final @Nullable Supplier<String> messageSupplier) {
         AssertEquals.assertEquals(expected, actual, messageSupplier);
     }
 
@@ -370,8 +370,8 @@ public final class CollectionAssertions {
     /// @param message   The message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the iterable arguments is `null`.
-    public static <E> void assertEquals(final E[] expected, final Iterable<?> actual,
-                                        final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEquals(final E[] expected, final Iterable<?> actual,
+                                                                 final @Nullable String message) {
         AssertEquals.assertEquals(expected, actual, message);
     }
 
@@ -397,8 +397,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the arguments is null.
-    public static <E> void assertEquals(final E[] expected, final Iterable<?> actual,
-                                        final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertEquals(final E[] expected, final Iterable<?> actual,
+                                                                 final @Nullable Supplier<String> messageSupplier) {
         AssertEquals.assertEquals(expected, actual, messageSupplier);
     }
 
@@ -421,7 +421,8 @@ public final class CollectionAssertions {
     /// @param actual    The iterable that should contain the elements.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the iterable arguments is null.
-    public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected,
+            final Iterable<?> actual) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual);
     }
 
@@ -433,7 +434,8 @@ public final class CollectionAssertions {
     /// @param actual    The array that should contain the elements.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected,
+            final E[] actual) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual);
     }
 
@@ -446,8 +448,8 @@ public final class CollectionAssertions {
     /// @param message   The message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
-                                                  final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
+                                                                           final @Nullable String message) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual, message);
     }
 
@@ -460,8 +462,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
-                                        final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
+            final @Nullable Supplier<String> messageSupplier) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual, messageSupplier);
     }
 
@@ -487,8 +489,8 @@ public final class CollectionAssertions {
     /// @param message   The message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the iterable arguments is `null`.
-    public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
-                                                  final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
+                                                                           final @Nullable String message) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual, message);
     }
 
@@ -514,8 +516,8 @@ public final class CollectionAssertions {
     /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
     /// @throws org.opentest4j.AssertionFailedError if the iterable does not contain all the elements or if either of
     ///      the arguments is null.
-    public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
-                                        final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
+            final @Nullable Supplier<String> messageSupplier) {
         AssertEqualsByIdentity.assertEqualsByIdentity(expected, actual, messageSupplier);
     }
 

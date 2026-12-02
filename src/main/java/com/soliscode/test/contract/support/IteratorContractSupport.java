@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 
 import com.soliscode.test.SupportedMethods;
@@ -25,7 +26,7 @@ import com.soliscode.test.provider.IteratorSource;
 /// @param <I> the type of the iterator under test
 /// @param <E> the element type
 /// @since 0.1.3
-public interface IteratorContractSupport<I extends Iterator<E>, E>
+public interface IteratorContractSupport<I extends Iterator<E>, E extends @Nullable Object>
         extends IteratorProviderSupport<I, E>, ElementProviderSupport<E>, SupportedMethods {
 
     /// The number of elements ({@value}) a test's source holds, unless it says otherwise.
@@ -94,7 +95,7 @@ public interface IteratorContractSupport<I extends Iterator<E>, E>
         assertSameElements(expected, source.elements(), source, "the source's elements");
     }
 
-    private static <T> Map<T, Integer> counts(final List<T> elements) {
+    private static <T extends @Nullable Object> Map<T, Integer> counts(final List<T> elements) {
         Map<T, Integer> counts = new HashMap<>();
         for (final T e : elements) {
             counts.merge(e, 1, Integer::sum);

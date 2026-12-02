@@ -68,11 +68,9 @@ Built by #69: the performance test library, `com.soliscode.test.performance` (ar
 
 Built by #8 and #51: the `preventNulls` wrappers refuse `null` through their bulk methods, and the `List` wrapper through its queries, list iterators, sub-lists and `replaceAll`.
 
-Built by #9: the `com.soliscode` coordinates and packages, the shared parent, JSpecify nullness in every package, ErrorProne and NullAway. Built by #10: Checkstyle passes on main and test code, every test method has a plain camelCase name and a `@DisplayName`, and the coverage check passes.
+Built by #9: the `com.soliscode` coordinates and packages, the shared parent, JSpecify nullness in every package, ErrorProne and NullAway. Built by #13: breakables, contracts, providers and assertions typed with nullable elements, keys and values. Built by #10: Checkstyle passes on main and test code, every test method has a plain camelCase name and a `@DisplayName`, and the coverage check passes.
 
 ### 4.2 Designed
-- Breakables and contracts typed with nullable elements (#13).
-
 Contracts for the interfaces chosen under goal 2 (the user's decision, 2026-11-08, #29), each with a task:
 - The type the collection interfaces return that has none: `Stream` (#50).
 - Other interfaces, in order of how commonly classes implement them: `Collector` (#47), `Appendable` (#48).

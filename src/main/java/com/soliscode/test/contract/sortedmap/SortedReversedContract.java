@@ -7,6 +7,7 @@ package com.soliscode.test.contract.sortedmap;
 
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see java.util.SequencedMap#reversed
 /// @since 1.0.0
-public interface SortedReversedContract<M extends SortedMap<K, V>, K, V> extends ReversedContract<M, K, V> {
+public interface SortedReversedContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends ReversedContract<M, K, V> {
 
     /// Tests that the [reversed][java.util.SequencedMap#reversed] method returns a reversed view.
     ///

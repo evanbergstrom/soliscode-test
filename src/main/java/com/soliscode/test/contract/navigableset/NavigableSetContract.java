@@ -7,6 +7,8 @@ package com.soliscode.test.contract.navigableset;
 
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.sortedset.SortedSetContract;
 
@@ -64,7 +66,8 @@ import com.soliscode.test.contract.sortedset.SortedSetContract;
 /// @param <E> the element type being tested
 /// @see NavigableSet
 /// @since 0.1.2
-public interface NavigableSetContract<S extends NavigableSet<E>, E> extends SortedSetContract<S, E>,
+public interface NavigableSetContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContract<S, E>,
         LowerContract<S, E>,
         FloorContract<S, E>,
         CeilingContract<S, E>,

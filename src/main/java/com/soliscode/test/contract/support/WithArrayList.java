@@ -7,6 +7,8 @@ package com.soliscode.test.contract.support;
 
 import java.util.ArrayList;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.CollectionProvider;
 import com.soliscode.test.provider.CollectionProviders;
 
@@ -20,7 +22,7 @@ import com.soliscode.test.provider.CollectionProviders;
 /// @since 1.0
 /// @see CollectionProvider
 /// @see ArrayList
-public interface WithArrayList<E> extends CollectionProviderSupport<ArrayList<E>, E> {
+public interface WithArrayList<E extends @Nullable Object> extends CollectionProviderSupport<ArrayList<E>, E> {
 
     // Returns a collection objectProvider that can be used to create instances of [ArrayList].
     /// @return an `ArrayList` collection objectProvider.

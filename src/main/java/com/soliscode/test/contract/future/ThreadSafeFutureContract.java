@@ -7,6 +7,8 @@ package com.soliscode.test.contract.future;
 
 import java.util.concurrent.Future;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Contract for the thread safety of a `Future`**
 ///
 /// It extends [FutureContract] with the tests of what [Future]'s Javadoc says holds under concurrent use: that a
@@ -33,6 +35,6 @@ import java.util.concurrent.Future;
 /// @param <V> the type of its result
 /// @see Future
 /// @since 0.1.4
-public interface ThreadSafeFutureContract<F extends Future<V>, V> extends FutureContract<F, V>,
+public interface ThreadSafeFutureContract<F extends Future<V>, V extends @Nullable Object> extends FutureContract<F, V>,
         ThreadSafeGetContract<F, V>, ThreadSafeCancelContract<F, V> {
 }

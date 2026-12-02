@@ -8,6 +8,7 @@ package com.soliscode.test.contract.list;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @since 1.0
 /// @see List#add(int, Object)
 /// @see ListContract
-public interface AddAtPositionContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface AddAtPositionContract<L extends List<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<L, E> {
 
     /// Tests that [add(int, Object)][List#add(int, Object)] inserts the element at the index, at the start, the
     /// middle and the end, and shifts the later elements up.

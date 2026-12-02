@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 /// Makes what a [com.soliscode.test.contract.comparator.ComparatorContract] tests: the comparator under test, and
 /// samples in tiers in its order.
 ///
@@ -35,7 +37,7 @@ import java.util.List;
 /// @param <T> the type of the samples
 /// @since 0.1.4
 /// @see ComparatorProviders
-public interface ComparatorProvider<T> {
+public interface ComparatorProvider<T extends @Nullable Object> {
 
     /// Returns the comparator under test.
     ///

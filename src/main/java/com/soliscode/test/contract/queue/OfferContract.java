@@ -8,6 +8,7 @@ package com.soliscode.test.contract.queue;
 import java.util.List;
 import java.util.Queue;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -54,7 +55,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Queue#offer
 /// @since 1.0.0
-public interface OfferContract<Q extends Queue<E>, E> extends CollectionContractSupport<Q, E> {
+public interface OfferContract<Q extends Queue<E>, E extends @Nullable Object> extends CollectionContractSupport<Q, E> {
 
     /// Tests that the [offer][Queue#offer] method successfully adds an element to the queue.
     ///

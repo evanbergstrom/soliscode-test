@@ -23,7 +23,7 @@ final class SampleTiers {
     /// @param kind  the kind of provider, for the message: `"comparable"` or `"comparator"`
     /// @param <T> the type of the samples
     /// @return the tiers, lowest first
-    static <T> List<List<T>> checked(final @Nullable List<List<T>> tiers, final String kind) {
+    static <T extends @Nullable Object> List<List<T>> checked(final @Nullable List<List<T>> tiers, final String kind) {
         if (tiers == null || tiers.isEmpty()) {
             throw new AssertionFailedError("the " + kind + " provider is at fault: it gave no tiers of samples");
         }

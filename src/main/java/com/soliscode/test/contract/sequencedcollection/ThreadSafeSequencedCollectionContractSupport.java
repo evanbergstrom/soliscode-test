@@ -16,6 +16,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.collection.ThreadSafeCollectionContractSupport;
 import com.soliscode.test.safety.ContentionCoordinator;
 
@@ -28,7 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 /// @param <C> the type of collection
 /// @param <E> the type of elements
 /// @since 0.1.6
-public interface ThreadSafeSequencedCollectionContractSupport<C extends SequencedCollection<E>, E>
+public interface ThreadSafeSequencedCollectionContractSupport<C extends SequencedCollection<E>,
+        E extends @Nullable Object>
         extends ThreadSafeCollectionContractSupport<C, E> {
 
     /// The number of threads in each role of a sequenced thread-safety test.
@@ -93,7 +96,7 @@ public interface ThreadSafeSequencedCollectionContractSupport<C extends Sequence
         }
     }
 
-    private static <E> Map<E, Integer> counts(final Iterable<E> elements) {
+    private static <E extends @Nullable Object> Map<E, Integer> counts(final Iterable<E> elements) {
         Map<E, Integer> counts = new HashMap<>();
         for (final E e : elements) {
             counts.merge(e, 1, Integer::sum);

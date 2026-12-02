@@ -294,7 +294,8 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @since 1.0.0
 /// @see BreakableCollection
 /// @see java.util.SequencedCollection
-public class BreakableSequencedCollection<E> extends BreakableCollection<E> implements SequencedCollection<E> {
+public class BreakableSequencedCollection<E extends @Nullable Object> extends BreakableCollection<E>
+        implements SequencedCollection<E> {
 
     /// #### ADD_FIRST_DOES_NOT_ADD_ELEMENT
     /// **Purpose**: Forces `addFirst(E)` method to accept elements but not actually add them to the collection
@@ -753,8 +754,8 @@ public class BreakableSequencedCollection<E> extends BreakableCollection<E> impl
 
     /// The builder for `BreakableSequencedCollection` objects.
     /// @param <E> the element type
-    public static class Builder<E> extends AbstractBuilder<BreakableSequencedCollection.Builder<E>,
-                BreakableSequencedCollection<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<BreakableSequencedCollection.Builder<E>, BreakableSequencedCollection<E>, E> {
 
         /// Create a builder initialized with the default values.
         public Builder() {

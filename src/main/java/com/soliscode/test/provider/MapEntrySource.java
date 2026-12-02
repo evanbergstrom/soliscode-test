@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 import java.util.Map;
 import java.util.Optional;
 
+import org.jspecify.annotations.Nullable;
+
 /// An entry under test, and the map behind it, if there is one: what a
 /// [com.soliscode.test.contract.mapentry.MapEntryContract] tests.
 ///
@@ -19,7 +21,7 @@ import java.util.Optional;
 /// @param <K> the key type
 /// @param <V> the value type
 /// @since 0.1.3
-public interface MapEntrySource<T extends Map.Entry<K, V>, K, V> {
+public interface MapEntrySource<T extends Map.Entry<K, V>, K extends @Nullable Object, V extends @Nullable Object> {
 
     /// Returns the entry under test: the same one on each call.
     ///

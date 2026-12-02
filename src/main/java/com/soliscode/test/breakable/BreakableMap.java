@@ -83,7 +83,8 @@ import static com.soliscode.test.util.IterableTestUtils.skipLastIterator;
 /// @see java.util.Map
 /// @see java.util.HashMap
 /// @see BreakableConcurrentMap
-public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, Cloneable, Serializable {
+public class BreakableMap<K extends @Nullable Object,
+        V extends @Nullable Object> extends AbstractBreakable implements Map<K, V>, Cloneable, Serializable {
 
     // ========== clear() method breaks ==========
 
@@ -1690,7 +1691,7 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param key the key to validate
     /// @throws NullPointerException if the key is `null` and null keys are not permitted
     /// @since 1.0
-    protected <T> void validateKey(final T key) {
+    protected <T extends @Nullable Object> void validateKey(final T key) {
         if (!permitsNullKeys() && key == null) {
             throw new  NullPointerException("key is null");
         }
@@ -1703,7 +1704,7 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @return the validated value
     /// @throws NullPointerException if the value is `null` and null values are not permitted
     /// @since 1.0
-    protected <T> T validateValue(final T value) {
+    protected <T extends @Nullable Object> T validateValue(final T value) {
         if (!permitsNullValues() && value == null) {
             throw new  NullPointerException("Value is null");
         }
@@ -1741,11 +1742,11 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @return a new `BreakableMap` wrapping the specified map
     /// @throws NullPointerException if `map`, `breaks`, or `statuses` is `null`
     /// @since 1.0
-    public static <K, V> BreakableMap<K, V> wrap(final Map<K, V> map,
-                                                 final Set<Break> breaks,
-                                                 final Map<InterfaceMethod, MethodStatus> statuses,
-                                                 final int permits,
-                                                 final boolean isSafe) {
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableMap<K, V> wrap(final Map<K, V> map,
+            final Set<Break> breaks,
+            final Map<InterfaceMethod, MethodStatus> statuses,
+            final int permits,
+            final boolean isSafe) {
         return new BreakableMap<>(map, breaks, statuses, permits, isSafe);
     }
 
@@ -1759,7 +1760,8 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param <V> the type of values in the map
     /// @since 1.0
     public abstract static class AbstractBuilder<B extends AbstractBuilder<B, M, K, V>,
-                                                  M extends BreakableMap<K, V>, K, V>
+                                                  M extends BreakableMap<K, V>, K extends @Nullable Object,
+                                                  V extends @Nullable Object>
         extends AbstractBreakableBuilder<B, M>
         implements BreakableMapBuilder<M, K, V> {
 
@@ -1870,7 +1872,8 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param <K> the type of keys
     /// @param <V> the type of values
     /// @since 1.0
-    public static class Builder<K, V> extends AbstractBuilder<Builder<K, V>, BreakableMap<K, V>, K, V> {
+    public static class Builder<K extends @Nullable Object,
+            V extends @Nullable Object> extends AbstractBuilder<Builder<K, V>, BreakableMap<K, V>, K, V> {
 
         /// Creates a builder with an empty HashMap.
         /// @since 1.0
@@ -1934,9 +1937,10 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param keyProvider the provider of keys
     /// @param valueProvider the provider of values
     /// @return a map provider for breakable maps
-    public static <K, V> MapProvider<K, V, BreakableMap<K, V>> mapProvider(
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, BreakableMap<K, V>> mapProvider(
+                    final ObjectProvider<K> keyProvider,
+                    final ObjectProvider<V> valueProvider) {
         return mapProvider(new Builder<>(), keyProvider, valueProvider);
     }
 
@@ -1948,10 +1952,11 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param keyProvider the provider of keys
     /// @param valueProvider the provider of values
     /// @return a map provider for breakable maps
-    public static <K, V> MapProvider<K, V, BreakableMap<K, V>> mapProvider(
-            final Builder<K, V> builder,
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, BreakableMap<K, V>> mapProvider(
+                    final Builder<K, V> builder,
+                    final ObjectProvider<K> keyProvider,
+                    final ObjectProvider<V> valueProvider) {
         return BreakableBuilder.mapProvider(builder.copy(), keyProvider, valueProvider);
     }
 
@@ -1961,7 +1966,8 @@ public class BreakableMap<K, V> extends AbstractBreakable implements Map<K, V>, 
     /// @param <K> key type
     /// @param <V> value type
     /// @since 1.0
-    public interface WithProvider<K, V> extends MapProviderSupport<BreakableMap<K, V>, K, V> {
+    public interface WithProvider<K extends @Nullable Object,
+            V extends @Nullable Object> extends MapProviderSupport<BreakableMap<K, V>, K, V> {
         /// Returns a `MapProvider` for `BreakableMap` instances.
         ///
         /// @return a map objectProvider for breakable maps

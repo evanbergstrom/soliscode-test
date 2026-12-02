@@ -7,6 +7,7 @@ package com.soliscode.test.contract.concurrentnavigablemap;
 
 import java.util.concurrent.ConcurrentNavigableMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,8 @@ import com.soliscode.test.methods.NavigableMapMethods;
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see com.soliscode.test.contract.support.WeakConsistencyChecks
-public interface KeySetViewsWeakConsistencyContract<M extends ConcurrentNavigableMap<K, V>, K, V>
+public interface KeySetViewsWeakConsistencyContract<M extends ConcurrentNavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ViewIteratorsWeakConsistencyContract<M, K, V> {
 
     /// Tests that `keySet()`'s descending iterator is weakly consistent.

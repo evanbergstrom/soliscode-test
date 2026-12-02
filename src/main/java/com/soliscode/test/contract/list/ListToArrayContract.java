@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see List#toArray
 /// @since 1.0.0
-public interface ListToArrayContract<L extends List<E>, E>
+public interface ListToArrayContract<L extends List<E>, E extends @Nullable Object>
         extends ToArrayContract<L, E>, CollectionContractSupport<L, E> {
 
 

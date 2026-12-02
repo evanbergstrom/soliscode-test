@@ -10,6 +10,7 @@ import java.util.NavigableMap;
 import java.util.NoSuchElementException;
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0
-public interface LastKeyContract<M extends SortedMap<K, V>, K, V> extends OrderedMapContractSupport<M, K, V> {
+public interface LastKeyContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends OrderedMapContractSupport<M, K, V> {
 
     /// Tests that [lastKey()][SortedMap#lastKey()] throws [NoSuchElementException] for an empty map.
     @Test

@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 /// Provides instances of `Map` implementations for use in testing.
 ///
 /// This interface extends `ObjectProvider` to add map-specific functionality for creating
@@ -62,7 +64,8 @@ import java.util.Map;
 /// @since 1.0.0
 /// @see ObjectProvider
 /// @see MapProviders
-public interface MapProvider<K, V, M extends Map<K, V>> extends ObjectProvider<M> {
+public interface MapProvider<K extends @Nullable Object, V extends @Nullable Object, M extends Map<K, V>>
+        extends ObjectProvider<M> {
 
     /// Returns the object objectProvider used to create keys for map instances.
     ///

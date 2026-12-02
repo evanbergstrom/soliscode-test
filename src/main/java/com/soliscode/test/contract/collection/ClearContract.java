@@ -7,6 +7,7 @@ package com.soliscode.test.contract.collection;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Collection#clear
 /// @since 1.0.0
-public interface ClearContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface ClearContract<C extends Collection<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<C, E> {
 
     /// Tests that the [clear][Collection#clear] method works for an empty collection.
     ///

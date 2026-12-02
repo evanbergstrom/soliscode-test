@@ -8,6 +8,7 @@ package com.soliscode.test.contract.comparator;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +39,7 @@ import static com.soliscode.test.contract.comparator.ComparatorChecks.lexicograp
 /// @since 0.1.4
 /// @see Comparator#nullsFirst(Comparator)
 /// @see Comparator#nullsLast(Comparator)
-public interface NullsFirstAndNullsLastContract<T> extends ComparatorContractSupport<T> {
+public interface NullsFirstAndNullsLastContract<T extends @Nullable Object> extends ComparatorContractSupport<T> {
 
     /// Tests that `nullsFirst(c)` puts null first and orders the samples as `c`; that its `reversed()` puts null last
     /// and orders the samples in reverse; and that its `thenComparing(tieBreaker)` puts null first and breaks `c`'s

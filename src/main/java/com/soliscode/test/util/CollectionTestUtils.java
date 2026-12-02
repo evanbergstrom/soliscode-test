@@ -44,8 +44,8 @@ public final class CollectionTestUtils {
     /// @return the collection with matching identity elements removed
     /// @throws NullPointerException if either collection is null
     /// @see IdentitySet
-    public static <E> Collection<E> removeAllByIdentity(final Collection<E> c,
-                                                        final Collection<?> e) {
+    public static <E extends @Nullable Object> Collection<E> removeAllByIdentity(final Collection<E> c,
+                                                                                 final Collection<?> e) {
         final Set<Object> s = new IdentitySet<>(e);
         c.removeIf(s::contains);
         return c;
@@ -62,7 +62,7 @@ public final class CollectionTestUtils {
     /// @return a collection wrapper that rejects null values
     /// @throws NullPointerException if the backing collection is null
     /// @see PreventNullsCollection
-    public static <E> Collection<E> preventNulls(final Collection<E> c) {
+    public static <E extends @Nullable Object> Collection<E> preventNulls(final Collection<E> c) {
         return new PreventNullsCollection<>(c);
     }
 
@@ -77,7 +77,8 @@ public final class CollectionTestUtils {
         return false;
     }
 
-    private record PreventNullsCollection<E>(Collection<E> collection) implements Collection<E> {
+    private record PreventNullsCollection<E extends @Nullable Object>(Collection<E> collection)
+            implements Collection<E> {
 
         @Override
             public int size() {
@@ -108,7 +109,7 @@ public final class CollectionTestUtils {
             }
 
             @Override
-            public <T> T[] toArray(final T[] a) {
+            public <T extends @Nullable Object> T[] toArray(final T[] a) {
                 return collection.toArray(a);
             }
 
@@ -203,11 +204,11 @@ public final class CollectionTestUtils {
     /// @return a list wrapper that rejects null values
     /// @throws NullPointerException if the backing list is null
     /// @see PreventNullsList
-    public static <E> List<E> preventNulls(final List<E> c) {
+    public static <E extends @Nullable Object> List<E> preventNulls(final List<E> c) {
         return new PreventNullsList<>(c);
     }
 
-    private record PreventNullsList<E>(List<E> list) implements List<E> {
+    private record PreventNullsList<E extends @Nullable Object>(List<E> list) implements List<E> {
 
         @Override
             public int size() {
@@ -238,7 +239,7 @@ public final class CollectionTestUtils {
             }
 
             @Override
-            public <T> T[] toArray(final T[] a) {
+            public <T extends @Nullable Object> T[] toArray(final T[] a) {
                 return list.toArray(a);
             }
 
@@ -408,7 +409,8 @@ public final class CollectionTestUtils {
 
     /// A list iterator of a `preventNulls` list: its `add` and `set` throw a NullPointerException for null, and
     /// otherwise it acts as the backing list's iterator does.
-    private record PreventNullsListIterator<E>(ListIterator<E> iterator) implements ListIterator<E> {
+    private record PreventNullsListIterator<E extends @Nullable Object>(ListIterator<E> iterator)
+            implements ListIterator<E> {
 
         @Override
         public boolean hasNext() {
@@ -472,7 +474,7 @@ public final class CollectionTestUtils {
     ///
     /// @param <E> the element type
     /// @return a mutable ArrayList containing no elements
-    public static <E> List<E> listOf()   {
+    public static <E extends @Nullable Object> List<E> listOf()   {
         return new ArrayList<>();
     }
 
@@ -482,7 +484,7 @@ public final class CollectionTestUtils {
     /// @param <E> the element type
     /// @param e1 the first element
     /// @return a mutable ArrayList containing the one element.
-    public static <E> List<E> listOf(final @Nullable E e1)   {
+    public static <E extends @Nullable Object> List<E> listOf(final E e1)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         return l;
@@ -495,7 +497,7 @@ public final class CollectionTestUtils {
     /// @param e1 the first element
     /// @param e2 the second element
     /// @return a mutable ArrayList containing the two elements.
-    public static <E> List<E> listOf(final @Nullable E e1, final @Nullable E e2)   {
+    public static <E extends @Nullable Object> List<E> listOf(final E e1, final E e2)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);
@@ -511,7 +513,8 @@ public final class CollectionTestUtils {
     /// @param e2 the second element
     /// @param e3 the third element
     /// @return a mutable ArrayList containing the three elements
-    public static <E> List<E> listOf(final @Nullable E e1, final @Nullable E e2, final @Nullable E e3)   {
+    public static <E extends @Nullable Object> List<E> listOf(final E e1, final E e2,
+            final E e3)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);

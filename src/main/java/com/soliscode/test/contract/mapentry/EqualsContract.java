@@ -8,6 +8,7 @@ package com.soliscode.test.contract.mapentry;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -22,14 +23,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 ///
 /// Each test calls the `equals` of the entry under test itself, not `assertEquals`, which calls its expected
 /// argument's. Reflexivity is [Object#equals(Object)]'s, which [com.soliscode.test.contract.object.ObjectContract]
-/// tests, and is not tested here; nor are null keys and values, until #13.
+/// tests, and is not tested here. A `null` key or value, which the formula compares with `==`, is tested where the
+/// entry permits one (`permitNullKeys()`, `permitNullValues()`, #13).
 ///
 /// @param <T> the type of the entry under test
 /// @param <K> the key type
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see Map.Entry#equals(Object)
-public interface EqualsContract<T extends Map.Entry<K, V>, K, V> extends MapEntryContractSupport<T, K, V> {
+public interface EqualsContract<T extends Map.Entry<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapEntryContractSupport<T, K, V> {
 
     /// Tests that the entry is equal to an entry of another class with the same mapping, and that one to it.
     @Test
@@ -104,6 +107,50 @@ public interface EqualsContract<T extends Map.Entry<K, V>, K, V> extends MapEntr
         V value = uniqueValues(1).getFirst();
         T entry = sourceOf(key, value).entry();
         assertFalse(entry.equals(List.of(key, value)));
+    }
+
+    /// Tests that an entry with a `null` key equals an entry of another class with the same mapping, both ways, and
+    /// does not equal one with a key; and that an entry with a key does not equal one with a `null` key. Run where the
+    /// entry permits a `null` key.
+    @Test
+    @DisplayName("equals() compares a null key as the formula says")
+    // NullAway: passes a null key on purpose, where permitNullKeys() says the entry permits one.
+    @SuppressWarnings("NullAway")
+    default void equalsWhenKeyIsNullComparesKeys() {
+        if (!permitNullKeys()) {
+            return;
+        }
+        K key = uniqueKeys(1).getFirst();
+        V value = uniqueValues(1).getFirst();
+        T entry = sourceOf(null, value).entry();
+        Map.Entry<K, V> reference = referenceEntry(null, value);
+        assertTrue(entry.equals(reference), "the entry equals the reference entry with a null key");
+        assertTrue(reference.equals(entry), "the reference entry with a null key equals the entry");
+        assertFalse(entry.equals(referenceEntry(key, value)), "the entry equals an entry with a key");
+        T keyed = sourceOf(key, value).entry();
+        assertFalse(keyed.equals(reference), "an entry with a key equals one with a null key");
+    }
+
+    /// Tests that an entry with a `null` value equals an entry of another class with the same mapping, both ways, and
+    /// does not equal one with a value; and that an entry with a value does not equal one with a `null` value. Run
+    /// where the entry permits a `null` value.
+    @Test
+    @DisplayName("equals() compares a null value as the formula says")
+    // NullAway: passes a null value on purpose, where permitNullValues() says the entry permits one.
+    @SuppressWarnings("NullAway")
+    default void equalsWhenValueIsNullComparesValues() {
+        if (!permitNullValues()) {
+            return;
+        }
+        K key = uniqueKeys(1).getFirst();
+        V value = uniqueValues(1).getFirst();
+        T entry = sourceOf(key, null).entry();
+        Map.Entry<K, V> reference = referenceEntry(key, null);
+        assertTrue(entry.equals(reference), "the entry equals the reference entry with a null value");
+        assertTrue(reference.equals(entry), "the reference entry with a null value equals the entry");
+        assertFalse(entry.equals(referenceEntry(key, value)), "the entry equals an entry with a value");
+        T valued = sourceOf(key, value).entry();
+        assertFalse(valued.equals(reference), "an entry with a value equals one with a null value");
     }
 
     /// Tests that after `setValue`, the entry is equal to an entry with the new value, and not to one with the old.

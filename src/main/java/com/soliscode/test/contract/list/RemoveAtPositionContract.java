@@ -8,6 +8,7 @@ package com.soliscode.test.contract.list;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @since 1.0
 /// @see List#remove(int)
 /// @see ListContract
-public interface RemoveAtPositionContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface RemoveAtPositionContract<L extends List<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<L, E> {
 
     /// Tests that [remove(int)][List#remove(int)] removes and returns the element at the index, at the end, the
     /// middle and the start.

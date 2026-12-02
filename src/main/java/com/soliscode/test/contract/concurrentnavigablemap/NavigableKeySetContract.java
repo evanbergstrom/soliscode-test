@@ -8,6 +8,7 @@ package com.soliscode.test.contract.concurrentnavigablemap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentNavigableMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentNavigableMap#navigableKeySet()
 /// @since 0.1.2
-public interface NavigableKeySetContract<M extends ConcurrentNavigableMap<K, V>, K, V>
+public interface NavigableKeySetContract<M extends ConcurrentNavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentNavigableMapContractSupport<M, K, V> {
 
     /// Tests that `navigableKeySet()` is backed by the map, both ways, and refuses `add` and `addAll`.

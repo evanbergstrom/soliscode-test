@@ -11,6 +11,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.MethodStatus;
 import com.soliscode.test.methods.CollectionMethods;
@@ -159,7 +161,7 @@ import com.soliscode.test.methods.CollectionMethods;
 /// @see BreakableCollection
 /// @see Set
 /// @see java.util.HashSet
-public class BreakableSet<E> extends BreakableCollection<E> implements Set<E> {
+public class BreakableSet<E extends @Nullable Object> extends BreakableCollection<E> implements Set<E> {
 
     /// Break that makes `add` report a change for an element the set already holds.
     /// When this break is active, `add` returns `true` for a duplicate element without adding it: the set still
@@ -387,7 +389,7 @@ public class BreakableSet<E> extends BreakableCollection<E> implements Set<E> {
     /// @see BreakableSet.Builder
     /// @see BreakableSet#BreakableSet(Set, Set, Map, int, int, boolean, Class)
     /// @see BreakableSet#ADD_RETURNS_TRUE_FOR_DUPLICATES
-    public static <E> BreakableSet<E> wrap(final Set<E> set, final Set<Break> breaks,
+    public static <E extends @Nullable Object> BreakableSet<E> wrap(final Set<E> set, final Set<Break> breaks,
             final Map<InterfaceMethod, MethodStatus> methodStatuses, final int characteristics, final int permits,
             final boolean isSafe, final Class<?> compatibleType) {
         return new BreakableSet<>(set, breaks, methodStatuses, characteristics, permits, isSafe, compatibleType);
@@ -553,7 +555,7 @@ public class BreakableSet<E> extends BreakableCollection<E> implements Set<E> {
     /// @see AbstractBuilder
     /// @see BreakableSet
     /// @since 1.0.0
-    public static class Builder<E>
+    public static class Builder<E extends @Nullable Object>
             extends AbstractBuilder<BreakableSet.Builder<E>, BreakableSet<E>, E> {
 
         /// Creates a new builder with default configuration.

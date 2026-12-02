@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Queue;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Queue#element
 /// @since 1.0.0
-public interface ElementContract<Q extends Queue<E>, E> extends CollectionContractSupport<Q, E> {
+public interface ElementContract<Q extends Queue<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<Q, E> {
 
     /// Tests that the [element][Queue#element] method correctly retrieves the head of the queue.
     ///

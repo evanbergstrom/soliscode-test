@@ -7,6 +7,7 @@ package com.soliscode.test.contract.list;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -46,7 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see List#get
 /// @since 1.0.0
-public interface GetContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface GetContract<L extends List<E>, E extends @Nullable Object> extends CollectionContractSupport<L, E> {
 
     /// Tests that the [get][List#get] method works for valid indices.
     ///

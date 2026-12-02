@@ -11,6 +11,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -59,7 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see Iterable#iterator
 /// @see Iterator
 /// @since 1.0.0
-public interface IteratorMethodContract<I extends Iterable<E>, E> extends CollectionContractSupport<I, E> {
+public interface IteratorMethodContract<I extends Iterable<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<I, E> {
 
 
     /// Tests that the [Iterator#hasNext] and [Iterator#next] methods work for an empty collection.

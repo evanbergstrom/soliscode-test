@@ -44,7 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <V> the type of its result
 /// @see com.soliscode.test.contract.future.FutureContract
 /// @since 0.1.4
-public interface FutureContractSupport<F extends Future<V>, V> extends FutureProviderSupport<F, V> {
+public interface FutureContractSupport<F extends Future<V>, V extends @Nullable Object>
+        extends FutureProviderSupport<F, V> {
 
     /// How long ({@value} s) a call that may block is given before the test fails: a call that should return at once
     /// and does not, fails the test rather than hanging it.

@@ -34,13 +34,13 @@ public final class IterableTestUtils {
     private IterableTestUtils() { }
 
     /// The elements of an iterable without its breaks, if it is an [UnbrokenView]; otherwise the iterable itself.
-    private static <E> Iterable<E> ensureUnbroken(final Iterable<E> i) {
+    private static <E extends @Nullable Object> Iterable<E> ensureUnbroken(final Iterable<E> i) {
         return i instanceof UnbrokenView<E> v ? v.unbroken() : i;
     }
 
     /// The elements of a collection without its breaks, if it is an [UnbrokenView] of a collection; otherwise the
     /// collection itself.
-    private static <E> Collection<E> ensureUnbroken(final Collection<E> c) {
+    private static <E extends @Nullable Object> Collection<E> ensureUnbroken(final Collection<E> c) {
         return c instanceof UnbrokenView<E> v && v.unbroken() instanceof Collection<E> u ? u : c;
     }
 
@@ -116,7 +116,7 @@ public final class IterableTestUtils {
     /// Returns an empty iterable.
     /// @param <E> the element type.
     /// @return an empty iterable.
-    public static <E> Iterable<E> empty() {
+    public static <E extends @Nullable Object> Iterable<E> empty() {
         return new EmptyIterable<>();
     }
 
@@ -136,7 +136,7 @@ public final class IterableTestUtils {
         return !(i1.hasNext() || i2.hasNext());
     }
 
-    private static final class EmptyIterable<E> implements Iterable<E> {
+    private static final class EmptyIterable<E extends @Nullable Object> implements Iterable<E> {
         @Override
         public Iterator<E> iterator() {
             return Collections.emptyIterator();
@@ -154,7 +154,7 @@ public final class IterableTestUtils {
     /// @throws org.opentest4j.AssertionFailedError if elements is null
     /// @see IterableOnly
     /// @see Arrays#stream(Object[])
-    public static <E> Iterable<E> asIterable(final E[] elements) {
+    public static <E extends @Nullable Object> Iterable<E> asIterable(final E[] elements) {
         Assertions.assertNotNull(elements);
         return new IterableOnly<>(Arrays.stream(elements).collect(Collectors.toList()));
     }
@@ -163,7 +163,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the element.
     /// @param i the iterable to convert.
     /// @return a collection with the same elements as the iterable.
-    public static <E> Collection<E> asCollection(final Iterable<E> i) {
+    public static <E extends @Nullable Object> Collection<E> asCollection(final Iterable<E> i) {
         Collection<E> s = new ArrayList<>();
         ensureUnbroken(i).forEach(s::add);
         return s;
@@ -174,7 +174,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the element.
     /// @param i the iterable to convert.
     /// @return a list with the same elements as the iterable.
-    public static <E> List<E> asList(final Iterable<E> i) {
+    public static <E extends @Nullable Object> List<E> asList(final Iterable<E> i) {
         if (i instanceof Collection<E> c) {
             return new ArrayList<>(c);
         } else {
@@ -189,7 +189,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the element.
     /// @param i the iterable to convert.
     /// @return a set with the same elements as the iterable.
-    public static <E> Set<E> asSet(final Iterable<E> i) {
+    public static <E extends @Nullable Object> Set<E> asSet(final Iterable<E> i) {
         if (i instanceof Set<E> set) {
             return new HashSet<>(set);
         } else {
@@ -204,7 +204,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the elements.
     /// @param iterable the iterable to copy.
     /// @return a copy of the original iterable.
-    public static <E> Iterable<E> copy(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> Iterable<E> copy(final Iterable<E> iterable) {
         List<E> list = new ArrayList<>();
         for (final E e : iterable) {
             list.add(e);
@@ -217,7 +217,7 @@ public final class IterableTestUtils {
     /// @param iterable the iterable to copy.
     /// @param n the number of elements to copy.
     /// @return a copy of the original iterable.
-    public static <E> Iterable<E> copyFirst(final Iterable<E> iterable, final int n) {
+    public static <E extends @Nullable Object> Iterable<E> copyFirst(final Iterable<E> iterable, final int n) {
         List<E> list = new ArrayList<>();
         int i = 0;
         Iterator<E> iter = ensureUnbroken(iterable).iterator();
@@ -232,7 +232,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the elements.
     /// @param iterable the iterable to copy.
     /// @return a list with the same elements as the original iterable.
-    public static <E> List<E> newList(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> List<E> newList(final Iterable<E> iterable) {
         final List<E> list = new ArrayList<>();
         ensureUnbroken(iterable).forEach(list::add);
         return list;
@@ -242,7 +242,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the element.
     /// @param iterable the iterable to get the first element from.
     /// @return the first element of the iterable, or `null` if the iterable is empty.
-    public static <E> @Nullable E first(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> @Nullable E first(final Iterable<E> iterable) {
         Iterator<E> iter = iterable.iterator();
         if (iter.hasNext()) {
             return iter.next();
@@ -254,7 +254,7 @@ public final class IterableTestUtils {
     /// @param <E> the type of the element.
     /// @param iterable the iterable to get the last element from.
     /// @return the last element of the iterable, or `null` if the iterable is empty.
-    public static <E> @Nullable E last(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> @Nullable E last(final Iterable<E> iterable) {
         Iterator<E> iter = iterable.iterator();
         @Nullable E last = null;
         while (iter.hasNext()) {
@@ -268,7 +268,7 @@ public final class IterableTestUtils {
     /// @param <E> the element type.
     /// @param iterable the iterable to get the iterator for.
     /// @return An iterator that skips the first element.
-    public static <E> Iterator<E> skipFirstIterator(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> Iterator<E> skipFirstIterator(final Iterable<E> iterable) {
         final Iterator<E> i = iterable.iterator();
         if (i.hasNext()) {
             i.next();
@@ -280,7 +280,7 @@ public final class IterableTestUtils {
     /// @param <E> the element type.
     /// @param iterable the iterable to get the iterator for.
     /// @return An iterator that skips the last element.
-    public static <E> Iterator<E> skipLastIterator(final Iterable<E> iterable) {
+    public static <E extends @Nullable Object> Iterator<E> skipLastIterator(final Iterable<E> iterable) {
         int count;
         if (iterable instanceof Collection<E> c) {
             count = c.size();
@@ -295,7 +295,7 @@ public final class IterableTestUtils {
 
     /// An iterator that returns only the first `limit` elements of its source, and so, with the source's size less
     /// one, skips the last. It reads no element ahead, so [#remove()] removes the element last returned.
-    private static final class SkipLastIterator<T> implements Iterator<T> {
+    private static final class SkipLastIterator<T extends @Nullable Object> implements Iterator<T> {
 
         private final Iterator<T> source;
         private final int limit;

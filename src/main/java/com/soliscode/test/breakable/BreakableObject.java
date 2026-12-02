@@ -44,7 +44,7 @@ import com.soliscode.test.MethodStatus;
 ///
 /// @param <T> the type of the underlying object
 /// @since 0.1.0
-public class BreakableObject<T> extends AbstractBreakable implements Serializable {
+public class BreakableObject<T extends @Nullable Object> extends AbstractBreakable implements Serializable {
 
     /// A break that causes `equals(Object)` to always return `true`,
     /// violating the reflexive, symmetric, and transitive properties.

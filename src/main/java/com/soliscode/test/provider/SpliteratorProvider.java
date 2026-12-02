@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 import java.util.List;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
+
 /// Makes the sources a spliterator contract tests: each a new source that holds given elements, with the
 /// spliterators under test over it.
 ///
@@ -27,7 +29,7 @@ import java.util.Spliterator;
 /// @since 0.1.3
 /// @see SpliteratorProviders
 @FunctionalInterface
-public interface SpliteratorProvider<S extends Spliterator<E>, E> {
+public interface SpliteratorProvider<S extends Spliterator<E>, E extends @Nullable Object> {
 
     /// Returns a new source that holds the given elements, as its class keeps them (a sorted set in its order).
     ///

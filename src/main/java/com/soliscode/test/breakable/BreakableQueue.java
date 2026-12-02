@@ -136,7 +136,8 @@ import com.soliscode.test.provider.ObjectProvider;
 /// @see BreakableCollection
 /// @see Queue
 /// @see Break
-public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E>, Serializable {
+public class BreakableQueue<E extends @Nullable Object> extends BreakableCollection<E>
+        implements Queue<E>, Serializable {
 
     // ========== Offer Method Breaks ==========
 
@@ -767,7 +768,8 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     ///
     /// @param <E> the type of elements held in the queue
     /// @since 1.0
-    public static class Builder<E> extends BreakableCollection.AbstractBuilder<Builder<E>, BreakableQueue<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends BreakableCollection.AbstractBuilder<Builder<E>, BreakableQueue<E>, E> {
 
         /// Creates a new `Builder` with default configuration.
         ///
@@ -967,7 +969,7 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     /// @see Break
     /// @see Builder
     /// @since 1.0
-    public static <E> BreakableQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableQueue<E> wrap(
             final Queue<E> queue,
             final Set<Break> breaks) {
         return new BreakableQueue<>(queue, breaks, new HashMap<>(), DEFAULT_CHARACTERISTICS, DEFAULT_PERMITS,
@@ -1028,7 +1030,7 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     /// @see Builder
     /// @see java.util.Spliterator
     /// @since 1.0
-    public static <E> BreakableQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableQueue<E> wrap(
             final Queue<E> queue,
             final Set<Break> breaks,
             final Map<InterfaceMethod, MethodStatus> methodStatuses,
@@ -1042,7 +1044,7 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     /// @param <E> the element type
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableQueue<E>, E> queueProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableQueue<E>, E> queueProvider(
             final ObjectProvider<E> elementProvider) {
         return queueProvider(new Builder<>(), elementProvider);
     }
@@ -1053,7 +1055,7 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     /// @param builder the builder that configures each instance; it is copied, so later changes to it are not seen
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableQueue<E>, E> queueProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableQueue<E>, E> queueProvider(
             final Builder<E> builder,
             final ObjectProvider<E> elementProvider) {
         return BreakableBuilder.collectionProvider(builder.copy(), elementProvider);
@@ -1062,7 +1064,7 @@ public class BreakableQueue<E> extends BreakableCollection<E> implements Queue<E
     /// Mixin interface that adds an implementation of the `objectProvider()` method that provides instances of
     /// `BreakableQueue` that do not have any breaks applied.
     /// @param <E> element type
-    public interface WithProvider<E> extends CollectionProviderSupport<BreakableQueue<E>, E> {
+    public interface WithProvider<E extends @Nullable Object> extends CollectionProviderSupport<BreakableQueue<E>, E> {
         @Override
         default CollectionProvider<BreakableQueue<E>, E> provider() {
             return BreakableQueue.queueProvider(elementProvider());

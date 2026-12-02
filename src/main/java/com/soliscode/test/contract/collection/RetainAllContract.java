@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -56,7 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#retainAll
 /// @since 1.0.0
-public interface RetainAllContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface RetainAllContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [retainAll][Collection#retainAll] method works when called on an empty collection.
     ///

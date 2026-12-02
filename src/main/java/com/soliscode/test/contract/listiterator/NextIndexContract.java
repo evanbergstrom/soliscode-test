@@ -8,6 +8,7 @@ package com.soliscode.test.contract.listiterator;
 import java.util.List;
 import java.util.ListIterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see ListIterator#nextIndex()
-public interface NextIndexContract<I extends ListIterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface NextIndexContract<I extends ListIterator<E>,
+        E extends @Nullable Object> extends IteratorContractSupport<I, E> {
 
     /// Tests that `nextIndex()` is 0 at the start, and so the size over an empty source.
     @Test

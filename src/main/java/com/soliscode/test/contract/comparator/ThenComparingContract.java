@@ -12,6 +12,7 @@ import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import java.util.function.ToLongFunction;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -40,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <T> the type the comparator compares
 /// @since 0.1.4
 /// @see Comparator#thenComparing(Comparator)
-public interface ThenComparingContract<T> extends ComparatorContractSupport<T> {
+public interface ThenComparingContract<T extends @Nullable Object> extends ComparatorContractSupport<T> {
 
     /// Tests that `thenComparing(other)` orders as the comparator, and its ties as `other`.
     @Test

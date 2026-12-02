@@ -28,7 +28,7 @@ import com.soliscode.test.provider.SpliteratorSource;
 /// @param <S> the type of the spliterator under test
 /// @param <E> the element type
 /// @since 0.1.3
-public interface SpliteratorContractSupport<S extends Spliterator<E>, E>
+public interface SpliteratorContractSupport<S extends Spliterator<E>, E extends @Nullable Object>
         extends SpliteratorProviderSupport<S, E>, ElementProviderSupport<E> {
 
     /// The number of elements ({@value}) a test's source holds, unless it says otherwise.
@@ -97,7 +97,7 @@ public interface SpliteratorContractSupport<S extends Spliterator<E>, E>
     /// @param split splits a part, as `trySplit` does
     /// @param <T> the type of the parts
     /// @return the parts, in order
-    default <T> List<T> leaves(final T spliterator, final Function<T, @Nullable T> split) {
+    default <T extends @Nullable Object> List<T> leaves(final T spliterator, final Function<T, @Nullable T> split) {
         List<T> leaves = new ArrayList<>();
         int[] splits = {0};
         addLeaves(spliterator, split, leaves, splits);
@@ -120,8 +120,9 @@ public interface SpliteratorContractSupport<S extends Spliterator<E>, E>
         }
     }
 
-    private static <T> void addLeaves(final T spliterator, final Function<T, @Nullable T> split, final List<T> leaves,
-                                      final int[] splits) {
+    private static <T extends @Nullable Object> void addLeaves(final T spliterator,
+            final Function<T, @Nullable T> split, final List<T> leaves,
+            final int[] splits) {
         // Each part split off comes before what is left of the spliterator; the remainder is split in a loop, so
         // that a spliterator that never stops splitting fails at the limit rather than overflowing the stack.
         T part = split.apply(spliterator);
@@ -134,8 +135,8 @@ public interface SpliteratorContractSupport<S extends Spliterator<E>, E>
         leaves.add(spliterator);
     }
 
-    private static <T> Map<@Nullable T, Integer> counts(final List<T> elements) {
-        Map<@Nullable T, Integer> counts = new HashMap<>();
+    private static <T extends @Nullable Object> Map<T, Integer> counts(final List<T> elements) {
+        Map<T, Integer> counts = new HashMap<>();
         for (final T e : elements) {
             counts.merge(e, 1, Integer::sum);
         }

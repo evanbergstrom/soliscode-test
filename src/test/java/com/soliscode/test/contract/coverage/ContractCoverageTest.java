@@ -300,14 +300,14 @@ public class ContractCoverageTest {
                 Stream.of(passes("AbstractMap.SimpleImmutableEntry, setValue unsupported",
                                 () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.simpleImmutableEntry(),
                                         MapEntryMethods.MAP_ENTRY_SET_VALUE), methods),
-                        passes("Map.entry, setValue unsupported",
-                                () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.mapEntry(),
+                        passes("Map.entry, setValue unsupported, no null key or value",
+                                () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.mapEntry(), false, false,
                                         MapEntryMethods.MAP_ENTRY_SET_VALUE), methods),
                         passes("HashMap's entry",
                                 () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.fromMap(HashMap::new)), methods),
-                        passes("TreeMap's entry",
-                                () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.fromMap(TreeMap::new)),
-                                methods)));
+                        passes("TreeMap's entry, no null key",
+                                () -> new MapEntrySubjects.JdkEntry(MapEntryProviders.fromMap(TreeMap::new), false,
+                                        true), methods)));
     }
 
     @TestFactory

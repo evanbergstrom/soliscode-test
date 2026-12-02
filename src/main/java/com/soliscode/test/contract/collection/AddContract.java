@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -59,7 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#add
 /// @since 1.0.0
-public interface AddContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface AddContract<C extends Collection<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<C, E> {
 
     /// Tests that the [add][Collection#add] method successfully adds an element to the collection.
     ///

@@ -8,6 +8,8 @@ package com.soliscode.test.contract.support;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 /// The base interface of the comparable contracts: it gives them the ordered samples, checked, and whether the class
 /// under test claims that its natural ordering is consistent with `equals`.
 ///
@@ -54,7 +56,7 @@ public interface ComparableContractSupport<T extends Comparable<? super T>> exte
     /// @param tier its tier, from 0, lowest first
     /// @param index its index in the tier
     /// @param <T> the type under test
-    record Sample<T>(T value, int tier, int index) {
+    record Sample<T extends @Nullable Object>(T value, int tier, int index) {
 
         /// Returns the sample, with its tier and index.
         ///

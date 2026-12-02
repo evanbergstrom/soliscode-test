@@ -30,6 +30,13 @@ SolisCode Test reads no configuration file and no system property. A contract is
 | `permitNullValues()` | override | `boolean` | `true`; `false` in the `ConcurrentMap` contracts | Whether a `null` value is permitted |
 | `defaultSize()` | override | `int` | `10` | The entries a contract puts in a map it makes for a test |
 
+### Map entries
+
+| Setting | How to set it | Type | Default | Description |
+|---|---|---|---|---|
+| `permitNullKeys()` | override | `boolean` | `true` | In `MapEntryContract` (since 0.1.8): whether the entry permits a `null` key. Where it does, the null-key tests of `equals` and `hashCode` run. Return `false` for an entry that refuses one, such as `Map.entry`'s or a `TreeMap`'s with natural ordering |
+| `permitNullValues()` | override | `boolean` | `true` | In `MapEntryContract` (since 0.1.8): whether the entry permits a `null` value. Where it does, the null-value tests of `equals`, `hashCode` and `setValue` run. Return `false` for an entry that refuses one, such as `Map.entry`'s |
+
 ### Optional methods
 
 | Setting | How to set it | Type | Default | Description |

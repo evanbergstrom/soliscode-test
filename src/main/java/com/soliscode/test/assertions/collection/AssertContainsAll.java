@@ -84,7 +84,7 @@ final class AssertContainsAll {
     /// @param actual   the iterable to test for containing all expected elements
     /// @throws AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual) {
         checkContainsAll(asIterable(expected), actual, null);
     }
 
@@ -98,7 +98,7 @@ final class AssertContainsAll {
     /// @param actual   the array to test for containing all expected elements
     /// @throws AssertionFailedError if the actual array does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual) {
         checkContainsAll(expected, asIterable(actual), null);
     }
 
@@ -128,8 +128,8 @@ final class AssertContainsAll {
     /// @param message  the custom message to include in the failure exception
     /// @throws AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual,
-                                             final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual,
+                                                                      final @Nullable String message) {
         checkContainsAll(asIterable(expected), actual, message);
     }
 
@@ -144,8 +144,8 @@ final class AssertContainsAll {
     /// @param message  the custom message to include in the failure exception
     /// @throws AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual,
-                                             final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual,
+                                                                      final @Nullable String message) {
         checkContainsAll(expected, asIterable(actual), message);
     }
 
@@ -177,8 +177,8 @@ final class AssertContainsAll {
     /// @param messageSupplier the supplier to generate a custom failure message
     /// @throws AssertionFailedError if the actual array does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final E[] expected, final Iterable<?> actual,
-                                             final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertContainsAll(final E[] expected, final Iterable<?> actual,
+            final @Nullable Supplier<String> messageSupplier) {
         checkContainsAll(asIterable(expected), actual, messageSupplier);
     }
 
@@ -194,8 +194,8 @@ final class AssertContainsAll {
     /// @param messageSupplier the supplier to generate a custom failure message
     /// @throws AssertionFailedError if the actual iterable does not contain all expected elements,
     ///                              or if either parameter is `null`
-    public static <E> void assertContainsAll(final Iterable<?> expected, final E[] actual,
-                                             final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertContainsAll(final Iterable<?> expected, final E[] actual,
+            final @Nullable Supplier<String> messageSupplier) {
         checkContainsAll(expected, asIterable(actual), messageSupplier);
     }
 

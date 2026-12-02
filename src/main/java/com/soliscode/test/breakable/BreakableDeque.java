@@ -175,7 +175,7 @@ import com.soliscode.test.provider.ObjectProvider;
 /// @see BreakableQueue
 /// @see Deque
 /// @see Break
-public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Serializable {
+public class BreakableDeque<E extends @Nullable Object> extends BreakableQueue<E> implements Deque<E>, Serializable {
 
     // ========== First-End Offer Method Breaks ==========
 
@@ -1456,7 +1456,7 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     /// options specific to Deque functionality.
     ///
     /// @param <E> the type of elements held in this deque
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableDeque<E>, E> {
+    public static class Builder<E extends @Nullable Object> extends AbstractBuilder<Builder<E>, BreakableDeque<E>, E> {
 
         /// Creates a new Builder with default configuration.
         public Builder() {
@@ -1647,7 +1647,7 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     /// @see #wrap(Deque, Set, int)
     /// @see Break
     /// @see Builder
-    public static <E> BreakableDeque<E> wrap(
+    public static <E extends @Nullable Object> BreakableDeque<E> wrap(
             final Deque<E> deque,
             final Set<Break> breaks) {
         return new BreakableDeque<>(deque, breaks, DEFAULT_METHOD_STATUSES, DEFAULT_CHARACTERISTICS, DEFAULT_PERMITS,
@@ -1706,7 +1706,7 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     /// @see Break
     /// @see Builder
     /// @see java.util.Spliterator
-    public static <E> BreakableDeque<E> wrap(
+    public static <E extends @Nullable Object> BreakableDeque<E> wrap(
             final Deque<E> deque,
             final Set<Break> breaks,
             final int characteristics) {
@@ -1718,7 +1718,7 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     /// @param <E> the element type
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableDeque<E>, E> dequeProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableDeque<E>, E> dequeProvider(
             final ObjectProvider<E> elementProvider) {
         return dequeProvider(new Builder<>(), elementProvider);
     }
@@ -1729,7 +1729,7 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     /// @param builder the builder that configures each instance; it is copied, so later changes to it are not seen
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableDeque<E>, E> dequeProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableDeque<E>, E> dequeProvider(
             final Builder<E> builder,
             final ObjectProvider<E> elementProvider) {
         return BreakableBuilder.collectionProvider(builder.copy(), elementProvider);
@@ -1743,14 +1743,14 @@ public class BreakableDeque<E> extends BreakableQueue<E> implements Deque<E>, Se
     ///
     /// @param <E> The type of the objects that the builder will construct.
     /// @return A new `Builder` instance for the enclosing class.
-    public static <E> Builder<E> builder() {
+    public static <E extends @Nullable Object> Builder<E> builder() {
         return new Builder<>();
     }
 
     /// Mixin interface that adds an implementation of the `objectProvider()` method that provides instances of
     /// `BreakableDeque` that do not have any breaks applied.
     /// @param <E> element type
-    public interface WithProvider<E> extends CollectionProviderSupport<BreakableDeque<E>, E> {
+    public interface WithProvider<E extends @Nullable Object> extends CollectionProviderSupport<BreakableDeque<E>, E> {
         @Override
         default CollectionProvider<BreakableDeque<E>, E> provider() {
             return BreakableDeque.dequeProvider(elementProvider());

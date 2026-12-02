@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @author evanbergstrom
 /// @see Collection#size()
 /// @since 1.0.0
-public interface SizeContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface SizeContract<C extends Collection<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<C, E> {
 
     /// Tests that the [size()][Collection#size] method works for an empty collection.
     ///

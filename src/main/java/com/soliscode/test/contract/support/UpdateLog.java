@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 ///
 /// @param <V> the value type
 /// @since 0.1.2
-public final class UpdateLog<V> {
+public final class UpdateLog<V extends @Nullable Object> {
 
     private final Map<V, V> previous = new ConcurrentHashMap<>();
 

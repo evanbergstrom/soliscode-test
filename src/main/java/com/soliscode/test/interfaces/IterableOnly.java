@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <E> the element type.
 /// @author evanbergstrom
 /// @since 1.0
-public class IterableOnly<E> implements Iterable<E> {
+public class IterableOnly<E extends @Nullable Object> implements Iterable<E> {
 
     /// The iterable that is being wrapped.
     // We can make this variable private once flexible constructor bodies (JEP 513 / JDK 25) are supported.
@@ -87,7 +87,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// Creates an iterable from an empty collection of elements.
     /// @param <E> the element type.
     /// @return an iterable on an empty collection of elements.
-    public static <E> Iterable<E> of() {
+    public static <E extends @Nullable Object> Iterable<E> of() {
         return new IterableOnly<>(List.of());
     }
 
@@ -101,7 +101,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// @throws NullPointerException if the array is `null`
     @SafeVarargs
     @SuppressWarnings("varargs")
-    public static <E> Iterable<E> of(final E... values) {
+    public static <E extends @Nullable Object> Iterable<E> of(final E... values) {
         return new IterableOnly<>(List.of(values));
     }
 
@@ -113,7 +113,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// @param e1 the first element.
     /// @return an iterable containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Iterable<E> of(final E e1) {
+    public static <E extends @Nullable Object> Iterable<E> of(final E e1) {
         return new IterableOnly<>(List.of(e1));
     }
 
@@ -126,7 +126,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// @param e2 the second element.
     /// @return an iterable containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Iterable<E> of(final E e1, final E e2) {
+    public static <E extends @Nullable Object> Iterable<E> of(final E e1, final E e2) {
         return new IterableOnly<>(List.of(e1, e2));
     }
 
@@ -140,7 +140,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// @param e3 the third element.
     /// @return an iterable containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Iterable<E> of(final E e1, final E e2, final E e3) {
+    public static <E extends @Nullable Object> Iterable<E> of(final E e1, final E e2, final E e3) {
         return new IterableOnly<>(List.of(e1, e2, e3));
     }
 
@@ -155,7 +155,7 @@ public class IterableOnly<E> implements Iterable<E> {
     /// @param e4 the third element.
     /// @return an iterable containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Iterable<E> of(final E e1, final E e2, final E e3, final E e4) {
+    public static <E extends @Nullable Object> Iterable<E> of(final E e1, final E e2, final E e3, final E e4) {
         return new IterableOnly<>(List.of(e1, e2, e3, e4));
     }
 }

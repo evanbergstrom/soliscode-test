@@ -14,6 +14,8 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.util.RecordingSupplier;
 
 /// Provides [Object] instances for use in testing.
@@ -26,7 +28,7 @@ import com.soliscode.test.util.RecordingSupplier;
 /// @param <T> the type being tested.
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface ObjectProvider<T> {
+public interface ObjectProvider<T extends @Nullable Object> {
 
     /// How many candidates ({@value}) [#createInstanceNotIn] tries before it gives up.
     int NOT_IN_ATTEMPTS = 10_000;

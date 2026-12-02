@@ -132,7 +132,8 @@ import com.soliscode.test.methods.SortedMapMethods;
 /// @see BreakableConcurrentMap
 /// @see ConcurrentNavigableMap
 /// @see Break
-public class BreakableConcurrentNavigableMap<K, V> extends BreakableConcurrentMap<K, V>
+public class BreakableConcurrentNavigableMap<K extends @Nullable Object,
+        V extends @Nullable Object> extends BreakableConcurrentMap<K, V>
         implements ConcurrentNavigableMap<K, V>, Serializable {
 
     /// Break that causes the comparator method to return null instead of the actual comparator.
@@ -502,7 +503,7 @@ public class BreakableConcurrentNavigableMap<K, V> extends BreakableConcurrentMa
     /// @param <V> the type of mapped values
     /// @param concurrentNavigableMap the ConcurrentNavigableMap to wrap
     /// @return a new BreakableConcurrentNavigableMap wrapping the specified map
-    public static <K, V> BreakableConcurrentNavigableMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableConcurrentNavigableMap<K, V> wrap(
             final ConcurrentNavigableMap<K, V> concurrentNavigableMap) {
         return new BreakableConcurrentNavigableMap<>(concurrentNavigableMap);
     }
@@ -513,7 +514,7 @@ public class BreakableConcurrentNavigableMap<K, V> extends BreakableConcurrentMa
     /// @param <K> the type of keys maintained by this map
     /// @param <V> the type of mapped values
     /// @return a new Builder instance
-    public static <K, V> Builder<K, V> builder() {
+    public static <K extends @Nullable Object, V extends @Nullable Object> Builder<K, V> builder() {
         return new Builder<>();
     }
 
@@ -861,7 +862,7 @@ public class BreakableConcurrentNavigableMap<K, V> extends BreakableConcurrentMa
     ///
     /// @param <K> the type of keys maintained by this map
     /// @param <V> the type of mapped values
-    public static class Builder<K, V>
+    public static class Builder<K extends @Nullable Object, V extends @Nullable Object>
             extends BreakableConcurrentMap.AbstractBuilder<Builder<K, V>, BreakableConcurrentNavigableMap<K, V>, K, V> {
 
         /// The comparator of the built map's store, or `null` for natural order.

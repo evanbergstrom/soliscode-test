@@ -66,7 +66,7 @@ import com.soliscode.test.util.IterableTestUtils;
 /// @see CollectionMethods
 /// @see BreakableIterable
 /// @see java.util.Collection
-public class BreakableCollection<E> extends BreakableIterable<E> implements Collection<E> {
+public class BreakableCollection<E extends @Nullable Object> extends BreakableIterable<E> implements Collection<E> {
 
 
     /// #### ADD_DOES_NOT_ADD_ELEMENT
@@ -816,13 +816,13 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// @since 1.0.0
     /// @see BreakableCollection.Builder
     /// @see BreakableCollection#BreakableCollection(Collection, Set, Map, int, int, boolean, Class)
-    public static <E> BreakableCollection<E> wrap(final Collection<E> collection,
-                                                  final Set<Break> breaks,
-                                                  final Map<InterfaceMethod, MethodStatus> methodStatuses,
-                                                  final int characteristics,
-                                                  final int permits,
-                                                  final boolean isSafe,
-                                                  final Class<?> elementType) {
+    public static <E extends @Nullable Object> BreakableCollection<E> wrap(final Collection<E> collection,
+            final Set<Break> breaks,
+            final Map<InterfaceMethod, MethodStatus> methodStatuses,
+            final int characteristics,
+            final int permits,
+            final boolean isSafe,
+            final Class<?> elementType) {
         return new BreakableCollection<>(collection, breaks, methodStatuses, characteristics,
                 permits, isSafe, elementType);
     }
@@ -988,7 +988,7 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// @see Collection#toArray(Object[])
     @SuppressWarnings("DataFlowIssue")
     @Override
-    public <T> T @Nullable [] toArray(final T[] a) {
+    public <T extends @Nullable Object> T @Nullable [] toArray(final T[] a) {
         if (hasBreak(TO_ARRAY_STORE_RETURNS_NULL)) {
             return null;
         } else if (hasBreak(TO_ARRAY_STORE_DOES_NOT_COPY_ELEMENTS)) {
@@ -1012,7 +1012,7 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// Sets an element of an array to `null`, for the breaks of [#toArray(Object\[\])] that leave out an element.
     // NullAway: TO_ARRAY_STORE_MISSING_FIRST_ELEMENT and _LAST_ELEMENT write null into a T[] on purpose.
     @SuppressWarnings("NullAway")
-    private static <T> void clearElement(final T[] array, final int index) {
+    private static <T extends @Nullable Object> void clearElement(final T[] array, final int index) {
         array[index] = null;
     }
 
@@ -1720,7 +1720,7 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// @author evanbergstrom
     /// @since 1.0
     public abstract static class AbstractBuilder<B extends AbstractBuilder<B, C, E>,
-            C extends BreakableCollection<E>, E>
+            C extends BreakableCollection<E>, E extends @Nullable Object>
             extends BreakableIterable.AbstractBuilder<B, C, E> {
 
         ///  Field of bit flags that store what is permitted by the collection.
@@ -1802,7 +1802,8 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
 
     /// The builder for BreakableCollection objects.
     /// @param <E> the element type.
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableCollection<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableCollection<E>, E> {
 
         /// Create a builder initialized with the default values.
         /// The builder will permit nulls, duplicates, and incompatible types by default.
@@ -1848,7 +1849,7 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// @param builder the builder that configures each instance; it is copied, so later changes to it are not seen
     /// @param elementProvider the provider of elements
     /// @return a collection provider for breakable objects
-    public static <E> CollectionProvider<BreakableCollection<E>, E> collectionProvider(
+    public static <E extends @Nullable Object> CollectionProvider<BreakableCollection<E>, E> collectionProvider(
             final Builder<E> builder,
             final ObjectProvider<E> elementProvider) {
         return BreakableBuilder.collectionProvider(builder.copy(), elementProvider);
@@ -1857,7 +1858,8 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// Mixin interface that adds an implementation of the `objectProvider()` method that provides instances of
     /// `BreakableCollection` that do not have any breaks applied.
     /// @param <E> element type
-    public interface WithProvider<E> extends CollectionProviderSupport<BreakableCollection<E>, E> {
+    public interface WithProvider<E extends @Nullable Object>
+            extends CollectionProviderSupport<BreakableCollection<E>, E> {
         @Override
         default CollectionProvider<BreakableCollection<E>, E> provider() {
             return BreakableCollection.collectionProvider(new Builder<>(), elementProvider());
@@ -1867,7 +1869,8 @@ public class BreakableCollection<E> extends BreakableIterable<E> implements Coll
     /// Mixin interface that adds an implementation of the `objectProvider()` method that provides instances of
     /// `BreakableCollection` that are thread safe.
     /// @param <E> element type
-    public interface WithThreadSafeProvider<E> extends CollectionProviderSupport<BreakableCollection<E>, E> {
+    public interface WithThreadSafeProvider<E extends @Nullable Object>
+            extends CollectionProviderSupport<BreakableCollection<E>, E> {
         @Override
         default CollectionProvider<BreakableCollection<E>, E> provider() {
             return BreakableCollection.collectionProvider(new Builder<E>().setSafe(true), elementProvider());

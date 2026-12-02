@@ -350,7 +350,7 @@ import com.soliscode.test.methods.IterableMethods;
 // JdkObsolete: this is a breakable SortedSet (BreakableNavigableSet is the NavigableSet one). The finding is on the
 // implements clause, so only the class can carry the suppression; it uses no other obsolete type.
 @SuppressWarnings("JdkObsolete")
-public class BreakableSortedSet<E> extends BreakableSequencedSet<E> implements SortedSet<E> {
+public class BreakableSortedSet<E extends @Nullable Object> extends BreakableSequencedSet<E> implements SortedSet<E> {
 
     /// Break that forces the comparator() method to always return null, even when a comparator was provided.
     /// This simulates a sorted set that loses track of its ordering comparator.
@@ -1112,7 +1112,8 @@ public class BreakableSortedSet<E> extends BreakableSequencedSet<E> implements S
     /// [SUBSET_OPERATIONS_IGNORE_OUT_OF_RANGE_ADD][#SUBSET_OPERATIONS_IGNORE_OUT_OF_RANGE_ADD].
     ///
     /// @param <E> the element type
-    private static final class RangeIgnoringView<E> extends AbstractSet<E> implements SortedSet<E> {
+    private static final class RangeIgnoringView<E extends @Nullable Object> extends AbstractSet<E>
+            implements SortedSet<E> {
         private final SortedSet<E> view;
 
         RangeIgnoringView(final SortedSet<E> viewArg) {
@@ -1188,7 +1189,7 @@ public class BreakableSortedSet<E> extends BreakableSequencedSet<E> implements S
     /// `getComparator()` throws [IllegalStateException]. For the spliterator breaks.
     ///
     /// @param <E> the element type
-    private static final class ClearedSpliterator<E> implements Spliterator<E> {
+    private static final class ClearedSpliterator<E extends @Nullable Object> implements Spliterator<E> {
         private final Spliterator<E> spliterator;
         private final int cleared;
 
@@ -1438,7 +1439,8 @@ public class BreakableSortedSet<E> extends BreakableSequencedSet<E> implements S
     /// @since 1.0.0
     /// @see BreakableCollection.AbstractBuilder
     /// @see BreakableSortedSet.Builder
-    protected abstract static class AbstractBuilder<B extends AbstractBuilder<B, C, E>, C extends BreakableSet<E>, E>
+    protected abstract static class AbstractBuilder<B extends AbstractBuilder<B, C, E>, C extends BreakableSet<E>,
+            E extends @Nullable Object>
             extends BreakableCollection.AbstractBuilder<B, C, E> {
 
         /// The comparator used for element ordering in the built sorted set.
@@ -1597,7 +1599,8 @@ public class BreakableSortedSet<E> extends BreakableSequencedSet<E> implements S
     /// @see BreakableSet.Builder
     /// @see BreakableSortedSet
     /// @since 1.0.0
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableSortedSet<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableSortedSet<E>, E> {
 
         /// Creates a new builder with default configuration.
         ///

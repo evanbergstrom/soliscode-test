@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -41,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see SequencedCollection#getFirst
 /// @see SequencedCollection#getLast
 /// @since 0.1.6
-public interface ThreadSafeGetFirstLastContract<C extends SequencedCollection<E>, E>
+public interface ThreadSafeGetFirstLastContract<C extends SequencedCollection<E>, E extends @Nullable Object>
         extends ThreadSafeSequencedCollectionContractSupport<C, E> {
 
     /// Tests that `getFirst` and `getLast` return an element that was added, or throw [NoSuchElementException], while
@@ -89,8 +90,9 @@ public interface ThreadSafeGetFirstLastContract<C extends SequencedCollection<E>
         assertConsistent(collection);
     }
 
-    private static <C extends SequencedCollection<E>, E> void checkRead(final Function<C, E> read, final C collection,
-                                                                        final Set<E> added, final String name) {
+    private static <C extends SequencedCollection<E>,
+            E extends @Nullable Object> void checkRead(final Function<C, E> read, final C collection,
+                                                       final Set<E> added, final String name) {
         E e;
         try {
             e = read.apply(collection);

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Iterator#remove()
-public interface RemoveContract<I extends Iterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface RemoveContract<I extends Iterator<E>, E extends @Nullable Object>
+        extends IteratorContractSupport<I, E> {
 
     /// Tests that `remove()` removes the element `next()` returned last, and that carrying on returns the elements not
     /// yet returned: it removes every other element.

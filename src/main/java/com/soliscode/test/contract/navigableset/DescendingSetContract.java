@@ -8,6 +8,7 @@ package com.soliscode.test.contract.navigableset;
 import java.util.List;
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the type of elements
 /// @see java.util.NavigableSet#descendingSet()
 /// @since 0.1.2
-public interface DescendingSetContract<S extends NavigableSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface DescendingSetContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContractSupport<S, E> {
 
     /// Tests that [descendingSet()][NavigableSet#descendingSet()] returns the elements in the reverse of the set's
     /// order, as a [TreeSet][java.util.TreeSet] with the same elements and comparator does.

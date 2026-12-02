@@ -53,7 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 /// @see Future#get()
 /// @see Future#get(long, TimeUnit)
 /// @since 0.1.4
-public interface ThreadSafeGetContract<F extends Future<V>, V> extends FutureContractSupport<F, V> {
+public interface ThreadSafeGetContract<F extends Future<V>, V extends @Nullable Object>
+        extends FutureContractSupport<F, V> {
 
     /// The number of futures ({@value}) each run goes through.
     int ROUNDS = 1_000;
@@ -80,7 +81,7 @@ public interface ThreadSafeGetContract<F extends Future<V>, V> extends FutureCon
     /// @param <F> the type of the future
     /// @param <V> the type of its result
     @FunctionalInterface
-    interface Get<F, V> {
+    interface Get<F extends @Nullable Object, V extends @Nullable Object> {
         /// Calls `get` on the future.
         ///
         /// @param future the future

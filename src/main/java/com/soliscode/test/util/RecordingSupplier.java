@@ -9,6 +9,8 @@ package com.soliscode.test.util;
 import java.util.List;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A specialized {@link Supplier} that records all objects it provides.
  * <p>
@@ -19,7 +21,7 @@ import java.util.function.Supplier;
  * @author evanbergstrom
  * @since 1.0.0
  */
-public interface RecordingSupplier<T> extends Supplier<T> {
+public interface RecordingSupplier<T extends @Nullable Object> extends Supplier<T> {
 
     /**
      * Returns a list of all objects that have been supplied by this supplier.

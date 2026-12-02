@@ -146,7 +146,8 @@ import com.soliscode.test.methods.NavigableMapMethods;
 /// @see BreakableSortedMap
 /// @see NavigableMap
 /// @see Break
-public class BreakableNavigableMap<K, V> extends BreakableSortedMap<K, V> implements NavigableMap<K, V> {
+public class BreakableNavigableMap<K extends @Nullable Object, V extends @Nullable Object>
+        extends BreakableSortedMap<K, V> implements NavigableMap<K, V> {
 
     // ========== Navigation Entry Breaks ==========
 
@@ -1377,7 +1378,8 @@ public class BreakableNavigableMap<K, V> extends BreakableSortedMap<K, V> implem
     /// options specific to NavigableMap functionality.
     /// @param <K> the type of keys maintained by this map
     /// @param <V> the type of mapped values
-    public static class Builder<K, V> extends BreakableSortedMap.AbstractBuilder<Builder<K, V>,
+    public static class Builder<K extends @Nullable Object,
+            V extends @Nullable Object> extends BreakableSortedMap.AbstractBuilder<Builder<K, V>,
             BreakableNavigableMap<K, V>, K, V> {
 
         /// Creates a new Builder with default configuration.
@@ -1439,7 +1441,7 @@ public class BreakableNavigableMap<K, V> extends BreakableSortedMap<K, V> implem
     /// @return a new BreakableNavigableMap wrapping the specified map
     /// @throws NullPointerException if navigableMap or breaks is null
     /// @since 1.0.0
-    public static <K, V> BreakableNavigableMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableNavigableMap<K, V> wrap(
             final NavigableMap<K, V> navigableMap,
             final Set<Break> breaks) {
         return new BreakableNavigableMap<>(navigableMap, breaks, DEFAULT_METHOD_STATUSES, DEFAULT_PERMITS,
@@ -1459,7 +1461,7 @@ public class BreakableNavigableMap<K, V> extends BreakableSortedMap<K, V> implem
     /// @return a new BreakableNavigableMap wrapping the specified map
     /// @throws NullPointerException if navigableMap or breaks is null
     /// @since 1.0.0
-    public static <K, V> BreakableNavigableMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableNavigableMap<K, V> wrap(
             final NavigableMap<K, V> navigableMap,
             final Set<Break> breaks,
             final boolean permitsNullKeys,

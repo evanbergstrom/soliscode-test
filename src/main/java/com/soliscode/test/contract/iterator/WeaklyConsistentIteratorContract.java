@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <I> the type of the iterator under test
 /// @param <E> the element type
 /// @since 0.1.3
-public interface WeaklyConsistentIteratorContract<I extends Iterator<E>, E> extends IteratorContract<I, E> {
+public interface WeaklyConsistentIteratorContract<I extends Iterator<E>,
+        E extends @Nullable Object> extends IteratorContract<I, E> {
 
     /// Tests the iterator with an element it has returned removed from the source.
     @Test

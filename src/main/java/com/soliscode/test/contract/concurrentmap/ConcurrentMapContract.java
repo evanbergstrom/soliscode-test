@@ -7,6 +7,8 @@ package com.soliscode.test.contract.concurrentmap;
 
 import java.util.concurrent.ConcurrentMap;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.map.MapContract;
 
 /// **Contract for the `ConcurrentMap` interface**
@@ -58,7 +60,8 @@ import com.soliscode.test.contract.map.MapContract;
 /// @see ConcurrentMap
 /// @see ThreadSafeConcurrentMapContract
 /// @since 0.1.2
-public interface ConcurrentMapContract<M extends ConcurrentMap<K, V>, K, V> extends MapContract<M, K, V>,
+public interface ConcurrentMapContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContract<M, K, V>,
         GetOrDefaultContract<M, K, V>,
         ForEachContract<M, K, V>,
         ReplaceAllContract<M, K, V>,

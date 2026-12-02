@@ -8,6 +8,8 @@ package com.soliscode.test.provider;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 /// A source of elements, and the iterators under test over it: what an
 /// [com.soliscode.test.contract.iterator.IteratorContract] tests.
 ///
@@ -22,7 +24,7 @@ import java.util.List;
 /// @param <I> the type of the iterator under test
 /// @param <E> the element type
 /// @since 0.1.3
-public interface IteratorSource<I extends Iterator<E>, E> {
+public interface IteratorSource<I extends Iterator<E>, E extends @Nullable Object> {
 
     /// Returns a new iterator over the source, at its start.
     ///

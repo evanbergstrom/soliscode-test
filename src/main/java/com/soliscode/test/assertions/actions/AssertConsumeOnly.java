@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 /// @since 1.0
 /// @see AssertActions
 /// @see java.util.function.Consumer
-public class AssertConsumeOnly<T> implements Consumer<T> {
+public class AssertConsumeOnly<T extends @Nullable Object> implements Consumer<T> {
 
     private final Iterable<T> expected;
     private final @Nullable Object messageOrSupplier;

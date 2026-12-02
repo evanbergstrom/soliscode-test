@@ -7,6 +7,8 @@ package com.soliscode.test.contract.navigablemap;
 
 import java.util.NavigableMap;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.sortedmap.SortedMapContract;
 
@@ -44,7 +46,8 @@ import com.soliscode.test.contract.sortedmap.SortedMapContract;
 /// @author evanbergstrom
 /// @see NavigableMap
 /// @since 1.0.0
-public interface NavigableMapContract<M extends NavigableMap<K, V>, K, V> extends SortedMapContract<M, K, V>,
+public interface NavigableMapContract<M extends NavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends SortedMapContract<M, K, V>,
         LowerEntryContract<M, K, V>,
         LowerKeyContract<M, K, V>,
         FloorEntryContract<M, K, V>,

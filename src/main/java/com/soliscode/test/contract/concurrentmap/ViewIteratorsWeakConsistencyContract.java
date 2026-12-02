@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,7 +38,8 @@ import com.soliscode.test.methods.MapMethods;
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see WeakConsistencyChecks
-public interface ViewIteratorsWeakConsistencyContract<M extends ConcurrentMap<K, V>, K, V>
+public interface ViewIteratorsWeakConsistencyContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V>, WeaklyConsistentIteratorsSupport {
 
     /// Tests that `keySet()`'s iterator is weakly consistent.
@@ -76,8 +78,8 @@ public interface ViewIteratorsWeakConsistencyContract<M extends ConcurrentMap<K,
     /// @param element makes the view's element of a key and its value
     /// @param what the iterator, for failure messages
     /// @param <T> the view's element type
-    default <T> void checkViewIteratorWeakConsistency(final Function<M, Iterator<T>> iterators,
-                                                      final BiFunction<K, V, T> element, final String what) {
+    default <T extends @Nullable Object> void checkViewIteratorWeakConsistency(final Function<M, Iterator<T>> iterators,
+            final BiFunction<K, V, T> element, final String what) {
         if (!iteratorsAreWeaklyConsistent()) {
             return;
         }

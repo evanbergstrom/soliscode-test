@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#forEachRemaining(java.util.function.Consumer)
-public interface ForEachRemainingContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface ForEachRemainingContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that `forEachRemaining` at the start visits every element, and leaves none.
     @Test

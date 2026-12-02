@@ -11,12 +11,14 @@ import java.util.Collection;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 
+import org.jspecify.annotations.Nullable;
+
 /// An Set that checks for elements by identity rather han by equality. This class is used to implement
 /// assertions that are checking for element identity.
 /// @param <E> the element type.
 /// @author evanbergstrom
 /// @since 1.0
-public class IdentitySet<E> extends AbstractSet<E> {
+public class IdentitySet<E extends @Nullable Object> extends AbstractSet<E> {
 
     private final IdentityHashMap<E, Boolean> elements;
 

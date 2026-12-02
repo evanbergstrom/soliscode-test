@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sortedset;
 import java.util.List;
 import java.util.SortedSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the type of elements
 /// @see SortedSet#addLast(Object)
 /// @since 0.1.2
-public interface SortedAddLastContract<S extends SortedSet<E>, E> extends AddLastContract<S, E> {
+public interface SortedAddLastContract<S extends SortedSet<E>, E extends @Nullable Object>
+        extends AddLastContract<S, E> {
 
     /// Tests that [addLast(E)][SortedSet#addLast(Object)] throws [UnsupportedOperationException] for an element.
     // DoNotCall: the test calls addLast on a SortedSet on purpose, to check that it throws, as SortedSet requires

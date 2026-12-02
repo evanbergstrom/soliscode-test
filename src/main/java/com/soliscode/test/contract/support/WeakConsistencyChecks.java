@@ -23,6 +23,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 
 import com.soliscode.test.provider.IteratorSource;
@@ -94,7 +95,7 @@ public final class WeakConsistencyChecks {
     /// than through any iterator of it.
     ///
     /// @param <E> the element type
-    public interface Source<E> {
+    public interface Source<E extends @Nullable Object> {
 
         /// Returns a new iterator under test over the source.
         ///
@@ -120,7 +121,7 @@ public final class WeakConsistencyChecks {
     /// @param source the iterator source
     /// @param <E> the element type
     /// @return the source
-    public static <E> Source<E> of(final IteratorSource<?, E> source) {
+    public static <E extends @Nullable Object> Source<E> of(final IteratorSource<?, E> source) {
         Objects.requireNonNull(source);
         return of(source::iterator, source::removeFromSource, source::addToSource);
     }
@@ -132,8 +133,9 @@ public final class WeakConsistencyChecks {
     /// @param add adds an element, and returns whether it did
     /// @param <E> the element type
     /// @return the source
-    public static <E> Source<E> of(final Supplier<? extends Iterator<E>> iterators, final Predicate<E> remove,
-                                   final Predicate<E> add) {
+    public static <E extends @Nullable Object> Source<E> of(final Supplier<? extends Iterator<E>> iterators,
+            final Predicate<E> remove,
+            final Predicate<E> add) {
         Objects.requireNonNull(iterators);
         Objects.requireNonNull(remove);
         Objects.requireNonNull(add);
@@ -167,8 +169,9 @@ public final class WeakConsistencyChecks {
     /// @param <E> the element type
     /// @return `true` once the checks pass; `false`, checking nothing, if the source refused a removal or an addition
     /// @throws org.opentest4j.AssertionFailedError if a check fails
-    public static <E> boolean check(final Source<E> source, final List<E> elements, final E extra,
-                                    final Change change, final boolean removeBeforeAdd, final String what) {
+    public static <E extends @Nullable Object> boolean check(final Source<E> source, final List<E> elements,
+            final E extra,
+            final Change change, final boolean removeBeforeAdd, final String what) {
         Objects.requireNonNull(source);
         Objects.requireNonNull(change);
         List<E> held = new ArrayList<>(atLeastFour(elements));
@@ -200,7 +203,7 @@ public final class WeakConsistencyChecks {
     /// @param <E> the element type
     /// @return `elements`
     /// @throws IllegalArgumentException if there are fewer than four
-    private static <E> List<E> atLeastFour(final List<E> elements) {
+    private static <E extends @Nullable Object> List<E> atLeastFour(final List<E> elements) {
         if (elements.size() < 4) {
             throw new IllegalArgumentException("a check needs at least four elements, not " + elements.size());
         }
@@ -219,7 +222,8 @@ public final class WeakConsistencyChecks {
     /// @param context the iterator and the change, for failure messages
     /// @param <E> the element type
     /// @return `true` once the iterator has ended; `false` if the source refused the change
-    private static <E> boolean changeAfterTwo(final Source<E> source, final Iterator<E> iterator, final Change change,
+    private static <E extends @Nullable Object> boolean changeAfterTwo(final Source<E> source,
+            final Iterator<E> iterator, final Change change,
             final List<E> held, final E extra, final List<E> returned, final Set<E> added, final String context) {
         take(iterator, 2, returned, context);
         boolean changed = switch (change) {
@@ -258,12 +262,13 @@ public final class WeakConsistencyChecks {
     /// @param <C> the collection type
     /// @param <E> the element type
     /// @throws org.opentest4j.AssertionFailedError if a check fails, or the collection refuses a supported change
-    public static <C extends Collection<E>, E> void checkCollection(final Function<List<E>, C> make,
-                                                                    final Function<C, Iterator<E>> iterators,
-                                                                    final boolean canRemove, final boolean canAdd,
-                                                                    final boolean canForEachRemaining,
-                                                                    final List<E> elements, final E extra,
-                                                                    final String what) {
+    public static <C extends Collection<E>,
+            E extends @Nullable Object> void checkCollection(final Function<List<E>, C> make,
+                                                             final Function<C, Iterator<E>> iterators,
+                                                             final boolean canRemove, final boolean canAdd,
+                                                             final boolean canForEachRemaining,
+                                                             final List<E> elements, final E extra,
+                                                             final String what) {
         for (final Change change : Change.values()) {
             if ((change == Change.ELEMENT_ADDED ? !canAdd : !canRemove)
                     || (change == Change.CHANGED_DURING_FOR_EACH_REMAINING && !canForEachRemaining)) {
@@ -303,13 +308,14 @@ public final class WeakConsistencyChecks {
     /// @param <V> the value type
     /// @param <T> the view's element type
     /// @throws org.opentest4j.AssertionFailedError if a check fails, or the map refuses a supported change
-    public static <M extends Map<K, V>, K, V, T> void checkMapView(final Function<Map<K, V>, M> make,
-                                                                   final Map<K, V> entries, final K extraKey,
-                                                                   final V extraValue,
-                                                                   final Function<M, Iterator<T>> iterators,
-                                                                   final BiFunction<K, V, T> element,
-                                                                   final boolean canRemove, final boolean canPut,
-                                                                   final String what) {
+    public static <M extends Map<K, V>, K extends @Nullable Object, V extends @Nullable Object,
+            T extends @Nullable Object> void checkMapView(final Function<Map<K, V>, M> make,
+                                                          final Map<K, V> entries, final K extraKey,
+                                                          final V extraValue,
+                                                          final Function<M, Iterator<T>> iterators,
+                                                          final BiFunction<K, V, T> element,
+                                                          final boolean canRemove, final boolean canPut,
+                                                          final String what) {
         Map<T, K> keyOf = new HashMap<>();
         List<T> elements = new ArrayList<>();
         for (final Map.Entry<K, V> e : entries.entrySet()) {
@@ -337,8 +343,9 @@ public final class WeakConsistencyChecks {
     /// it is given the second.
     ///
     /// @return whether the source removed it
-    private static <E> boolean traverseWithForEachRemaining(final Source<E> source, final Iterator<E> iterator,
-                                                            final List<E> returned, final String context) {
+    private static <E extends @Nullable Object> boolean traverseWithForEachRemaining(final Source<E> source,
+            final Iterator<E> iterator,
+            final List<E> returned, final String context) {
         take(iterator, 1, returned, context);
         boolean[] refused = {false};
         iterator.forEachRemaining(e -> {
@@ -351,8 +358,9 @@ public final class WeakConsistencyChecks {
         return !refused[0];
     }
 
-    private static <E> void take(final Iterator<E> iterator, final int n, final List<E> returned,
-                                 final String context) {
+    private static <E extends @Nullable Object> void take(final Iterator<E> iterator, final int n,
+            final List<E> returned,
+            final String context) {
         for (int i = 0; i < n; i++) {
             Assertions.assertTrue(iterator.hasNext(), () -> context + ": hasNext() was false before the change, with "
                     + returned.size() + " elements returned");
@@ -361,7 +369,7 @@ public final class WeakConsistencyChecks {
     }
 
     /// Returns the last of the elements that is not among those returned.
-    private static <E> E lastNotIn(final List<E> elements, final List<E> returned) {
+    private static <E extends @Nullable Object> E lastNotIn(final List<E> elements, final List<E> returned) {
         for (int i = elements.size() - 1; i >= 0; i--) {
             if (!returned.contains(elements.get(i))) {
                 return elements.get(i);
@@ -377,8 +385,9 @@ public final class WeakConsistencyChecks {
     /// @param added the elements added during the traversal
     /// @param returned what the iterator returned, in order
     /// @param context the iterator and the change, for failure messages
-    private static <E> void assertWeaklyConsistent(final List<E> held, final Change change, final Set<E> added,
-                                                   final List<E> returned, final String context) {
+    private static <E extends @Nullable Object> void assertWeaklyConsistent(final List<E> held, final Change change,
+            final Set<E> added,
+            final List<E> returned, final String context) {
         Map<E, Integer> counts = new HashMap<>();
         for (final E e : returned) {
             counts.merge(e, 1, Integer::sum);
@@ -404,7 +413,8 @@ public final class WeakConsistencyChecks {
     /// Returns the element the change removed, if it removed one: the first returned for
     /// [Change#RETURNED_ELEMENT_REMOVED] and [Change#CHANGED_DURING_FOR_EACH_REMAINING]; for
     /// [Change#UNRETURNED_ELEMENT_REMOVED], the last of `held` not among the two returned before the change.
-    private static <E> Set<E> removedBy(final Change change, final List<E> held, final List<E> returned) {
+    private static <E extends @Nullable Object> Set<E> removedBy(final Change change, final List<E> held,
+            final List<E> returned) {
         return switch (change) {
             case RETURNED_ELEMENT_REMOVED, CHANGED_DURING_FOR_EACH_REMAINING ->
                     Collections.singleton(returned.getFirst());

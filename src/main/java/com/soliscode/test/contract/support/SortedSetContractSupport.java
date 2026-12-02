@@ -14,6 +14,8 @@ import java.util.NavigableSet;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import org.jspecify.annotations.Nullable;
+
 /// Support for the contracts of sorted sets.
 ///
 /// A test builds the set from known elements, then compares what the set returns with what a [TreeSet] holding the
@@ -24,7 +26,8 @@ import java.util.TreeSet;
 /// @param <S> the type of sorted set
 /// @param <E> the type of elements
 /// @since 0.1.2
-public interface SortedSetContractSupport<S extends SortedSet<E>, E> extends CollectionContractSupport<S, E> {
+public interface SortedSetContractSupport<S extends SortedSet<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<S, E> {
 
     /// The index, in the set's order, of the element [#viewFixture()] leaves out of the set.
     int MISSING_INDEX = 4;
@@ -83,5 +86,5 @@ public interface SortedSetContractSupport<S extends SortedSet<E>, E> extends Col
     /// @param missing the element left out of the set, at [#MISSING_INDEX] in `sorted`
     /// @param <S> the type of sorted set
     /// @param <E> the type of elements
-    record ViewFixture<S, E>(S set, List<E> sorted, E missing) { }
+    record ViewFixture<S extends @Nullable Object, E extends @Nullable Object>(S set, List<E> sorted, E missing) { }
 }

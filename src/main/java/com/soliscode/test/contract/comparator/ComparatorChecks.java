@@ -8,6 +8,8 @@ package com.soliscode.test.contract.comparator;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.support.ComparatorContractSupport.Sample;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,7 +29,8 @@ final class ComparatorChecks {
     /// @param y     the second object
     /// @param <T> the type of the objects
     /// @return the sign of the lexicographic comparison
-    static <T> int lexicographic(final Comparator<T> first, final Comparator<T> then, final T x, final T y) {
+    static <T extends @Nullable Object> int lexicographic(final Comparator<T> first, final Comparator<T> then,
+            final T x, final T y) {
         int r = Integer.signum(first.compare(x, y));
         return r != 0 ? r : Integer.signum(then.compare(x, y));
     }
@@ -39,8 +42,9 @@ final class ComparatorChecks {
     /// @param expected the comparator whose results it must agree with
     /// @param samples  the samples
     /// @param <T> the type of the samples
-    static <T> void assertOrdersAs(final String name, final Comparator<T> actual, final Comparator<T> expected,
-                                   final List<Sample<T>> samples) {
+    static <T extends @Nullable Object> void assertOrdersAs(final String name, final Comparator<T> actual,
+            final Comparator<T> expected,
+            final List<Sample<T>> samples) {
         for (final Sample<T> x : samples) {
             for (final Sample<T> y : samples) {
                 int e = Integer.signum(expected.compare(x.value(), y.value()));
@@ -57,8 +61,9 @@ final class ComparatorChecks {
     /// @param nullFirst whether null must come first
     /// @param samples   the samples
     /// @param <T> the type of the samples
-    static <T> void assertNullPlaced(final String name, final Comparator<T> actual, final boolean nullFirst,
-                                     final List<Sample<T>> samples) {
+    static <T extends @Nullable Object> void assertNullPlaced(final String name, final Comparator<T> actual,
+            final boolean nullFirst,
+            final List<Sample<T>> samples) {
         int before = nullFirst ? -1 : 1;
         for (final Sample<T> x : samples) {
             assertEquals(before, Integer.signum(actual.compare(null, x.value())),
@@ -73,7 +78,7 @@ final class ComparatorChecks {
     /// @param name   how to name `actual` in a failure
     /// @param actual the comparator checked
     /// @param <T> the type it compares
-    static <T> void assertNullEqualsNull(final String name, final Comparator<T> actual) {
+    static <T extends @Nullable Object> void assertNullEqualsNull(final String name, final Comparator<T> actual) {
         assertEquals(0, Integer.signum(actual.compare(null, null)), () -> "signum(" + name + ".compare(null, null))");
     }
 }

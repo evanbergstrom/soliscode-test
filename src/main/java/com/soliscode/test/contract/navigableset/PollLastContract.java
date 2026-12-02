@@ -8,6 +8,7 @@ package com.soliscode.test.contract.navigableset;
 import java.util.List;
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 /// @param <E> the type of elements
 /// @see java.util.NavigableSet#pollLast()
 /// @since 0.1.2
-public interface PollLastContract<S extends NavigableSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface PollLastContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContractSupport<S, E> {
 
     /// Tests that [pollLast()][NavigableSet#pollLast()] returns `null` for an empty set.
     @Test

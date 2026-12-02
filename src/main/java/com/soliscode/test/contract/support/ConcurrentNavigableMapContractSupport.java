@@ -14,6 +14,7 @@ import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentNavigableMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.function.Executable;
 
 import com.soliscode.test.methods.MapMethods;
@@ -35,7 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <V> the value type
 /// @see ConcurrentNavigableMap
 /// @since 0.1.2
-public interface ConcurrentNavigableMapContractSupport<M extends ConcurrentNavigableMap<K, V>, K, V>
+public interface ConcurrentNavigableMapContractSupport<M extends ConcurrentNavigableMap<K, V>,
+        K extends @Nullable Object, V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V>, OrderedMapContractSupport<M, K, V> {
 
     /// Says whether the write-through tests can run: the map holds at least 2 entries, and supports `put` and

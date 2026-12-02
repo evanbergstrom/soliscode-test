@@ -10,6 +10,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -63,7 +64,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#addAll
 /// @since 1.0.0
-public interface AddAllContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface AddAllContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
 
     /// Tests that the [addAll][Collection#addAll] method successfully adds elements to an empty collection.
@@ -157,7 +159,7 @@ public interface AddAllContract<C extends Collection<E>, E> extends CollectionCo
     default void addAllWithNullValueHandlesCorrectly() {
         if (supportsMethod(CollectionMethods.ADD_ALL)) {
             Collection<E> collection = provider().emptyInstance();
-            Collection<E> values = Collections.singletonList(null);
+            Collection<@Nullable E> values = Collections.singletonList(null);
             if (permitNulls()) {
                 assertTrue(collection.addAll(values));
                 assertTrue(collection.contains(null));
@@ -209,6 +211,9 @@ public interface AddAllContract<C extends Collection<E>, E> extends CollectionCo
     /// @since 0.1.3
     @DisplayName("addAll(Collection) adds the new elements of a batch that holds elements already present")
     @Test
+    // NullAway: a false positive. NullAway 0.14.3 reads the variable of `for (final E e : present)` as @Nullable
+    // where E has a nullable bound; the same E from List.get, a provider or a parameter passes.
+    @SuppressWarnings("NullAway")
     default void addAllWhenBatchHoldsPresentElementsAddsTheNewOnes() {
         if (supportsMethod(CollectionMethods.ADD_ALL)) {
             List<E> values = elementProvider().createUniqueInstances(DEFAULT_SIZE);

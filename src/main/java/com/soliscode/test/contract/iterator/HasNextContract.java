@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Iterator#hasNext()
-public interface HasNextContract<I extends Iterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface HasNextContract<I extends Iterator<E>, E extends @Nullable Object>
+        extends IteratorContractSupport<I, E> {
 
     /// Tests that `hasNext()` is false for an iterator over an empty source.
     @Test

@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sortedmap;
 import java.util.Map;
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0
-public interface ComparatorContract<M extends SortedMap<K, V>, K, V> extends OrderedMapContractSupport<M, K, V> {
+public interface ComparatorContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends OrderedMapContractSupport<M, K, V> {
 
     /// Tests that [comparator()][SortedMap#comparator()] describes the map's order: the keys, in iteration order,
     /// are in the order of the comparator it returns (natural order, for `null`).

@@ -36,12 +36,13 @@ final class WeakConsistencyViews {
     /// @param breaks the breakable's breaks
     /// @param <E> the element type
     /// @return the view or its wrapper
-    static <E> NavigableSet<E> navigableSet(final NavigableSet<E> set, final Set<Break> breaks) {
+    static <E extends @Nullable Object> NavigableSet<E> navigableSet(final NavigableSet<E> set,
+            final Set<Break> breaks) {
         return BreakableIterator.hasWeakConsistencyBreak(breaks) ? new WrappedNavigableSet<>(set, breaks) : set;
     }
 
     /// A set that delegates every method to another, and wraps its iterator.
-    private static class WrappedSet<E> extends AbstractSet<E> {
+    private static class WrappedSet<E extends @Nullable Object> extends AbstractSet<E> {
         private final Set<E> set;
         private final Set<Break> breaks;
 
@@ -120,12 +121,12 @@ final class WeakConsistencyViews {
         }
 
         @Override
-        public <T> T[] toArray(final T[] a) {
+        public <T extends @Nullable Object> T[] toArray(final T[] a) {
             return set.toArray(a);
         }
 
         @Override
-        public <T> T[] toArray(final IntFunction<T[]> generator) {
+        public <T extends @Nullable Object> T[] toArray(final IntFunction<T[]> generator) {
             return set.toArray(generator);
         }
 
@@ -157,7 +158,8 @@ final class WeakConsistencyViews {
 
     /// A navigable set that delegates every method to another, and wraps its two iterators and those of the sets it
     /// returns.
-    private static final class WrappedNavigableSet<E> extends WrappedSet<E> implements NavigableSet<E> {
+    private static final class WrappedNavigableSet<E extends @Nullable Object> extends WrappedSet<E>
+            implements NavigableSet<E> {
         private final NavigableSet<E> set;
 
         WrappedNavigableSet(final NavigableSet<E> setArg, final Set<Break> breaksArg) {

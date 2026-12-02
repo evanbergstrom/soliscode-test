@@ -45,7 +45,7 @@ public final class SpliteratorProviders {
     ///
     /// @param <E> the element type
     /// @return the provider
-    public static <E> SpliteratorProvider<Spliterator<E>, E> arrayList() {
+    public static <E extends @Nullable Object> SpliteratorProvider<Spliterator<E>, E> arrayList() {
         return fromCollection(ArrayList::new, Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.ORDERED, true);
     }
 
@@ -54,7 +54,7 @@ public final class SpliteratorProviders {
     ///
     /// @param <E> the element type, which must be [Comparable]
     /// @return the provider
-    public static <E> SpliteratorProvider<Spliterator<E>, E> treeSet() {
+    public static <E extends @Nullable Object> SpliteratorProvider<Spliterator<E>, E> treeSet() {
         return fromCollection(TreeSet::new, TREE_SET, true);
     }
 
@@ -64,7 +64,8 @@ public final class SpliteratorProviders {
     /// @param comparator the set's order
     /// @param <E> the element type
     /// @return the provider
-    public static <E> SpliteratorProvider<Spliterator<E>, E> treeSet(final Comparator<? super E> comparator) {
+    public static <E extends @Nullable Object> SpliteratorProvider<Spliterator<E>, E> treeSet(
+            final Comparator<? super E> comparator) {
         Objects.requireNonNull(comparator);
         return fromCollection(elements -> {
             TreeSet<E> set = new TreeSet<>(comparator);
@@ -85,7 +86,7 @@ public final class SpliteratorProviders {
     /// @param modifiable whether an element can be removed from the collection
     /// @param <E> the element type
     /// @return the provider
-    public static <E> SpliteratorProvider<Spliterator<E>, E> fromCollection(
+    public static <E extends @Nullable Object> SpliteratorProvider<Spliterator<E>, E> fromCollection(
             final Function<List<E>, ? extends Collection<E>> factory, final int characteristics,
             final boolean modifiable) {
         Objects.requireNonNull(factory);
@@ -158,7 +159,8 @@ public final class SpliteratorProviders {
     /// Returns the first of a run of consecutive ascending values, or 0 for none.
     ///
     /// @throws IllegalArgumentException if the values are not consecutive and ascending
-    private static <E> long firstOfRange(final List<E> elements, final ToLongFunction<E> value) {
+    private static <E extends @Nullable Object> long firstOfRange(final List<E> elements,
+            final ToLongFunction<E> value) {
         if (elements.isEmpty()) {
             return 0;
         }
@@ -173,7 +175,8 @@ public final class SpliteratorProviders {
     }
 
     /// A collection, the characteristics its class documents, and whether it can be changed.
-    private record CollectionSource<E>(Collection<E> collection, int characteristics, boolean modifiable)
+    private record CollectionSource<E extends @Nullable Object>(Collection<E> collection, int characteristics,
+            boolean modifiable)
             implements SpliteratorSource<Spliterator<E>, E> {
 
         @Override
@@ -205,8 +208,8 @@ public final class SpliteratorProviders {
     }
 
     /// A source whose contents are fixed: a range or an array, made from its elements.
-    private record FixedSource<S extends Spliterator<E>, E>(Supplier<S> spliterators,
-                                                             List<E> given, int characteristics)
+    private record FixedSource<S extends Spliterator<E>, E extends @Nullable Object>(Supplier<S> spliterators,
+                                                                                     List<E> given, int characteristics)
             implements SpliteratorSource<S, E> {
 
         FixedSource {

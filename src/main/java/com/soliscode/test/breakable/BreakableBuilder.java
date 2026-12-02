@@ -9,6 +9,8 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.MethodStatus;
 import com.soliscode.test.provider.CollectionProvider;
@@ -136,7 +138,7 @@ public interface BreakableBuilder<C extends Breakable> {
     /// @param builder the builder that builds each instance
     /// @param elementProvider the provider of elements
     /// @return a collection provider
-    static <I extends Iterable<E> & Breakable, E> CollectionProvider<I, E> collectionProvider(
+    static <I extends Iterable<E> & Breakable, E extends @Nullable Object> CollectionProvider<I, E> collectionProvider(
             final BreakableCollectionBuilder<I, E> builder,
             final ObjectProvider<E> elementProvider) {
         return CollectionProviders.from(
@@ -155,10 +157,11 @@ public interface BreakableBuilder<C extends Breakable> {
     /// @param keyProvider the provider of keys
     /// @param valueProvider the provider of values
     /// @return a map provider
-    static <M extends Map<K, V> & Breakable, K, V> MapProvider<K, V, M> mapProvider(
-            final BreakableMapBuilder<M, K, V> builder,
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    static <M extends Map<K, V> & Breakable, K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, M> mapProvider(
+                                                                         final BreakableMapBuilder<M, K, V> builder,
+                                                                         final ObjectProvider<K> keyProvider,
+                                                                         final ObjectProvider<V> valueProvider) {
         return MapProviders.from(builder::build, builder::copy, builder::build, keyProvider, valueProvider);
     }
 }

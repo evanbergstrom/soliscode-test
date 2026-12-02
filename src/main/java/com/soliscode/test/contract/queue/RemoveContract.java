@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Queue;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Queue#remove
 /// @since 1.0.0
-public interface RemoveContract<Q extends Queue<E>, E> extends CollectionContractSupport<Q, E> {
+public interface RemoveContract<Q extends Queue<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<Q, E> {
 
     /// Tests that the [remove][Queue#remove] method correctly retrieves and removes the head of the queue.
     ///

@@ -33,7 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentMap#computeIfPresent(Object, BiFunction)
 /// @since 0.1.2
-public interface ComputeIfPresentContract<M extends ConcurrentMap<K, V>, K, V>
+public interface ComputeIfPresentContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V> {
 
     /// Tests that `computeIfPresent(null, f)` throws `NullPointerException`, where null keys are refused.

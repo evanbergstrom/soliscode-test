@@ -54,7 +54,7 @@ Built. Every package is under `com.soliscode.test`, and every main package has a
 | `performance` | Built (#69). The performance test library: `LatencyRecorder`, `OpenLoopPacer` and its `PacedOperation` and `PacedRun`, `Sweep`, `AllocationAssertion`, `ProcessTopology` with `ProcessSpec`, `ReadinessCheck` and `TopologyProcess`, `StageTaps`, `HeapSoak` (section 8). It depends on no other package of this project |
 | `util` | Helpers for tests: collection, iterable, reflection and runtime utilities; `UnbrokenView`, the view of a breakable without its breaks, which `BreakableIterable` implements and `IterableTestUtils` reads (Built, #67); consumers and suppliers that count or record; `UncachedInteger` and `UncachedString`, values that are equal but not identical; `IdentitySet`; `AlwaysThrows`, `MatchEverything`, `MatchNothing` |
 
-The test sources mirror the main packages, and add `contract.coverage`, which holds `ContractCoverageTest` and `ContractRuns` (section 4).
+The test sources mirror the main packages, and add `contract.coverage`, which holds `ContractCoverageTest` and `ContractRuns` (section 4), `guide`, the user guide's examples (#74), and `nullness`, the tests that use nullable type arguments (#13).
 
 ### 3.1 What depends on what
 
@@ -136,7 +136,9 @@ A breakable is thread safe only when built so (`setSafe(true)` on its builder). 
 
 ## 6. Nullness
 
-Built (#9). Every main package is `@NullMarked` (JSpecify), and `@Nullable`, as a type annotation, marks what may be null (`CollectionTestUtils.listOf(@Nullable E ...)`, for example). Of the test packages, only `contract.coverage` has a `package-info.java`, and only it is `@NullMarked`; NullAway does not check test code. NullAway checks the main code at ERROR. The eight places where a contract passes `null` to a JDK method on purpose (four added by #32), to test that it is refused, carry a suppression with its reason (constitution, section 6). Contracts and breakables typed with nullable element types are #13.
+Built (#9). Every main package is `@NullMarked` (JSpecify), and `@Nullable`, as a type annotation, marks what may be null (`IterableTestUtils.first`'s `@Nullable E`, for example). Of the test packages, `contract.coverage`, `guide` and `nullness` (#13) have a `package-info.java` and are `@NullMarked`; NullAway does not check test code. NullAway checks the main code at ERROR. The places where a contract passes `null` on purpose, to test that it is refused or stored, carry a suppression with its reason (constitution, section 6; `java-conventions.md`, "Suppressions").
+
+Built (#13). Type parameters that stand for elements, keys, values and results are declared `extends @Nullable Object`, so a test can use `BreakableList<@Nullable String>` or a contract of a `List<@Nullable String>`; `Providers.nullable` gives a provider of the nullable type. The rules, and the type parameters kept non-null, are in `java-conventions.md`, "Nullness".
 
 ## 7. Build
 

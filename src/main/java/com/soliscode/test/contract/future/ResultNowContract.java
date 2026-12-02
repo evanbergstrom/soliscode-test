@@ -7,6 +7,7 @@ package com.soliscode.test.contract.future;
 
 import java.util.concurrent.Future;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see Future#resultNow()
-public interface ResultNowContract<F extends Future<V>, V> extends FutureContractSupport<F, V> {
+public interface ResultNowContract<F extends Future<V>, V extends @Nullable Object>
+        extends FutureContractSupport<F, V> {
 
     /// Tests that `resultNow()` returns the value once succeeded.
     ///

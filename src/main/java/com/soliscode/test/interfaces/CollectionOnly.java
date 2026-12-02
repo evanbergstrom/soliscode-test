@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <E> the element type.
 /// @author evanbergstrom
 /// @since 1.0
-public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> {
+public class CollectionOnly<E extends @Nullable Object> extends IterableOnly<E> implements Collection<E> {
 
     private final Collection<E> collection;
 
@@ -67,7 +67,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     }
 
     @Override
-    public <T> T[] toArray(final T[] a) {
+    public <T extends @Nullable Object> T[] toArray(final T[] a) {
         return collection.toArray(a);
     }
 
@@ -136,7 +136,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// Creates a collection from an empty collection of elements.
     /// @param <E> the element type.
     /// @return an collection on an empty collection of elements.
-    public static <E> Collection<E> of() {
+    public static <E extends @Nullable Object> Collection<E> of() {
         return new CollectionOnly<>(List.of());
     }
 
@@ -150,7 +150,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// @throws NullPointerException if the array is `null`
     @SafeVarargs
     @SuppressWarnings("varargs")
-    public static <E> Collection<E> of(final E... values) {
+    public static <E extends @Nullable Object> Collection<E> of(final E... values) {
         return new CollectionOnly<>(List.of(values));
     }
 
@@ -163,7 +163,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// @param e1 the first element.
     /// @return a collection containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Collection<E> of(final E e1) {
+    public static <E extends @Nullable Object> Collection<E> of(final E e1) {
         return new CollectionOnly<>(List.of(e1));
     }
 
@@ -176,7 +176,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// @param e2 the second element.
     /// @return a collection containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Collection<E> of(final E e1, final E e2) {
+    public static <E extends @Nullable Object> Collection<E> of(final E e1, final E e2) {
         return new CollectionOnly<>(List.of(e1, e2));
     }
 
@@ -190,7 +190,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// @param e3 the third element.
     /// @return a collection containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Collection<E> of(final E e1, final E e2, final E e3) {
+    public static <E extends @Nullable Object> Collection<E> of(final E e1, final E e2, final E e3) {
         return new CollectionOnly<>(List.of(e1, e2, e3));
     }
 
@@ -205,7 +205,7 @@ public class CollectionOnly<E> extends IterableOnly<E> implements Collection<E> 
     /// @param e4 the third element.
     /// @return a collection containing the specified elements.
     /// @throws NullPointerException if the array is `null`
-    public static <E> Collection<E> of(final E e1, final E e2, final E e3, final E e4) {
+    public static <E extends @Nullable Object> Collection<E> of(final E e1, final E e2, final E e3, final E e4) {
         return new CollectionOnly<>(List.of(e1, e2, e3, e4));
     }
 }

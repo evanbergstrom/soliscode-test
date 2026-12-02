@@ -8,6 +8,7 @@ package com.soliscode.test.contract.list;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @since 1.0
 /// @see List#lastIndexOf(Object)
 /// @see ListContract
-public interface LastIndexOfContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface LastIndexOfContract<L extends List<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<L, E> {
 
     /// Tests that [lastIndexOf(Object)][List#lastIndexOf(Object)] returns the index of the last occurrence of an
     /// element, and -1 for an element not in the list.

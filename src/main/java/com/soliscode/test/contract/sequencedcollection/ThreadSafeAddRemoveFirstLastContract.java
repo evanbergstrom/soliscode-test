@@ -7,6 +7,7 @@ package com.soliscode.test.contract.sequencedcollection;
 
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -24,7 +25,7 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @see SequencedCollection#addFirst
 /// @see SequencedCollection#removeFirst
 /// @since 0.1.6
-public interface ThreadSafeAddRemoveFirstLastContract<C extends SequencedCollection<E>, E>
+public interface ThreadSafeAddRemoveFirstLastContract<C extends SequencedCollection<E>, E extends @Nullable Object>
         extends ThreadSafeSequencedCollectionContractSupport<C, E> {
 
     /// Tests that elements added at both ends by producers and removed at one end by consumers, all at once, are each

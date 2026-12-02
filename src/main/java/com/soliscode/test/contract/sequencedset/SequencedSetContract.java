@@ -7,6 +7,8 @@ package com.soliscode.test.contract.sequencedset;
 
 import java.util.SequencedSet;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.sequencedcollection.SequencedCollectionContract;
 import com.soliscode.test.contract.set.SetContract;
@@ -55,7 +57,7 @@ import com.soliscode.test.contract.set.SetContract;
 /// @author evanbergstrom
 /// @see SequencedSet
 /// @since 1.0
-public interface SequencedSetContract<S extends SequencedSet<E>, E>
+public interface SequencedSetContract<S extends SequencedSet<E>, E extends @Nullable Object>
         extends SetContract<S, E>, SequencedCollectionContract<S, E> {
 
     @Override

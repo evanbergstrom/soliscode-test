@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.NavigableSet;
 import java.util.SortedSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the type of elements
 /// @see java.util.SortedSet#subSet(Object, Object)
 /// @since 0.1.2
-public interface SubSetContract<S extends SortedSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface SubSetContract<S extends SortedSet<E>, E extends @Nullable Object>
+        extends SortedSetContractSupport<S, E> {
 
     /// Tests that [subSet(E, E)][SortedSet#subSet(Object, Object)] returns the elements from the first element,
     /// included, to the second, excluded, in the set's order, as a [TreeSet][java.util.TreeSet] with the same

@@ -45,7 +45,8 @@ import org.jspecify.annotations.Nullable;
 ///
 /// @param <E> the type of elements held in this queue
 /// @since 0.1.2
-final class BoundedTransferQueue<E> extends AbstractQueue<E> implements TransferQueue<E>, Serializable {
+final class BoundedTransferQueue<E extends @Nullable Object> extends AbstractQueue<E>
+        implements TransferQueue<E>, Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -564,7 +565,8 @@ final class BoundedTransferQueue<E> extends AbstractQueue<E> implements Transfer
     /// @param fair whether the lock is fair
     /// @param elements the elements, in order
     /// @param <E> the element type
-    private record SerializationProxy<E>(int capacity, boolean fair, ArrayList<E> elements) implements Serializable {
+    private record SerializationProxy<E extends @Nullable Object>(int capacity, boolean fair, ArrayList<E> elements)
+            implements Serializable {
 
         @Serial
         private static final long serialVersionUID = 1L;
@@ -576,7 +578,7 @@ final class BoundedTransferQueue<E> extends AbstractQueue<E> implements Transfer
     }
 
     /// An element in the queue; `taken` once a consumer has received it, or it was removed.
-    private static final class Node<E> {
+    private static final class Node<E extends @Nullable Object> {
         private final E item;
         private boolean taken;
 
@@ -586,7 +588,7 @@ final class BoundedTransferQueue<E> extends AbstractQueue<E> implements Transfer
     }
 
     /// A waiting consumer: the element handed to it, and the condition it waits on.
-    private static final class Slot<E> {
+    private static final class Slot<E extends @Nullable Object> {
         private final Condition filled;
         private @Nullable E item;
 

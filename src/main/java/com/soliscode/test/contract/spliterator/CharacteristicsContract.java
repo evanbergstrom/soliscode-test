@@ -7,6 +7,7 @@ package com.soliscode.test.contract.spliterator;
 
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#characteristics()
-public interface CharacteristicsContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface CharacteristicsContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that a spliterator over a non-empty source reports each characteristic its source's class documents.
     @Test

@@ -10,6 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 /// @param <E> the type of elements
 /// @see java.util.NavigableSet#descendingIterator()
 /// @since 0.1.2
-public interface DescendingIteratorContract<S extends NavigableSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface DescendingIteratorContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContractSupport<S, E> {
 
     /// Tests that [descendingIterator()][NavigableSet#descendingIterator()] returns the elements in the reverse of the
     /// set's order, as a [TreeSet][java.util.TreeSet] with the same elements and comparator does.

@@ -7,6 +7,8 @@ package com.soliscode.test.provider;
 
 import java.util.concurrent.Future;
 
+import org.jspecify.annotations.Nullable;
+
 /// Makes the futures a [com.soliscode.test.contract.future.FutureContract] tests: each a new future that is not yet
 /// done, as a [FutureSource] that can finish it.
 ///
@@ -28,7 +30,7 @@ import java.util.concurrent.Future;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see FutureProviders
-public interface FutureProvider<F extends Future<V>, V> {
+public interface FutureProvider<F extends Future<V>, V extends @Nullable Object> {
 
     /// Returns a new future that is not yet done, with the way to finish it. The contract finishes or cancels each
     /// one it uses.

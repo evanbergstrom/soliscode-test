@@ -148,7 +148,8 @@ import com.soliscode.test.methods.QueueMethods;
 /// @see BreakableQueue
 /// @see java.util.concurrent.BlockingQueue
 /// @see Break
-public class BreakableBlockingQueue<E> extends BreakableQueue<E> implements BlockingQueue<E>, Serializable {
+public class BreakableBlockingQueue<E extends @Nullable Object> extends BreakableQueue<E>
+        implements BlockingQueue<E>, Serializable {
 
     // ========== Put Method Breaks ==========
 
@@ -1101,7 +1102,7 @@ public class BreakableBlockingQueue<E> extends BreakableQueue<E> implements Bloc
     /// @param <E> the type of elements in the queue
     /// @since 1.0
     public abstract static class AbstractBuilder<B extends BreakableCollection.AbstractBuilder<B, C, E>,
-            C extends BreakableBlockingQueue<E>, E>
+            C extends BreakableBlockingQueue<E>, E extends @Nullable Object>
             extends BreakableCollection.AbstractBuilder<B, C, E> {
 
         private static final boolean DEFAULT_FAIRNESS = false;
@@ -1199,7 +1200,8 @@ public class BreakableBlockingQueue<E> extends BreakableQueue<E> implements Bloc
     ///
     /// @param <E> the type of elements held in the blocking queue
     /// @since 1.0
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableBlockingQueue<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableBlockingQueue<E>, E> {
 
         /// Creates a new `Builder` with default configuration.
         ///
@@ -1399,7 +1401,7 @@ public class BreakableBlockingQueue<E> extends BreakableQueue<E> implements Bloc
     /// @see Break
     /// @see Builder
     /// @since 1.0
-    public static <E> BreakableBlockingQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableBlockingQueue<E> wrap(
             final BlockingQueue<E> blockingQueue,
             final Set<Break> breaks) {
         return new BreakableBlockingQueue<>(blockingQueue, breaks, DEFAULT_METHOD_STATUSES,
@@ -1459,7 +1461,7 @@ public class BreakableBlockingQueue<E> extends BreakableQueue<E> implements Bloc
     /// @see Builder
     /// @see java.util.Spliterator
     /// @since 1.0
-    public static <E> BreakableBlockingQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableBlockingQueue<E> wrap(
             final BlockingQueue<E> blockingQueue,
             final Set<Break> breaks,
             final int characteristics) {

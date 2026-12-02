@@ -18,6 +18,8 @@ import java.util.concurrent.LinkedTransferQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TransferQueue;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.MethodStatus;
 import com.soliscode.test.methods.TransferQueueMethods;
@@ -152,7 +154,8 @@ import com.soliscode.test.methods.TransferQueueMethods;
 /// @see BreakableBlockingQueue
 /// @see TransferQueue
 /// @see Break
-public class BreakableTransferQueue<E> extends BreakableBlockingQueue<E> implements TransferQueue<E>, Serializable {
+public class BreakableTransferQueue<E extends @Nullable Object> extends BreakableBlockingQueue<E>
+        implements TransferQueue<E>, Serializable {
 
     // ========== Transfer Method Breaks ==========
 
@@ -832,7 +835,7 @@ public class BreakableTransferQueue<E> extends BreakableBlockingQueue<E> impleme
     }
 
     /// A copy of a store: a bounded store keeps its capacity and fairness.
-    private static <E> TransferQueue<E> copyOf(final TransferQueue<E> store) {
+    private static <E extends @Nullable Object> TransferQueue<E> copyOf(final TransferQueue<E> store) {
         if (store instanceof BoundedTransferQueue<E> bounded) {
             return bounded.copy();
         }
@@ -849,7 +852,8 @@ public class BreakableTransferQueue<E> extends BreakableBlockingQueue<E> impleme
     /// @param <E> the type of elements held in the queue to be built
     /// @author evanbergstrom
     /// @since 1.0.0
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableTransferQueue<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableTransferQueue<E>, E> {
 
         /// Creates a new Builder with default configuration.
         ///
@@ -936,7 +940,7 @@ public class BreakableTransferQueue<E> extends BreakableBlockingQueue<E> impleme
     /// @return a new BreakableTransferQueue wrapping the specified queue
     /// @throws NullPointerException if transferQueue or breaks is null
     /// @since 1.0.0
-    public static <E> BreakableTransferQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableTransferQueue<E> wrap(
             final TransferQueue<E> transferQueue,
             final Set<Break> breaks) {
         return new BreakableTransferQueue<>(transferQueue, breaks, new HashMap<>(), DEFAULT_CHARACTERISTICS,
@@ -952,7 +956,7 @@ public class BreakableTransferQueue<E> extends BreakableBlockingQueue<E> impleme
     /// @return a new BreakableTransferQueue wrapping the specified queue with given configuration
     /// @throws NullPointerException if transferQueue or breaks is null
     /// @since 1.0.0
-    public static <E> BreakableTransferQueue<E> wrap(
+    public static <E extends @Nullable Object> BreakableTransferQueue<E> wrap(
             final TransferQueue<E> transferQueue,
             final Set<Break> breaks,
             final int characteristics) {

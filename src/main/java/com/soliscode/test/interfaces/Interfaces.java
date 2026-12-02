@@ -8,6 +8,8 @@ package com.soliscode.test.interfaces;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 /// Utility class that helps create interface-narrowing views on objects.
 ///
 /// ## Thread Safety
@@ -40,7 +42,7 @@ public final class Interfaces {
     /// @param <E> the element type for the iterable.
     /// @param i the iterable to wrap
     /// @return the wrapped iterable.
-    public static <E> IterableOnly<E> narrowToIterable(final Iterable<E> i) {
+    public static <E extends @Nullable Object> IterableOnly<E> narrowToIterable(final Iterable<E> i) {
         return new IterableOnly<>(i);
     }
 
@@ -48,7 +50,7 @@ public final class Interfaces {
     /// @param <E> the element type for the iterable.
     /// @param i the iterable to wrap
     /// @return the wrapped iterable.
-    public static <E> CollectionOnly<E> narrowToCollection(final Collection<E> i) {
+    public static <E extends @Nullable Object> CollectionOnly<E> narrowToCollection(final Collection<E> i) {
         return new CollectionOnly<>(i);
     }
 }

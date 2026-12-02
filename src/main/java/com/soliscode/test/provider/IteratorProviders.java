@@ -14,6 +14,8 @@ import java.util.ListIterator;
 import java.util.Objects;
 import java.util.function.Function;
 
+import org.jspecify.annotations.Nullable;
+
 /// Factories of [IteratorProvider]s, for the iterators of a collection or list.
 ///
 /// A list's source is ordered, and reads its elements with `get(int)`; a collection's is not, and reads them with
@@ -33,7 +35,7 @@ public final class IteratorProviders {
     ///
     /// @param <E> the element type
     /// @return the provider
-    public static <E> IteratorProvider<Iterator<E>, E> arrayList() {
+    public static <E extends @Nullable Object> IteratorProvider<Iterator<E>, E> arrayList() {
         return fromList(ArrayList::new);
     }
 
@@ -43,7 +45,7 @@ public final class IteratorProviders {
     /// @return the provider
     // JdkObsolete: this provides LinkedList's own iterators, to test them.
     @SuppressWarnings("JdkObsolete")
-    public static <E> IteratorProvider<Iterator<E>, E> linkedList() {
+    public static <E extends @Nullable Object> IteratorProvider<Iterator<E>, E> linkedList() {
         return fromList(LinkedList::new);
     }
 
@@ -51,7 +53,7 @@ public final class IteratorProviders {
     ///
     /// @param <E> the element type
     /// @return the provider
-    public static <E> IteratorProvider<ListIterator<E>, E> arrayListListIterator() {
+    public static <E extends @Nullable Object> IteratorProvider<ListIterator<E>, E> arrayListListIterator() {
         return listIteratorsOf(ArrayList::new);
     }
 
@@ -61,7 +63,7 @@ public final class IteratorProviders {
     /// @return the provider
     // JdkObsolete: this provides LinkedList's own iterators, to test them.
     @SuppressWarnings("JdkObsolete")
-    public static <E> IteratorProvider<ListIterator<E>, E> linkedListListIterator() {
+    public static <E extends @Nullable Object> IteratorProvider<ListIterator<E>, E> linkedListListIterator() {
         return listIteratorsOf(LinkedList::new);
     }
 
@@ -70,7 +72,8 @@ public final class IteratorProviders {
     /// @param factory makes the list from the elements it is to hold, in their order
     /// @param <E> the element type
     /// @return the provider
-    public static <E> IteratorProvider<Iterator<E>, E> fromList(final Function<List<E>, ? extends List<E>> factory) {
+    public static <E extends @Nullable Object> IteratorProvider<Iterator<E>, E> fromList(
+            final Function<List<E>, ? extends List<E>> factory) {
         Objects.requireNonNull(factory);
         return elements -> new ListSource<>(factory.apply(new ArrayList<>(elements)), List::iterator);
     }
@@ -80,7 +83,7 @@ public final class IteratorProviders {
     /// @param factory makes the list from the elements it is to hold, in their order
     /// @param <E> the element type
     /// @return the provider
-    public static <E> IteratorProvider<ListIterator<E>, E> listIteratorsOf(
+    public static <E extends @Nullable Object> IteratorProvider<ListIterator<E>, E> listIteratorsOf(
             final Function<List<E>, ? extends List<E>> factory) {
         Objects.requireNonNull(factory);
         return elements -> new ListSource<>(factory.apply(new ArrayList<>(elements)), List::listIterator);
@@ -95,14 +98,15 @@ public final class IteratorProviders {
     /// @param factory makes the collection from the elements it is to hold
     /// @param <E> the element type
     /// @return the provider
-    public static <E> IteratorProvider<Iterator<E>, E> fromCollection(
+    public static <E extends @Nullable Object> IteratorProvider<Iterator<E>, E> fromCollection(
             final Function<List<E>, ? extends Collection<E>> factory) {
         Objects.requireNonNull(factory);
         return elements -> new CollectionSource<>(factory.apply(new ArrayList<>(elements)), new ArrayList<>(elements));
     }
 
     /// A list and the iterators of one kind over it.
-    private record ListSource<I extends Iterator<E>, E>(List<E> list, Function<List<E>, I> iterators)
+    private record ListSource<I extends Iterator<E>, E extends @Nullable Object>(List<E> list,
+            Function<List<E>, I> iterators)
             implements IteratorSource<I, E> {
 
         @Override
@@ -139,7 +143,7 @@ public final class IteratorProviders {
     }
 
     /// A collection, and the elements it was made from.
-    private record CollectionSource<E>(Collection<E> collection, List<E> given)
+    private record CollectionSource<E extends @Nullable Object>(Collection<E> collection, List<E> given)
             implements IteratorSource<Iterator<E>, E> {
 
         @Override

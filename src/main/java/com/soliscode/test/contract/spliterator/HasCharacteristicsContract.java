@@ -8,6 +8,7 @@ package com.soliscode.test.contract.spliterator;
 import java.util.List;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#hasCharacteristics(int)
-public interface HasCharacteristicsContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface HasCharacteristicsContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Every characteristic `Spliterator` defines, as an unmodifiable list.
     List<Integer> ALL_CHARACTERISTICS = List.of(Spliterator.ORDERED, Spliterator.DISTINCT, Spliterator.SORTED,

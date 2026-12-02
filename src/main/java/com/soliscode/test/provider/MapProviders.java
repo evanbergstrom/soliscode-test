@@ -13,6 +13,8 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /// Utility class for creating map providers.
 /// @author evanbergstrom
 /// @since 1.0
@@ -39,7 +41,8 @@ public final class MapProviders {
     /// @param valueProvider the value objectProvider.
     /// @return the map objectProvider.
     /// @throws NullPointerException if any of the arguments are `null`
-    public static <K, V, M extends Map<K, V>> MapProvider<K, V, M> from(
+    public static <K extends @Nullable Object, V extends @Nullable Object,
+            M extends Map<K, V>> MapProvider<K, V, M> from(
             final Supplier<M> defaultConstructor,
             final Function<M, M> copyConstructor,
             final Function<Map<K, V>, M> mapConstructor,
@@ -58,9 +61,10 @@ public final class MapProviders {
     /// @return the map objectProvider.
     // NonApiType: this provides HashMap itself, to test it.
     @SuppressWarnings("NonApiType")
-    public static <K, V> MapProvider<K, V, HashMap<K, V>> provideHashMap(
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, HashMap<K, V>> provideHashMap(
+                    final ObjectProvider<K> keyProvider,
+                    final ObjectProvider<V> valueProvider) {
         return MapProviders.from(HashMap::new, HashMap::new, HashMap::new, keyProvider, valueProvider);
     }
 
@@ -73,9 +77,10 @@ public final class MapProviders {
     /// @return the map objectProvider.
     // NonApiType: this provides TreeMap itself, to test it.
     @SuppressWarnings("NonApiType")
-    public static <K, V> MapProvider<K, V, TreeMap<K, V>> provideTreeMap(
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, TreeMap<K, V>> provideTreeMap(
+                    final ObjectProvider<K> keyProvider,
+                    final ObjectProvider<V> valueProvider) {
         return MapProviders.from(TreeMap::new, TreeMap::new, TreeMap::new, keyProvider, valueProvider);
     }
 
@@ -88,9 +93,10 @@ public final class MapProviders {
     /// @return the map objectProvider.
     // NonApiType: this provides LinkedHashMap itself, to test it.
     @SuppressWarnings("NonApiType")
-    public static <K, V> MapProvider<K, V, LinkedHashMap<K, V>> provideLinkedHashMap(
-            final ObjectProvider<K> keyProvider,
-            final ObjectProvider<V> valueProvider) {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapProvider<K, V, LinkedHashMap<K, V>> provideLinkedHashMap(
+                    final ObjectProvider<K> keyProvider,
+                    final ObjectProvider<V> valueProvider) {
         return MapProviders.from(LinkedHashMap::new, LinkedHashMap::new, LinkedHashMap::new, keyProvider,
                 valueProvider);
     }
@@ -103,12 +109,13 @@ public final class MapProviders {
     /// @param provider the underlying objectProvider.
     /// @param wrapper the function used to wrap the provided map.
     /// @return the wrapped map objectProvider.
-    public static <K, V, M extends Map<K, V>, W extends Map<K, V>>
+    public static <K extends @Nullable Object, V extends @Nullable Object, M extends Map<K, V>, W extends Map<K, V>>
         MapProvider<K, V, W> wrap(final MapProvider<K, V, M> provider, final Function<M, W> wrapper)  {
         return new WrappedMapProvider<>(provider, wrapper);
     }
 
-    private record WrappedMapProvider<K, V, M extends Map<K, V>, W extends Map<K, V>>(
+    private record WrappedMapProvider<K extends @Nullable Object, V extends @Nullable Object, M extends Map<K, V>,
+            W extends Map<K, V>>(
             MapProvider<K, V, M> provider, Function<M, W> wrapper)
                 implements MapProvider<K, V, W> {
 

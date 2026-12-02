@@ -30,7 +30,7 @@ import com.soliscode.test.methods.ListIteratorMethods;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see java.util.ListIterator
-public class BreakableListIterator<E> extends BreakableIterator<E> implements ListIterator<E> {
+public class BreakableListIterator<E extends @Nullable Object> extends BreakableIterator<E> implements ListIterator<E> {
 
     /// **Purpose:** `hasPrevious` is always false. **Effect:** it returns `false` wherever the cursor is.
     /// **Affected Methods:** [hasPrevious()][#hasPrevious()]

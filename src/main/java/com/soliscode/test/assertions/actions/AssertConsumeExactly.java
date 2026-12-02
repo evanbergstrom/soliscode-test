@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 /// @since 1.0
 /// @see AssertActions
 /// @see java.util.function.Consumer
-public class AssertConsumeExactly<T> implements Consumer<T>, CheckableAction {
+public class AssertConsumeExactly<T extends @Nullable Object> implements Consumer<T>, CheckableAction {
 
     private final Collection<T> expected;
     private final @Nullable Object messageOrSupplier;

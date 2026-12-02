@@ -7,6 +7,7 @@ package com.soliscode.test.contract.map;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -49,7 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Map#isEmpty
 /// @since 1.0.0
-public interface IsEmptyContract<M extends Map<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface IsEmptyContract<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Tests that the [isEmpty][Map#isEmpty] method returns `true` for an empty map.
     ///

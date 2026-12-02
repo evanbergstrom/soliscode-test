@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sortedmap;
 import java.util.SequencedMap;
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see SequencedMap#putLast
 /// @since 1.0.0
-public interface SortedPutLastContract<M extends SortedMap<K, V>, K, V> extends PutLastContract<M, K, V> {
+public interface SortedPutLastContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends PutLastContract<M, K, V> {
 
     /// Tests that the [putLast][SequencedMap#putLast] method throws
     /// [UnsupportedOperationException] when adding a new entry.

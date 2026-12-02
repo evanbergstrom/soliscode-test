@@ -100,12 +100,14 @@ final class MapViews {
     /// @param map the map
     /// @param entries the store's entry set
     /// @return the entry set to make the view over
-    static <K, V> Set<Entry<K, V>> entries(final BreakableMap<K, V> map, final Set<Entry<K, V>> entries) {
+    static <K extends @Nullable Object, V extends @Nullable Object> Set<Entry<K, V>> entries(
+            final BreakableMap<K, V> map, final Set<Entry<K, V>> entries) {
         return map.supportsMethod(MapMethods.PUT) ? entries : new FixedValueEntrySet<>(entries);
     }
 
     /// An entry set whose entries' `setValue` is unsupported; everything else is the store's.
-    private static final class FixedValueEntrySet<K, V> extends AbstractSet<Entry<K, V>> {
+    private static final class FixedValueEntrySet<K extends @Nullable Object,
+            V extends @Nullable Object> extends AbstractSet<Entry<K, V>> {
         private static final Map<InterfaceMethod, MethodStatus> SET_VALUE_UNSUPPORTED =
                 Map.of(MapEntryMethods.MAP_ENTRY_SET_VALUE, MethodStatus.UNSUPPORTED);
 

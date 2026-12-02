@@ -7,6 +7,7 @@ package com.soliscode.test.contract.mapentry;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <V> the value type
 /// @since 0.1.3
 /// @see Map.Entry#getValue()
-public interface GetValueContract<T extends Map.Entry<K, V>, K, V> extends MapEntryContractSupport<T, K, V> {
+public interface GetValueContract<T extends Map.Entry<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapEntryContractSupport<T, K, V> {
 
     /// Tests that `getValue()` returns the value the entry was made with.
     @Test

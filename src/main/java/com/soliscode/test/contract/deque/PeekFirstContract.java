@@ -8,6 +8,7 @@ package com.soliscode.test.contract.deque;
 import java.util.Deque;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Deque#peekFirst
 /// @since 1.0.0
-public interface PeekFirstContract<D extends Deque<E>, E> extends CollectionContractSupport<D, E> {
+public interface PeekFirstContract<D extends Deque<E>, E extends @Nullable Object>
+        extends CollectionContractSupport<D, E> {
 
     /// Tests that the [peekFirst][Deque#peekFirst] method correctly retrieves the first element without removing it.
     @SuppressWarnings("SequencedCollectionMethodCanBeUsed")

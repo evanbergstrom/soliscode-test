@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 /// @since 1.0
 /// @see AssertActions
 /// @see java.util.function.Consumer
-public class AssertConsumeNone<T> implements Consumer<T> {
+public class AssertConsumeNone<T extends @Nullable Object> implements Consumer<T> {
 
     private final @Nullable Object messageOrSupplier;
 

@@ -7,6 +7,7 @@ package com.soliscode.test.contract.iterable;
 
 import java.util.function.Consumer;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Iterable#forEach(Consumer)
 /// @since 1.0.0
-public interface ForEachMethodContract<I extends Iterable<E>, E> extends CollectionContractSupport<I, E> {
+public interface ForEachMethodContract<I extends Iterable<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<I, E> {
 
     /// Tests that the [forEach][Iterable#forEach] method works for an empty collection.
     ///

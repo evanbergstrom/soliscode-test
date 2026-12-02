@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see ListIterator#set(Object)
-public interface ListIteratorSetContract<I extends ListIterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface ListIteratorSetContract<I extends ListIterator<E>,
+        E extends @Nullable Object> extends IteratorContractSupport<I, E> {
 
     /// The number of elements ({@value}) the set tests move past first.
     int SET_INDEX = 3;

@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sequencedcollection;
 import java.util.List;
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -72,7 +73,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see SequencedCollection#addFirst
 /// @since 1.0.0
-public interface AddFirstContract<C extends SequencedCollection<E>, E> extends CollectionContractSupport<C, E> {
+public interface AddFirstContract<C extends SequencedCollection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [addFirst][SequencedCollection#addFirst] method successfully adds an element to the front.
     ///

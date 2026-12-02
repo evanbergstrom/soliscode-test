@@ -26,21 +26,36 @@ import com.soliscode.test.provider.ObjectProvider;
 import com.soliscode.test.provider.Providers;
 
 /// The subjects `ContractCoverageTest` runs `MapEntryContract` against: JDK entries, and breakable ones over a
-/// `HashMap`'s entry, so that a break of the write-through shows (#39).
+/// `HashMap`'s entry, so that a break of the write-through shows (#39). A `HashMap` entry permits a `null` key and
+/// value, so the null tests run on the breakables (#13).
 final class MapEntrySubjects {
 
     private MapEntrySubjects() { }
 
     /// `MapEntryContract` on an entry provider, with `Integer` keys and `String` values, which does not support the
-    /// given methods.
+    /// given methods, and permits a `null` key and value as it says (#13).
     static class Subject extends AbstractTest
             implements MapEntryContract<Map.Entry<Integer, String>, Integer, String> {
         private final MapEntryProvider<Map.Entry<Integer, String>, Integer, String> entries;
+        private final boolean nullKeys;
+        private final boolean nullValues;
 
         Subject(final MapEntryProvider<Map.Entry<Integer, String>, Integer, String> entriesArg,
-                final List<InterfaceMethod> unsupported) {
+                final List<InterfaceMethod> unsupported, final boolean nullKeysArg, final boolean nullValuesArg) {
             this.entries = entriesArg;
+            this.nullKeys = nullKeysArg;
+            this.nullValues = nullValuesArg;
             unsupported.forEach(this::doesNotSupportMethod);
+        }
+
+        @Override
+        public boolean permitNullKeys() {
+            return nullKeys;
+        }
+
+        @Override
+        public boolean permitNullValues() {
+            return nullValues;
         }
 
         @Override
@@ -61,16 +76,23 @@ final class MapEntrySubjects {
 
     /// `MapEntryContract` on a JDK entry.
     static final class JdkEntry extends Subject {
+        /// An entry that permits a `null` key and value.
         JdkEntry(final MapEntryProvider<Map.Entry<Integer, String>, Integer, String> entries,
                  final InterfaceMethod... unsupported) {
-            super(entries, List.of(unsupported));
+            this(entries, true, true, unsupported);
+        }
+
+        /// An entry that permits a `null` key and value as the two flags say.
+        JdkEntry(final MapEntryProvider<Map.Entry<Integer, String>, Integer, String> entries, final boolean nullKeys,
+                 final boolean nullValues, final InterfaceMethod... unsupported) {
+            super(entries, List.of(unsupported), nullKeys, nullValues);
         }
     }
 
     /// `MapEntryContract` on a `BreakableMapEntry` over a `HashMap`'s entry, backed by the map, with a break or none.
     static final class BrokenEntry extends Subject {
         BrokenEntry(final @Nullable Break b, final Optional<InterfaceMethod> unsupported) {
-            super(breakable(b, unsupported), unsupported.stream().toList());
+            super(breakable(b, unsupported), unsupported.stream().toList(), true, true);
         }
     }
 

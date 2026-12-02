@@ -7,6 +7,8 @@ package com.soliscode.test.contract.support;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.MapProvider;
 import com.soliscode.test.provider.ObjectProvider;
 
@@ -17,7 +19,8 @@ import com.soliscode.test.provider.ObjectProvider;
 /// @param <M> the map type being provided
 /// @author evanbergstrom
 /// @since 1.0
-public interface MapProviderSupport<M extends Map<K, V>, K, V> extends ProviderSupport<M> {
+public interface MapProviderSupport<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends ProviderSupport<M> {
 
     /// Returns a map objectProvider that can be used to create instances of the map class being tested.
     /// @return a map objectProvider

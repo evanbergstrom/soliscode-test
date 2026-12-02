@@ -8,6 +8,7 @@ package com.soliscode.test.contract.navigablemap;
 import java.util.Map;
 import java.util.NavigableMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0
-public interface CeilingEntryContract<M extends NavigableMap<K, V>, K, V> extends OrderedMapContractSupport<M, K, V> {
+public interface CeilingEntryContract<M extends NavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends OrderedMapContractSupport<M, K, V> {
 
     /// Tests that [ceilingEntry(Object)][NavigableMap#ceilingEntry(Object)] returns the entry with the least key
     /// greater than or equal to the given key, or `null`, for keys in the map and keys not in it, as a

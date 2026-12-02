@@ -8,6 +8,7 @@ package com.soliscode.test.contract.deque;
 import java.util.Deque;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Deque#removeFirstOccurrence
 /// @since 1.0.0
-public interface RemoveFirstOccurrenceContract<D extends Deque<E>, E> extends CollectionContractSupport<D, E> {
+public interface RemoveFirstOccurrenceContract<D extends Deque<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<D, E> {
 
     /// Tests that the [removeFirstOccurrence][Deque#removeFirstOccurrence] method correctly removes the first
     /// occurrence.

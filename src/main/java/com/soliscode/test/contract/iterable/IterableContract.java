@@ -5,6 +5,8 @@
 
 package com.soliscode.test.contract.iterable;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.object.ObjectContract;
 import com.soliscode.test.methods.IterableMethods;
@@ -44,7 +46,7 @@ import com.soliscode.test.methods.IterableMethods;
 /// @see ForEachMethodContract
 /// @see SpliteratorMethodContract
 /// @since 1.0.0
-public interface IterableContract<I extends Iterable<E>, E>
+public interface IterableContract<I extends Iterable<E>, E extends @Nullable Object>
     extends ObjectContract<I>,
         IteratorMethodContract<I, E>,
         ForEachMethodContract<I, E>,

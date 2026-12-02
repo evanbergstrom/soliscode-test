@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.Collections;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -54,7 +55,7 @@ import static com.soliscode.test.assertions.collection.CollectionAssertions.asse
 /// @author evanbergstrom
 /// @see Collection#add
 /// @since 1.0.0
-public interface ThreadSafeAddContract<C extends Collection<E>, E>
+public interface ThreadSafeAddContract<C extends Collection<E>, E extends @Nullable Object>
         extends ThreadSafeCollectionContractSupport<C, E> {
 
     /// Tests that the [add][Collection#add] method is thread-safe when called under contention with itself.

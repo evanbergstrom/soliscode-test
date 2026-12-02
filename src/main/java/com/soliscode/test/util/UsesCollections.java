@@ -10,6 +10,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Mutable Collection Factory Interface for Testing**
 ///
 /// This utility interface provides convenient factory methods for creating mutable collections
@@ -58,7 +60,7 @@ import java.util.Set;
 ///
 ///     @Test
 ///     void testNullHandling() {
-///         List<String> withNulls = listOf("first", null, "third");
+///         List<@Nullable String> withNulls = listOf("first", null, "third");
 ///         assertNull(withNulls.get(1));  // Nulls are supported
 ///     }
 /// }
@@ -94,7 +96,7 @@ import java.util.Set;
 /// @Test
 /// void testNullValueHandling() {
 ///     // Create lists with null values for testing edge cases
-///     List<String> withNulls = listOf("valid", null, "also valid");
+///     List<@Nullable String> withNulls = listOf("valid", null, "also valid");
 ///
 ///     // Test service behavior with null values
 ///     int nullCount = myService.countNulls(withNulls);
@@ -164,7 +166,7 @@ public interface UsesCollections {
     ///
     /// @param <E> the element type
     /// @return a mutable ArrayList containing no elements
-    default <E> List<E> listOf()   {
+    default <E extends @Nullable Object> List<E> listOf()   {
         return new ArrayList<>();
     }
 
@@ -174,7 +176,7 @@ public interface UsesCollections {
     /// @param <E> the element type
     /// @param e1 the first element
     /// @return a mutable ArrayList containing the one element.
-    default <E> List<E> listOf(final E e1)   {
+    default <E extends @Nullable Object> List<E> listOf(final E e1)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         return l;
@@ -187,7 +189,7 @@ public interface UsesCollections {
     /// @param e1 the first element
     /// @param e2 the second element
     /// @return a mutable ArrayList containing the two elements.
-    default <E> List<E> listOf(final E e1, final E e2) {
+    default <E extends @Nullable Object> List<E> listOf(final E e1, final E e2) {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);
@@ -202,7 +204,7 @@ public interface UsesCollections {
     /// @param e2 the second element
     /// @param e3 the third element
     /// @return a mutable ArrayList containing the three elements
-    default <E> List<E> listOf(final E e1, final E e2, final E e3)   {
+    default <E extends @Nullable Object> List<E> listOf(final E e1, final E e2, final E e3)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);
@@ -219,7 +221,7 @@ public interface UsesCollections {
     /// @param e3 the third element
     /// @param e4 the fourth element
     /// @return a mutable ArrayList containing the four elements
-    default <E> List<E> listOf(final E e1, final E e2, final E e3, final E e4)   {
+    default <E extends @Nullable Object> List<E> listOf(final E e1, final E e2, final E e3, final E e4)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);
@@ -238,7 +240,7 @@ public interface UsesCollections {
     /// @param e4 the fourth element
     /// @param e5 the five element
     /// @return a mutable ArrayList containing the five elements
-    default <E> List<E> listOf(final E e1, final E e2, final E e3, final E e4, final E e5)   {
+    default <E extends @Nullable Object> List<E> listOf(final E e1, final E e2, final E e3, final E e4, final E e5)   {
         List<E> l = new ArrayList<>();
         l.add(e1);
         l.add(e2);
@@ -253,7 +255,7 @@ public interface UsesCollections {
     ///
     /// @param <E> the element type
     /// @return a mutable HashSet containing no elements
-    default <E> Set<E> setOf()   {
+    default <E extends @Nullable Object> Set<E> setOf()   {
         return new HashSet<>();
     }
 
@@ -263,7 +265,7 @@ public interface UsesCollections {
     /// @param <E> the element type
     /// @param e1 the first element
     /// @return a mutable HashSet containing the one element.
-    default <E> Set<E> setOf(final E e1)   {
+    default <E extends @Nullable Object> Set<E> setOf(final E e1)   {
         Set<E> l = new HashSet<>();
         l.add(e1);
         return l;
@@ -276,7 +278,7 @@ public interface UsesCollections {
     /// @param e1 the first element
     /// @param e2 the second element
     /// @return a mutable HashSet containing the two elements.
-    default <E> Set<E> setOf(final E e1, final E e2) {
+    default <E extends @Nullable Object> Set<E> setOf(final E e1, final E e2) {
         Set<E> l = new HashSet<>();
         l.add(e1);
         l.add(e2);
@@ -291,7 +293,7 @@ public interface UsesCollections {
     /// @param e2 the second element
     /// @param e3 the third element
     /// @return a mutable HashSet containing the three elements
-    default <E> Set<E> setOf(final E e1, final E e2, final E e3)   {
+    default <E extends @Nullable Object> Set<E> setOf(final E e1, final E e2, final E e3)   {
         Set<E> l = new HashSet<>();
         l.add(e1);
         l.add(e2);
@@ -308,7 +310,7 @@ public interface UsesCollections {
     /// @param e3 the third element
     /// @param e4 the fourth element
     /// @return a mutable HashSet containing the four elements
-    default <E> Set<E> setOf(final E e1, final E e2, final E e3, final E e4)   {
+    default <E extends @Nullable Object> Set<E> setOf(final E e1, final E e2, final E e3, final E e4)   {
         Set<E> l = new HashSet<>();
         l.add(e1);
         l.add(e2);
@@ -327,7 +329,7 @@ public interface UsesCollections {
     /// @param e4 the fourth element
     /// @param e5 the five element
     /// @return a mutable HashSet containing the five elements
-    default <E> Set<E> setOf(final E e1, final E e2, final E e3, final E e4, final E e5)   {
+    default <E extends @Nullable Object> Set<E> setOf(final E e1, final E e2, final E e3, final E e4, final E e5)   {
         Set<E> l = new HashSet<>();
         l.add(e1);
         l.add(e2);

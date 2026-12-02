@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 /// received. `finish` and `release` both hold its monitor, so that no interrupt outlives the consumer's action.
 ///
 /// @param <E> the element type
-final class WaitingConsumer<E> {
+final class WaitingConsumer<E extends @Nullable Object> {
     private @Nullable Thread thread;
     private boolean done;
     private @Nullable E received;

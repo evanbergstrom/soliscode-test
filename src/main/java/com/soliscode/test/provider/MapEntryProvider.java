@@ -7,6 +7,8 @@ package com.soliscode.test.provider;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 /// Makes the sources a map-entry contract tests: each a new source whose entry under test holds a given mapping.
 ///
 /// ## Usage Examples
@@ -26,7 +28,7 @@ import java.util.Map;
 /// @since 0.1.3
 /// @see MapEntryProviders
 @FunctionalInterface
-public interface MapEntryProvider<T extends Map.Entry<K, V>, K, V> {
+public interface MapEntryProvider<T extends Map.Entry<K, V>, K extends @Nullable Object, V extends @Nullable Object> {
 
     /// Returns a new source whose entry holds the given mapping.
     ///

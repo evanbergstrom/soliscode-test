@@ -7,6 +7,8 @@ package com.soliscode.test.contract.concurrentnavigablemap;
 
 import java.util.concurrent.ConcurrentNavigableMap;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.concurrentmap.ConcurrentMapContract;
 import com.soliscode.test.contract.navigablemap.NavigableMapContract;
@@ -65,7 +67,8 @@ import com.soliscode.test.contract.navigablemap.NavigableMapContract;
 /// @param <V> the value type
 /// @see ConcurrentNavigableMap
 /// @since 0.1.2
-public interface ConcurrentNavigableMapContract<M extends ConcurrentNavigableMap<K, V>, K, V>
+public interface ConcurrentNavigableMapContract<M extends ConcurrentNavigableMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentMapContract<M, K, V>, NavigableMapContract<M, K, V>,
         DescendingMapContract<M, K, V>,
         SubMapFourArgContract<M, K, V>,

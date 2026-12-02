@@ -169,7 +169,8 @@ import com.soliscode.test.methods.BlockingQueueMethods;
 /// @see BreakableDeque
 /// @see BlockingDeque
 /// @see Break
-public class BreakableBlockingDeque<E> extends BreakableDeque<E> implements BlockingDeque<E>, Serializable {
+public class BreakableBlockingDeque<E extends @Nullable Object> extends BreakableDeque<E>
+        implements BlockingDeque<E>, Serializable {
 
     // ========== Put First Method Breaks ==========
 
@@ -1587,7 +1588,7 @@ public class BreakableBlockingDeque<E> extends BreakableDeque<E> implements Bloc
     /// @param <E> the type of elements held in the blocking deque
     /// @since 1.0.0
     public abstract static class AbstractBuilder<B extends BreakableCollection.AbstractBuilder<B, C, E>,
-            C extends BreakableBlockingDeque<E>, E>
+            C extends BreakableBlockingDeque<E>, E extends @Nullable Object>
             extends BreakableCollection.AbstractBuilder<B, C, E> {
 
         /// The capacity of the deque. If negative, the deque has no explicit capacity limit.
@@ -1636,7 +1637,8 @@ public class BreakableBlockingDeque<E> extends BreakableDeque<E> implements Bloc
     /// This builder extends BreakableDeque.Builder and provides additional configuration
     /// options specific to BlockingDeque functionality.
     /// @param <E> the element type for the collection.
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableBlockingDeque<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableBlockingDeque<E>, E> {
 
         /// Creates a new Builder with default configuration.
         ///
@@ -1762,7 +1764,7 @@ public class BreakableBlockingDeque<E> extends BreakableDeque<E> implements Bloc
     /// @param breaks the collection of breaks to apply, copied
     /// @return a new BreakableBlockingDeque wrapping the specified deque with the given breaks
     /// @throws NullPointerException if blockingDeque or breaks is null
-    public static <E> BreakableBlockingDeque<E> wrap(
+    public static <E extends @Nullable Object> BreakableBlockingDeque<E> wrap(
             final BlockingDeque<E> blockingDeque,
             final Set<Break> breaks) {
         return new BreakableBlockingDeque<>(blockingDeque, breaks, DEFAULT_METHOD_STATUSES,
@@ -1777,7 +1779,7 @@ public class BreakableBlockingDeque<E> extends BreakableDeque<E> implements Bloc
     /// @param characteristics the spliterator characteristics for the deque
     /// @return a new BreakableBlockingDeque wrapping the specified deque with the given configuration
     /// @throws NullPointerException if blockingDeque or breaks is null
-    public static <E> BreakableBlockingDeque<E> wrap(
+    public static <E extends @Nullable Object> BreakableBlockingDeque<E> wrap(
             final BlockingDeque<E> blockingDeque,
             final Set<Break> breaks,
             final int characteristics) {

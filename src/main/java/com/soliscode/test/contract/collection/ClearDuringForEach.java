@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 /// (the reader lets go early, and `clear()` runs after `forEach`), never a false failure.
 ///
 /// @param <E> the element type
-final class ClearDuringForEach<E> {
+final class ClearDuringForEach<E extends @Nullable Object> {
 
     private final Set<E> expected;
     private final Set<E> seen = ConcurrentHashMap.newKeySet();
@@ -113,7 +113,7 @@ final class ClearDuringForEach<E> {
         assertTrue(actionCalled.get(), "forEach(Consumer) never called its action");
     }
 
-    private void accept(final @Nullable E element) {
+    private void accept(final E element) {
         if (actionCalled.compareAndSet(false, true)) {
             inForEach.countDown();
             awaitCall();

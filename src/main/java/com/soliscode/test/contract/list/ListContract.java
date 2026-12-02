@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <L> The type of the list.
 /// @author evanbergstrom
 /// @since 1.0
-public interface ListContract<L extends List<E>, E> extends SequencedCollectionContract<L, E>,
+public interface ListContract<L extends List<E>, E extends @Nullable Object> extends SequencedCollectionContract<L, E>,
         ListAddContract<L, E>,
         ListToArrayContract<L, E>,
         GetContract<L, E>,

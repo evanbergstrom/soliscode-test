@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sequencedmap;
 import java.util.Collection;
 import java.util.SequencedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -46,7 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see SequencedMap#sequencedValues()
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface SequencedValuesContract<M extends SequencedMap<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface SequencedValuesContract<M extends SequencedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Verifies that `sequencedValues()` returns a sequenced collection of values or
     /// throws [UnsupportedOperationException] if not supported.

@@ -9,6 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -46,7 +47,8 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @author evanbergstrom
 /// @see SequencedCollection#reversed
 /// @since 1.0.0
-public interface ReversedContract<C extends SequencedCollection<E>, E> extends CollectionContractSupport<C, E> {
+public interface ReversedContract<C extends SequencedCollection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Verifies that [reversed][SequencedCollection#reversed] returns a reversed view of the collection.
     ///

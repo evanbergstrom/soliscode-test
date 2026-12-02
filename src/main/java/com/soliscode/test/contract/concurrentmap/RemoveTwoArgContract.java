@@ -7,6 +7,7 @@ package com.soliscode.test.contract.concurrentmap;
 
 import java.util.concurrent.ConcurrentMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import com.soliscode.test.methods.MapMethods;
 /// @param <V> the value type
 /// @see ConcurrentMap#remove(Object, Object)
 /// @since 0.1.2
-public interface RemoveTwoArgContract<M extends ConcurrentMap<K, V>, K, V>
+public interface RemoveTwoArgContract<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object>
         extends ConcurrentMapContractSupport<M, K, V> {
 
     /// Tests that `remove(null, v)` throws `NullPointerException` or returns `false`, where null keys are refused.

@@ -8,6 +8,7 @@ package com.soliscode.test.contract.listiterator;
 import java.util.List;
 import java.util.ListIterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see ListIterator#hasPrevious()
-public interface HasPreviousContract<I extends ListIterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface HasPreviousContract<I extends ListIterator<E>,
+        E extends @Nullable Object> extends IteratorContractSupport<I, E> {
 
     /// Tests that `hasPrevious()` is false at the start, over an empty source and over one with elements.
     @Test

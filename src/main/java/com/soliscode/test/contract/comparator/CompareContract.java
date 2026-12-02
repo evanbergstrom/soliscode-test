@@ -8,6 +8,7 @@ package com.soliscode.test.contract.comparator;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <T> the type the comparator compares
 /// @since 0.1.4
 /// @see Comparator#compare(Object, Object)
-public interface CompareContract<T> extends ComparatorContractSupport<T> {
+public interface CompareContract<T extends @Nullable Object> extends ComparatorContractSupport<T> {
 
     /// Tests that `compare` agrees with the provider's order: negative from a lower tier to a higher, positive from a
     /// higher to a lower, and zero within a tier.

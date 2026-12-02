@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Iterator#forEachRemaining(java.util.function.Consumer)
-public interface ForEachRemainingContract<I extends Iterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface ForEachRemainingContract<I extends Iterator<E>,
+        E extends @Nullable Object> extends IteratorContractSupport<I, E> {
 
     /// Tests that `forEachRemaining` at the start visits every element, and leaves none.
     @Test

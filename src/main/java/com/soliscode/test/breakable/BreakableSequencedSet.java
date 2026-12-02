@@ -92,7 +92,7 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @see SequencedSet
 /// @see BreakableSequencedCollection
 /// @see java.util.LinkedHashSet
-public class BreakableSequencedSet<E> extends BreakableSet<E> implements SequencedSet<E> {
+public class BreakableSequencedSet<E extends @Nullable Object> extends BreakableSet<E> implements SequencedSet<E> {
 
     /// Underlying set storage.
     private final SequencedSet<E> sequencedSet;
@@ -345,7 +345,8 @@ public class BreakableSequencedSet<E> extends BreakableSet<E> implements Sequenc
     /// with specific backing sets, elements, and breaks.
     ///
     /// @param <E> the element type
-    public static class Builder<E> extends AbstractBuilder<Builder<E>, BreakableSequencedSet<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<Builder<E>, BreakableSequencedSet<E>, E> {
 
         /// Creates a new `Builder` with no elements.
         public Builder() {

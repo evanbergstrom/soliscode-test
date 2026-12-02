@@ -8,6 +8,7 @@ package com.soliscode.test.contract.list;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @since 1.0
 /// @see List#addAll(int, java.util.Collection)
 /// @see ListContract
-public interface AddAllAtPositionContract<L extends List<E>, E> extends CollectionContractSupport<L, E> {
+public interface AddAllAtPositionContract<L extends List<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<L, E> {
 
     /// Tests that [addAll(int, Collection)][List#addAll(int, java.util.Collection)] inserts the elements, in order,
     /// at the index, at the start, the middle and the end, and returns `true`.

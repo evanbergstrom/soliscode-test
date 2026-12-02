@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <S> the type of the spliterator under test
 /// @param <E> the element type
 /// @since 0.1.3
-public interface SpliteratorSource<S extends Spliterator<E>, E> {
+public interface SpliteratorSource<S extends Spliterator<E>, E extends @Nullable Object> {
 
     /// Returns a new top-level spliterator over the source, at its start.
     ///

@@ -12,6 +12,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /// Factories of [MapEntryProvider]s: the JDK's entries of their own, and the entries of a map.
 ///
 /// @since 0.1.3
@@ -25,7 +27,8 @@ public final class MapEntryProviders {
     /// @param <K> the key type
     /// @param <V> the value type
     /// @return the provider
-    public static <K, V> MapEntryProvider<Map.Entry<K, V>, K, V> simpleEntry() {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapEntryProvider<Map.Entry<K, V>, K, V> simpleEntry() {
         return (key, value) -> new EntrySource<>(new AbstractMap.SimpleEntry<>(key, value));
     }
 
@@ -34,7 +37,8 @@ public final class MapEntryProviders {
     /// @param <K> the key type
     /// @param <V> the value type
     /// @return the provider
-    public static <K, V> MapEntryProvider<Map.Entry<K, V>, K, V> simpleImmutableEntry() {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapEntryProvider<Map.Entry<K, V>, K, V> simpleImmutableEntry() {
         return (key, value) -> new EntrySource<>(new AbstractMap.SimpleImmutableEntry<>(key, value));
     }
 
@@ -43,7 +47,8 @@ public final class MapEntryProviders {
     /// @param <K> the key type
     /// @param <V> the value type
     /// @return the provider
-    public static <K, V> MapEntryProvider<Map.Entry<K, V>, K, V> mapEntry() {
+    public static <K extends @Nullable Object,
+            V extends @Nullable Object> MapEntryProvider<Map.Entry<K, V>, K, V> mapEntry() {
         return (key, value) -> new EntrySource<>(Map.entry(key, value));
     }
 
@@ -59,7 +64,8 @@ public final class MapEntryProviders {
     /// @param <K> the key type
     /// @param <V> the value type
     /// @return the provider
-    public static <K, V> MapEntryProvider<Map.Entry<K, V>, K, V> fromMap(final Supplier<? extends Map<K, V>> maps) {
+    public static <K extends @Nullable Object, V extends @Nullable Object>
+            MapEntryProvider<Map.Entry<K, V>, K, V> fromMap(final Supplier<? extends Map<K, V>> maps) {
         Objects.requireNonNull(maps);
         return (key, value) -> {
             Map<K, V> map = maps.get();
@@ -74,12 +80,14 @@ public final class MapEntryProviders {
     }
 
     /// An entry with no map behind it.
-    private record EntrySource<K, V>(Map.Entry<K, V> entry) implements MapEntrySource<Map.Entry<K, V>, K, V> {
+    private record EntrySource<K extends @Nullable Object, V extends @Nullable Object>(Map.Entry<K, V> entry)
+            implements MapEntrySource<Map.Entry<K, V>, K, V> {
     }
 
     /// A map's entry, the map, the key it was made with (so that the map is read without the entry), and the
     /// iteration of the entry set the entry came from, kept unfinished while the entry is in use.
-    private record MapSource<K, V>(Map<K, V> map, K key, Iterator<Map.Entry<K, V>> iteration, Map.Entry<K, V> entry)
+    private record MapSource<K extends @Nullable Object, V extends @Nullable Object>(Map<K, V> map, K key,
+            Iterator<Map.Entry<K, V>> iteration, Map.Entry<K, V> entry)
             implements MapEntrySource<Map.Entry<K, V>, K, V> {
 
         @Override

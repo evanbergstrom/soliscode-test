@@ -7,6 +7,8 @@ package com.soliscode.test.contract.collection;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 
 /// **Contract for thread-safe `Collection` implementations**
 /// This interface defines a comprehensive contract for testing the thread safety of
@@ -40,7 +42,8 @@ import java.util.Collection;
 /// @see ThreadSafeClearContract
 /// @see ThreadSafeAddContract
 /// @since 1.0.0
-public interface ThreadSafeCollectionContract<C extends Collection<E>, E> extends CollectionContract<C, E>,
+public interface ThreadSafeCollectionContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContract<C, E>,
         ThreadSafeClearContract<C, E>,
         ThreadSafeAddContract<C, E>,
         ThreadSafeAddAllContract<C, E>,

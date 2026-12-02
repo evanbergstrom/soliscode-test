@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#removeIf
 /// @since 1.0.0
-public interface RemoveIfContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface RemoveIfContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [removeIf][Collection#removeIf] method returns `false` when called on an empty collection.
     ///

@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.CollectionContractConfig;
 
 /// The base interface for all classes that test `Collection` methods. It allows the contract class to create
@@ -19,7 +21,7 @@ import com.soliscode.test.contract.CollectionContractConfig;
 /// @param <E> The element type being tested.
 /// @author evanbergstrom
 /// @since 1.0
-public interface CollectionContractSupport<C extends Iterable<E>, E>
+public interface CollectionContractSupport<C extends Iterable<E>, E extends @Nullable Object>
         extends ContractSupport<C>, CollectionProviderSupport<C, E>, ElementProviderSupport<E>,
             CollectionContractConfig {
 

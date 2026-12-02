@@ -7,6 +7,7 @@ package com.soliscode.test.contract.sequencedmap;
 
 import java.util.SequencedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +48,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see SequencedMap#putLast(Object, Object)
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface PutLastContract<M extends SequencedMap<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface PutLastContract<M extends SequencedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Verifies that `putLast(K, V)` adds a new entry to the end of the map or
     /// throws [UnsupportedOperationException] if not supported.

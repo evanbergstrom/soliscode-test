@@ -69,7 +69,8 @@ import com.soliscode.test.methods.MapMethods;
 /// @see BreakableMap
 /// @see ConcurrentMap
 /// @see Break
-public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements ConcurrentMap<K, V>, Serializable {
+public class BreakableConcurrentMap<K extends @Nullable Object, V extends @Nullable Object> extends BreakableMap<K, V>
+        implements ConcurrentMap<K, V>, Serializable {
 
     // ========== putIfAbsent ==========
 
@@ -785,7 +786,7 @@ public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements 
     /// A set view over another, through its iterator, size, `contains` and `remove`; the other methods are
     /// `AbstractSet`'s, and `removeIf` is `Collection`'s default: test each element, then remove it through the
     /// iterator.
-    private static final class IteratorRemoveIfSet<E> extends AbstractSet<E> {
+    private static final class IteratorRemoveIfSet<E extends @Nullable Object> extends AbstractSet<E> {
         private final Set<E> set;
 
         IteratorRemoveIfSet(final Set<E> setArg) {
@@ -816,7 +817,7 @@ public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements 
     /// A collection view over another, through its iterator, size and `contains`; the other methods are
     /// `AbstractCollection`'s, and `removeIf` is `Collection`'s default: test each element, then remove it through the
     /// iterator.
-    private static final class IteratorRemoveIfCollection<E> extends AbstractCollection<E> {
+    private static final class IteratorRemoveIfCollection<E extends @Nullable Object> extends AbstractCollection<E> {
         private final Collection<E> collection;
 
         IteratorRemoveIfCollection(final Collection<E> collectionArg) {
@@ -850,7 +851,7 @@ public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements 
     /// @param <V> the type of values
     /// @since 1.0.0
     public abstract static class AbstractBuilder<B extends AbstractBuilder<B, M, K, V>,
-            M extends BreakableConcurrentMap<K, V>, K, V>
+            M extends BreakableConcurrentMap<K, V>, K extends @Nullable Object, V extends @Nullable Object>
             extends BreakableMap.AbstractBuilder<B, M, K, V> {
 
         /// Creates a builder with no entries.
@@ -888,7 +889,8 @@ public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements 
     /// @param <V> the type of mapped values
     /// @see BreakableConcurrentMap
     /// @since 1.0.0
-    public static class Builder<K, V> extends AbstractBuilder<Builder<K, V>, BreakableConcurrentMap<K, V>, K, V> {
+    public static class Builder<K extends @Nullable Object,
+            V extends @Nullable Object> extends AbstractBuilder<Builder<K, V>, BreakableConcurrentMap<K, V>, K, V> {
 
         /// Creates a builder with no entries.
         public Builder() {
@@ -943,7 +945,7 @@ public class BreakableConcurrentMap<K, V> extends BreakableMap<K, V> implements 
     /// @param breaks the breaks, copied
     /// @return a new map over the store
     /// @since 1.0.0
-    public static <K, V> BreakableConcurrentMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableConcurrentMap<K, V> wrap(
             final ConcurrentMap<K, V> concurrentMap,
             final Set<Break> breaks) {
         return new BreakableConcurrentMap<>(concurrentMap, breaks, new HashMap<>(), NO_NULL_PERMITS);

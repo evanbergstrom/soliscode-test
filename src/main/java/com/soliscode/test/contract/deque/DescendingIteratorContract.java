@@ -11,6 +11,7 @@ import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Deque#descendingIterator
 /// @since 1.0.0
-public interface DescendingIteratorContract<D extends Deque<E>, E> extends CollectionContractSupport<D, E> {
+public interface DescendingIteratorContract<D extends Deque<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<D, E> {
 
     /// Tests that the [descendingIterator][Deque#descendingIterator] method returns an iterator that traverses the
     /// elements in reverse order.

@@ -10,6 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Iterator#next()
-public interface NextContract<I extends Iterator<E>, E> extends IteratorContractSupport<I, E> {
+public interface NextContract<I extends Iterator<E>, E extends @Nullable Object> extends IteratorContractSupport<I, E> {
 
     /// Tests that `next()` returns each element of the source, once.
     @Test

@@ -7,6 +7,8 @@ package com.soliscode.test.contract.sortedmap;
 
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.sequencedmap.SequencedMapContract;
 
@@ -45,7 +47,8 @@ import com.soliscode.test.contract.sequencedmap.SequencedMapContract;
 /// @author evanbergstrom
 /// @see SortedMap
 /// @since 1.0.0
-public interface SortedMapContract<M extends SortedMap<K, V>, K, V> extends SequencedMapContract<M, K, V>,
+public interface SortedMapContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends SequencedMapContract<M, K, V>,
         ComparatorContract<M, K, V>,
         SubMapContract<M, K, V>,
         HeadMapContract<M, K, V>,

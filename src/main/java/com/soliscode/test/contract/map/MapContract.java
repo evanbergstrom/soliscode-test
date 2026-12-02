@@ -7,6 +7,8 @@ package com.soliscode.test.contract.map;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.object.ObjectContract;
 
@@ -45,7 +47,8 @@ import com.soliscode.test.contract.object.ObjectContract;
 /// @author evanbergstrom
 /// @see Map
 /// @since 1.0.0
-public interface MapContract<M extends Map<K, V>, K, V> extends ObjectContract<M>,
+public interface MapContract<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends ObjectContract<M>,
         SizeContract<M, K, V>,
         IsEmptyContract<M, K, V>,
         ContainsKeyContract<M, K, V>,

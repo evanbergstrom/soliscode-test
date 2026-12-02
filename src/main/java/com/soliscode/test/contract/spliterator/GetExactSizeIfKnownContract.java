@@ -7,6 +7,7 @@ package com.soliscode.test.contract.spliterator;
 
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#getExactSizeIfKnown()
-public interface GetExactSizeIfKnownContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface GetExactSizeIfKnownContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that `getExactSizeIfKnown` is `estimateSize()` where `SIZED`, and -1 where not: before a split, and
     /// after one, for the part and for what is left.

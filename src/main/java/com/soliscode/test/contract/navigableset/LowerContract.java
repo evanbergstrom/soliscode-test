@@ -8,6 +8,7 @@ package com.soliscode.test.contract.navigableset;
 import java.util.List;
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the type of elements
 /// @see java.util.NavigableSet#lower(Object)
 /// @since 0.1.2
-public interface LowerContract<S extends NavigableSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface LowerContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContractSupport<S, E> {
 
     /// Tests that [lower(E)][NavigableSet#lower(Object)] returns the greatest element strictly before the element, or
     /// `null` if there is none, as a [TreeSet][java.util.TreeSet] with the same elements and comparator does, for each

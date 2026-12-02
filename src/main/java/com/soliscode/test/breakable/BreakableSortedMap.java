@@ -102,7 +102,8 @@ import com.soliscode.test.methods.SortedMapMethods;
 // JdkObsolete: this is a breakable SortedMap (BreakableNavigableMap is the NavigableMap one). The finding is on the
 // implements clause, so only the class can carry the suppression; it uses no other obsolete type.
 @SuppressWarnings("JdkObsolete")
-public class BreakableSortedMap<K, V> extends BreakableMap<K, V> implements SortedMap<K, V> {
+public class BreakableSortedMap<K extends @Nullable Object, V extends @Nullable Object> extends BreakableMap<K, V>
+        implements SortedMap<K, V> {
 
     // ========== comparator() method breaks ==========
 
@@ -811,7 +812,7 @@ public class BreakableSortedMap<K, V> extends BreakableMap<K, V> implements Sort
     /// @param <K> the type of keys
     /// @param <V> the type of values
     public abstract static class AbstractBuilder<B extends AbstractBuilder<B, M, K, V>,
-            M extends BreakableSortedMap<K, V>, K, V>
+            M extends BreakableSortedMap<K, V>, K extends @Nullable Object, V extends @Nullable Object>
             extends BreakableMap.AbstractBuilder<B, M, K, V> {
 
         /// The currently configured comparator, or null for natural ordering.
@@ -935,7 +936,8 @@ public class BreakableSortedMap<K, V> extends BreakableMap<K, V> implements Sort
     /// @see BreakableSortedMap
     /// @see Break
     /// @see SortedMapMethods
-    public static class Builder<K, V> extends AbstractBuilder<Builder<K, V>, BreakableSortedMap<K, V>, K, V> {
+    public static class Builder<K extends @Nullable Object,
+            V extends @Nullable Object> extends AbstractBuilder<Builder<K, V>, BreakableSortedMap<K, V>, K, V> {
 
         /// Creates a new Builder with default configuration.
         ///
@@ -1109,7 +1111,7 @@ public class BreakableSortedMap<K, V> extends BreakableMap<K, V> implements Sort
     /// @param breaks the collection of breaks to apply, copied; must not be null
     /// @return a new BreakableSortedMap wrapping the specified SortedMap with the given breaks
     /// @throws NullPointerException if sortedMap or breaks is null
-    public static <K, V> BreakableSortedMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableSortedMap<K, V> wrap(
             final SortedMap<K, V> sortedMap,
             final Set<Break> breaks) {
         return new BreakableSortedMap<>(sortedMap, breaks, DEFAULT_METHOD_STATUSES, DEFAULT_PERMITS, DEFAULT_SAFETY);
@@ -1147,7 +1149,7 @@ public class BreakableSortedMap<K, V> extends BreakableMap<K, V> implements Sort
     ///         breaks and policies
     /// @throws NullPointerException if sortedMap or breaks is null, or if existing data
     ///                              violates the specified null policies
-    public static <K, V> BreakableSortedMap<K, V> wrap(
+    public static <K extends @Nullable Object, V extends @Nullable Object> BreakableSortedMap<K, V> wrap(
             final SortedMap<K, V> sortedMap,
             final Set<Break> breaks,
             final int permits) {

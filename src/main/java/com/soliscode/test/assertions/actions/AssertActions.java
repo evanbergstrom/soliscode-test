@@ -24,7 +24,7 @@ public final class AssertActions {
     /// @param expected the set of objects that should be consumed.
     /// @return a consumer that expects a specific set of objects.
     /// @see AssertConsumeOnly
-    public static <T> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected) {
+    public static <T extends @Nullable Object> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected) {
         return new AssertConsumeOnly<>(expected);
     }
 
@@ -34,8 +34,8 @@ public final class AssertActions {
     /// @param expected the set of objects that should be consumed.
     /// @param message the text to include in the exception.
     /// @return a consumer that expects a specific set of objects.
-    public static <T> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected,
-                                                             final @Nullable String message) {
+    public static <T extends @Nullable Object> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected,
+                                                                                final @Nullable String message) {
         return new AssertConsumeOnly<>(expected, message);
     }
 
@@ -45,8 +45,8 @@ public final class AssertActions {
     /// @param expected the set of objects that should be consumed.
     /// @param messageSupplier the supplier of the text to include in the exception.
     /// @return a consumer that expects a specific set of objects.
-    public static <T> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected,
-                                                             final @Nullable Supplier<String> messageSupplier) {
+    public static <T extends @Nullable Object> AssertConsumeOnly<T> consumeOnly(final Iterable<T> expected,
+            final @Nullable Supplier<String> messageSupplier) {
         return new AssertConsumeOnly<>(expected, messageSupplier);
     }
 
@@ -55,7 +55,7 @@ public final class AssertActions {
     /// @param expected the set of objects that should be consumed.
     /// @return a consumer that expects a specific set of objects.
     /// @see AssertConsumeExactly
-    public static <T> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected) {
+    public static <T extends @Nullable Object> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected) {
         return new AssertConsumeExactly<>(expected);
     }
 
@@ -66,8 +66,8 @@ public final class AssertActions {
     /// @param message the text to include in the exception.
     /// @return a consumer that expects a specific set of objects.
     /// @see AssertConsumeExactly
-    public static <T> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected,
-                                                       final @Nullable String message) {
+    public static <T extends @Nullable Object> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected,
+                                                                                      final @Nullable String message) {
         return new AssertConsumeExactly<>(expected, message);
     }
 
@@ -78,8 +78,8 @@ public final class AssertActions {
     /// @param messageSupplier the supplier of the text to include in the exception.
     /// @return a consumer that expects a specific set of objects.
     /// @see AssertConsumeExactly
-    public static <T> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected,
-                                                       final @Nullable Supplier<String> messageSupplier) {
+    public static <T extends @Nullable Object> AssertConsumeExactly<T> consumeExactly(final Iterable<T> expected,
+            final @Nullable Supplier<String> messageSupplier) {
         return new AssertConsumeExactly<>(expected, messageSupplier);
     }
 
@@ -88,7 +88,7 @@ public final class AssertActions {
     /// @param expected the number of objects to expect.
     /// @return a consumer that expects the specified number of objects.
     /// @see AssertConsumeCount
-    public static <T> AssertConsumeCount<T> consumeCount(final int expected) {
+    public static <T extends @Nullable Object> AssertConsumeCount<T> consumeCount(final int expected) {
         return new AssertConsumeCount<>(expected);
     }
 
@@ -99,8 +99,8 @@ public final class AssertActions {
     /// @param message the text to include in the exception.
     /// @return a consumer that expects the specified number of objects.
     /// @see AssertConsumeCount
-    public static <T> AssertConsumeCount<T> consumeCount(final int expected,
-                                                     final @Nullable String message) {
+    public static <T extends @Nullable Object> AssertConsumeCount<T> consumeCount(final int expected,
+                                                                                  final @Nullable String message) {
         return new AssertConsumeCount<>(expected, message);
     }
 
@@ -111,8 +111,8 @@ public final class AssertActions {
     /// @param messageSupplier the supplier of the text to include in the exception.
     /// @return a consumer that expects the specified number of objects.
     /// @see AssertConsumeCount
-    public static <T> AssertConsumeCount<T> consumeCount(final int expected,
-                                                     final @Nullable Supplier<String> messageSupplier) {
+    public static <T extends @Nullable Object> AssertConsumeCount<T> consumeCount(final int expected,
+            final @Nullable Supplier<String> messageSupplier) {
         return new AssertConsumeCount<>(expected, messageSupplier);
     }
 
@@ -120,7 +120,7 @@ public final class AssertActions {
     /// @param <T> the type of object being consumed.
     /// @return a consumer that expects no objects.
     /// @see AssertConsumeNone
-    public static <T> AssertConsumeNone<T> consumeNone() {
+    public static <T extends @Nullable Object> AssertConsumeNone<T> consumeNone() {
         return new AssertConsumeNone<>();
     }
 
@@ -130,7 +130,7 @@ public final class AssertActions {
     /// @param message the text to include in the exception.
     /// @return a consumer that expects no objects.
     /// @see AssertConsumeNone
-    public static <T> AssertConsumeNone<T> consumeNone(final @Nullable String message) {
+    public static <T extends @Nullable Object> AssertConsumeNone<T> consumeNone(final @Nullable String message) {
         return new AssertConsumeNone<>(message);
     }
 
@@ -140,7 +140,8 @@ public final class AssertActions {
     /// @param messageSupplier the supplier of the text to include in the exception.
     /// @return a consumer that expects no objects.
     /// @see AssertConsumeNone
-    public static <T> AssertConsumeNone<T> consumeNone(final @Nullable Supplier<String> messageSupplier) {
+    public static <T extends @Nullable Object> AssertConsumeNone<T> consumeNone(
+            final @Nullable Supplier<String> messageSupplier) {
         return new AssertConsumeNone<>(messageSupplier);
     }
 }

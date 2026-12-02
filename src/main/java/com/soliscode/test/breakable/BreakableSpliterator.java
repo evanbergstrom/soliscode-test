@@ -31,7 +31,7 @@ import com.soliscode.test.MethodStatus;
 /// @author evanbergstrom
 /// @since 1.0
 /// @see Spliterator
-public class BreakableSpliterator<E> extends AbstractBreakable implements Spliterator<E> {
+public class BreakableSpliterator<E extends @Nullable Object> extends AbstractBreakable implements Spliterator<E> {
 
     /// The spliterator looks empty through every method that traverses, splits or sizes it: it passes no element to
     /// the action of [tryAdvance(Consumer)][#tryAdvance(Consumer)] or

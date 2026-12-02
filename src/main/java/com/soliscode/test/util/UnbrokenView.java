@@ -5,6 +5,7 @@
 
 package com.soliscode.test.util;
 
+import org.jspecify.annotations.Nullable;
 /// An iterable that can give its elements without its breaks: a breakable, which the helpers of [IterableTestUtils]
 /// read through [#unbroken()], so that counting or comparing its elements does not trip a break it was made with.
 ///
@@ -13,7 +14,7 @@ package com.soliscode.test.util;
 ///
 /// @param <E> the element type
 /// @since 0.1.5
-public interface UnbrokenView<E> extends Iterable<E> {
+public interface UnbrokenView<E extends @Nullable Object> extends Iterable<E> {
 
     /// Returns the elements without the breaks: the iterable or collection this one wraps.
     ///

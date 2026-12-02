@@ -7,6 +7,7 @@ package com.soliscode.test.contract.map;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Map#replace(Object, Object)
 /// @since 1.0.0
-public interface ReplaceTwoArgContract<M extends Map<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface ReplaceTwoArgContract<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Tests that the [replace][Map#replace(Object, Object)] method returns `null` if the key is not present.
     ///

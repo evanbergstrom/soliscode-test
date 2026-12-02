@@ -37,7 +37,7 @@ public final class FutureProviders {
     /// @param <V>      the type of its result
     /// @return the provider
     /// @throws NullPointerException if an argument is null
-    public static <F extends Future<V>, V> FutureProvider<F, V> completedBy(
+    public static <F extends Future<V>, V extends @Nullable Object> FutureProvider<F, V> completedBy(
             final Supplier<? extends F> make, final BiConsumer<? super F, ? super @Nullable V> complete,
             final BiConsumer<? super F, ? super Exception> fail, final Supplier<? extends V> values) {
         Objects.requireNonNull(make, "make");
@@ -87,7 +87,7 @@ public final class FutureProviders {
     /// @param <V>    the type of its result
     /// @return the provider
     /// @throws NullPointerException if an argument is null
-    public static <F extends Future<V>, V> FutureProvider<F, V> ofTask(
+    public static <F extends Future<V>, V extends @Nullable Object> FutureProvider<F, V> ofTask(
             final Function<? super Callable<@Nullable V>, ? extends F> make, final Consumer<? super F> run,
             final Supplier<? extends V> values) {
         Objects.requireNonNull(make, "make");
@@ -156,7 +156,7 @@ public final class FutureProviders {
 
     /// What a task's computation does when run: set by the source before it runs the task, read by the thread that
     /// runs it, which is the same thread.
-    private static final class Outcome<V> {
+    private static final class Outcome<V extends @Nullable Object> {
         private boolean failed;
         private @Nullable V result;
 

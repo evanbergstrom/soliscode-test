@@ -18,7 +18,7 @@ import org.opentest4j.AssertionFailedError;
 ///
 /// @param <T> the type the comparator compares
 /// @since 0.1.4
-public interface ComparatorContractSupport<T> extends ComparatorProviderSupport<T> {
+public interface ComparatorContractSupport<T extends @Nullable Object> extends ComparatorProviderSupport<T> {
 
     /// Whether the comparator under test claims that its ordering is consistent with `equals`: that
     /// `compare(x, y) == 0` exactly when `x.equals(y)`. [Comparator]'s Javadoc does not require it; the contract
@@ -105,7 +105,7 @@ public interface ComparatorContractSupport<T> extends ComparatorProviderSupport<
     /// @param tier its tier, from 0, lowest first
     /// @param index its index in the tier
     /// @param <T> the type of the samples
-    record Sample<T>(T value, int tier, int index) {
+    record Sample<T extends @Nullable Object>(T value, int tier, int index) {
 
         /// Returns the sample, with its tier and index.
         ///
@@ -120,7 +120,7 @@ public interface ComparatorContractSupport<T> extends ComparatorProviderSupport<
     ///
     /// @param sample the sample, or `null` for the null law sample
     /// @param <T> the type of the samples
-    record LawSample<T>(@Nullable Sample<T> sample) {
+    record LawSample<T extends @Nullable Object>(@Nullable Sample<T> sample) {
 
         /// Returns the sample's value, or `null` for the null law sample.
         ///
@@ -142,7 +142,7 @@ public interface ComparatorContractSupport<T> extends ComparatorProviderSupport<
     /// where one object appears twice. They give the `thenComparing` tests their tie-breaker and their keys.
     ///
     /// @param <T> the type of the samples
-    final class SamplePositions<T> {
+    final class SamplePositions<T extends @Nullable Object> {
 
         private final IdentityHashMap<T, Integer> positions = new IdentityHashMap<>();
 

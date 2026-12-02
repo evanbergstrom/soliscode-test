@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#characteristics()
-public interface ReportedCharacteristicsContract<S extends Spliterator<E>, E>
+public interface ReportedCharacteristicsContract<S extends Spliterator<E>, E extends @Nullable Object>
         extends SpliteratorContractSupport<S, E> {
 
     /// Tests that an `ORDERED` spliterator's parts, split until no part splits and traversed prefix first, encounter
@@ -246,8 +246,8 @@ public interface ReportedCharacteristicsContract<S extends Spliterator<E>, E>
     /// @param expected the source's comparator, `null` for natural order
     /// @param actual the spliterator's
     /// @param elements the elements to compare
-    private static <T> void assertSameOrdering(final @Nullable Comparator<? super T> expected,
-                                               final @Nullable Comparator<? super T> actual, final List<T> elements) {
+    private static <T extends @Nullable Object> void assertSameOrdering(final @Nullable Comparator<? super T> expected,
+            final @Nullable Comparator<? super T> actual, final List<T> elements) {
         if (expected == null) {
             assertNull(actual, "getComparator() of a spliterator over a source sorted in natural order");
             return;

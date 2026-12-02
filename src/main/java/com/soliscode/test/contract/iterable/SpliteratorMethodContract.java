@@ -10,6 +10,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -67,7 +68,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see Spliterator
 /// @since 1.0.0
 @SuppressWarnings("MagicConstant")
-public interface SpliteratorMethodContract<I extends Iterable<E>, E> extends IteratorMethodContract<I, E> {
+public interface SpliteratorMethodContract<I extends Iterable<E>,
+        E extends @Nullable Object> extends IteratorMethodContract<I, E> {
 
     /// The spliterator characteristics the contract checks, as an unmodifiable list.
     List<Integer> CHARACTERISTIC_VALUES = List.of(SIZED, SUBSIZED, SORTED, CONCURRENT, DISTINCT, IMMUTABLE, NONNULL);

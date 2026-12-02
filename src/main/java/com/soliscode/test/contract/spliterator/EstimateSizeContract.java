@@ -7,6 +7,7 @@ package com.soliscode.test.contract.spliterator;
 
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator#estimateSize()
-public interface EstimateSizeContract<S extends Spliterator<E>, E> extends SpliteratorContractSupport<S, E> {
+public interface EstimateSizeContract<S extends Spliterator<E>,
+        E extends @Nullable Object> extends SpliteratorContractSupport<S, E> {
 
     /// Tests that after a split that returns a part, neither the part's estimate nor the spliterator's is more than
     /// the spliterator's before the split.

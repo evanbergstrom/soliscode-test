@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see Future
-public class BreakableFuture<V> extends AbstractBreakable implements Future<V> {
+public class BreakableFuture<V extends @Nullable Object> extends AbstractBreakable implements Future<V> {
 
     /// **Purpose:** `isDone` reports a pending future as done.
     ///
@@ -467,7 +467,7 @@ public class BreakableFuture<V> extends AbstractBreakable implements Future<V> {
     /// @throws ExecutionException if it failed
     /// @throws InterruptedException if the thread is interrupted while it waits
     @Override
-    // NullAway: a null result is a result, as Future permits (#13 types V), and GET_DOES_NOT_WAIT and
+    // NullAway: a null result is a result, as Future permits, and GET_DOES_NOT_WAIT and
     // GET_RETURNS_NULL_ONCE_SUCCEEDED return null for one, on purpose.
     @SuppressWarnings("NullAway")
     public V get() throws InterruptedException, ExecutionException {
@@ -536,7 +536,7 @@ public class BreakableFuture<V> extends AbstractBreakable implements Future<V> {
     /// @throws InterruptedException if the thread is interrupted while it waits
     /// @throws TimeoutException if it is not done by the timeout
     @Override
-    // NullAway: a null result is a result, as Future permits (#13 types V), and TIMED_GET_DOES_NOT_TIME_OUT
+    // NullAway: a null result is a result, as Future permits, and TIMED_GET_DOES_NOT_TIME_OUT
     // returns null for one, on purpose.
     @SuppressWarnings("NullAway")
     public V get(final long timeout, final TimeUnit unit)
@@ -587,7 +587,7 @@ public class BreakableFuture<V> extends AbstractBreakable implements Future<V> {
     /// @return the result
     /// @throws IllegalStateException if it has not succeeded
     @Override
-    // NullAway: a null result is a result, as Future permits (#13 types V), and RESULT_NOW_RETURNS_NULL_WHILE_PENDING
+    // NullAway: a null result is a result, as Future permits, and RESULT_NOW_RETURNS_NULL_WHILE_PENDING
     // and RESULT_NOW_RETURNS_NULL_ONCE_FAILED return null, on purpose.
     @SuppressWarnings("NullAway")
     public V resultNow() {

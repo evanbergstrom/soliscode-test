@@ -7,6 +7,7 @@ package com.soliscode.test.contract.list;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see List#add(Object)
 /// @since 1.0.0
-public interface ListAddContract<L extends List<E>, E> extends AddContract<L, E> {
+public interface ListAddContract<L extends List<E>, E extends @Nullable Object> extends AddContract<L, E> {
 
     /// Tests that the [add][List#add] method successfully appends elements to the end of the list.
     ///

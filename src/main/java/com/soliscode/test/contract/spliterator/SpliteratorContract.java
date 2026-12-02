@@ -7,6 +7,8 @@ package com.soliscode.test.contract.spliterator;
 
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Contract for the [Spliterator] interface.**
 ///
 /// A test class implements it with a [com.soliscode.test.provider.SpliteratorProvider] of the spliterator under
@@ -42,7 +44,7 @@ import java.util.Spliterator;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Spliterator
-public interface SpliteratorContract<S extends Spliterator<E>, E>
+public interface SpliteratorContract<S extends Spliterator<E>, E extends @Nullable Object>
         extends TryAdvanceContract<S, E>, ForEachRemainingContract<S, E>, TrySplitContract<S, E>,
         EstimateSizeContract<S, E>, GetExactSizeIfKnownContract<S, E>, CharacteristicsContract<S, E>,
         HasCharacteristicsContract<S, E>, GetComparatorContract<S, E>, ReportedCharacteristicsContract<S, E> {

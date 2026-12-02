@@ -360,7 +360,8 @@ import com.soliscode.test.methods.CollectionMethods;
 /// @see BreakableSortedSet
 /// @see NavigableSet
 /// @see java.util.TreeSet
-public class BreakableNavigableSet<E> extends BreakableSortedSet<E> implements NavigableSet<E> {
+public class BreakableNavigableSet<E extends @Nullable Object> extends BreakableSortedSet<E>
+        implements NavigableSet<E> {
 
     // ========== Navigation Method Breaks ==========
 
@@ -930,7 +931,8 @@ public class BreakableNavigableSet<E> extends BreakableSortedSet<E> implements N
     /// [SUBSET_OPERATIONS_IGNORE_OUT_OF_RANGE_ADD][#SUBSET_OPERATIONS_IGNORE_OUT_OF_RANGE_ADD].
     ///
     /// @param <E> the element type
-    private static final class RangeIgnoringView<E> extends AbstractSet<E> implements NavigableSet<E> {
+    private static final class RangeIgnoringView<E extends @Nullable Object> extends AbstractSet<E>
+            implements NavigableSet<E> {
         private final NavigableSet<E> view;
 
         RangeIgnoringView(final NavigableSet<E> viewArg) {
@@ -1091,7 +1093,7 @@ public class BreakableNavigableSet<E> extends BreakableSortedSet<E> implements N
     /// @see BreakableSortedSet.Builder
     /// @see BreakableNavigableSet
     /// @since 1.0.0
-    public static class Builder<E>
+    public static class Builder<E extends @Nullable Object>
             extends BreakableSortedSet.AbstractBuilder<Builder<E>, BreakableNavigableSet<E>, E> {
 
         /// Creates a new builder with default configuration.

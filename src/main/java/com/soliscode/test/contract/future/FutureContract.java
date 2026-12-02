@@ -7,6 +7,8 @@ package com.soliscode.test.contract.future;
 
 import java.util.concurrent.Future;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Contract for the [Future] interface.**
 ///
 /// A test class implements it with a [com.soliscode.test.provider.FutureProvider] of new, pending futures of the
@@ -35,7 +37,8 @@ import java.util.concurrent.Future;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see Future
-public interface FutureContract<F extends Future<V>, V> extends CancelContract<F, V>, IsCancelledContract<F, V>,
+public interface FutureContract<F extends Future<V>, V extends @Nullable Object>
+        extends CancelContract<F, V>, IsCancelledContract<F, V>,
         IsDoneContract<F, V>, GetContract<F, V>, TimedGetContract<F, V>, ResultNowContract<F, V>,
         ExceptionNowContract<F, V>, StateContract<F, V> {
 }

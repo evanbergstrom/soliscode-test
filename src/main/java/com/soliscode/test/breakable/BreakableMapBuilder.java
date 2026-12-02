@@ -8,6 +8,8 @@ package com.soliscode.test.breakable;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 /// A builder for breakable maps.
 ///
 /// It adds to [BreakableBuilder] a way to build a map that holds given entries as well as those added to the
@@ -17,7 +19,8 @@ import java.util.Map;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0.0
-public interface BreakableMapBuilder<M extends Breakable & Map<K, V>, K, V> extends BreakableBuilder<M> {
+public interface BreakableMapBuilder<M extends Breakable & Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends BreakableBuilder<M> {
 
     /// Builds a breakable map that holds the builder's entries and then `entries`.
     ///

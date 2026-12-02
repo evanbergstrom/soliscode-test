@@ -74,7 +74,7 @@ public interface ExecutorServiceContractSupport<E extends ExecutorService> exten
     ///
     /// @param <E> the type of the executor
     @FunctionalInterface
-    interface ExecutorCall<E> {
+    interface ExecutorCall<E extends @Nullable Object> {
         /// Runs the test.
         ///
         /// @param executor the executor
@@ -131,7 +131,7 @@ public interface ExecutorServiceContractSupport<E extends ExecutorService> exten
         /// @param value the value
         /// @param <T>   its type
         /// @return the task
-        public <T> Callable<T> callable(final T value) {
+        public <T extends @Nullable Object> Callable<T> callable(final T value) {
             return () -> {
                 pass();
                 return value;

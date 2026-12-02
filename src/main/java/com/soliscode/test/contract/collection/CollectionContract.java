@@ -7,6 +7,8 @@ package com.soliscode.test.contract.collection;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.contract.CollectionContractConfig;
 import com.soliscode.test.contract.iterable.IterableContract;
@@ -51,7 +53,7 @@ import com.soliscode.test.methods.CollectionMethods;
 /// @author evanbergstrom
 /// @see Collection
 /// @since 1.0.0
-public interface CollectionContract<C extends Collection<E>, E> extends IterableContract<C, E>,
+public interface CollectionContract<C extends Collection<E>, E extends @Nullable Object> extends IterableContract<C, E>,
         CollectionContractConfig,
         AddContract<C, E>,
         AddAllContract<C, E>,

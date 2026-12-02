@@ -35,7 +35,7 @@ import com.soliscode.test.methods.IterableMethods;
 /// @author evanbergstrom
 /// @since 1.0
 /// @see Iterator
-public class BreakableIterator<E> extends AbstractBreakable implements Iterator<E> {
+public class BreakableIterator<E extends @Nullable Object> extends AbstractBreakable implements Iterator<E> {
 
     /// The iterator will always have no elements: the constructor replaces the underlying iterator with an empty one.
     /// **Affected Methods:** [hasNext()][#hasNext()], [next()][#next()],
@@ -503,8 +503,9 @@ public class BreakableIterator<E> extends AbstractBreakable implements Iterator<
     /// @param sourceSizeArg the probe of the source's size
     /// @param <T> the element type
     /// @return the wrapped iterator, or `iteratorArg`
-    static <T> Iterator<T> withWeakConsistencyBreaks(final Iterator<T> iteratorArg, final Set<Break> breaks,
-                                                     final IntSupplier sourceSizeArg) {
+    static <T extends @Nullable Object> Iterator<T> withWeakConsistencyBreaks(final Iterator<T> iteratorArg,
+            final Set<Break> breaks,
+            final IntSupplier sourceSizeArg) {
         if (!hasWeakConsistencyBreak(breaks)) {
             return iteratorArg;
         }

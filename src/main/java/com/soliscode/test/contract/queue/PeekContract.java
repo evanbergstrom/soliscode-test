@@ -8,6 +8,7 @@ package com.soliscode.test.contract.queue;
 import java.util.List;
 import java.util.Queue;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see Queue#peek
 /// @since 1.0.0
-public interface PeekContract<Q extends Queue<E>, E> extends CollectionContractSupport<Q, E> {
+public interface PeekContract<Q extends Queue<E>, E extends @Nullable Object> extends CollectionContractSupport<Q, E> {
 
     /// Tests that the [peek][Queue#peek] method correctly retrieves the head of the queue.
     ///

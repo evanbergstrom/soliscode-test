@@ -12,6 +12,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /// Factories of [ComparatorProvider]s: a comparator with given tiers, the natural and reverse orders over a
 /// [ComparableProvider]'s samples, and `String.CASE_INSENSITIVE_ORDER`.
 ///
@@ -29,8 +31,8 @@ public final class ComparatorProviders {
     /// @return the provider
     /// @throws NullPointerException if `comparator`, `tiers`, a tier or a sample is null
     /// @throws IllegalArgumentException if there are no tiers, or a tier is empty
-    public static <T> ComparatorProvider<T> of(final Comparator<T> comparator,
-                                               final List<? extends List<? extends T>> tiers) {
+    public static <T extends @Nullable Object> ComparatorProvider<T> of(final Comparator<T> comparator,
+                                                                        final List<? extends List<? extends T>> tiers) {
         Objects.requireNonNull(comparator, "comparator");
         List<List<T>> copy = ComparableProviders.checkedCopy(tiers, "comparator");
         return new ComparatorProvider<>() {
@@ -56,7 +58,8 @@ public final class ComparatorProviders {
     /// @throws NullPointerException if `comparator`, `samples` or a sample is null
     /// @throws IllegalArgumentException if there are no samples
     @SafeVarargs
-    public static <T> ComparatorProvider<T> ascending(final Comparator<T> comparator, final T... samples) {
+    public static <T extends @Nullable Object> ComparatorProvider<T> ascending(final Comparator<T> comparator,
+            final T... samples) {
         Objects.requireNonNull(samples, "samples");
         for (int i = 0; i < samples.length; i++) {
             Objects.requireNonNull(samples[i], "sample " + i);

@@ -42,7 +42,8 @@ public final class AssertEqualsByIdentity {
     /// @param actual    The iterable that should contain the elements.
     /// @throws AssertionFailedError if the iterable does not contain all the elements or if either of the iterable
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected,
+            final Iterable<?> actual) {
         checkEquals(asIterable(expected), actual, null);
     }
 
@@ -54,7 +55,8 @@ public final class AssertEqualsByIdentity {
     /// @param actual    The array that should contain the elements.
     /// @throws AssertionFailedError if the array does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected,
+            final E[] actual) {
         checkEquals(expected, asIterable(actual), null);
     }
 
@@ -80,8 +82,8 @@ public final class AssertEqualsByIdentity {
     /// @param message   The message to supply if the assertion fails.
     /// @throws AssertionFailedError if the iterable does not contain all the elements or if either of the iterable
     ///                              arguments is `null`.
-    public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
-                                                  final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
+                                                                           final @Nullable String message) {
         checkEquals(asIterable(expected), actual, message);
     }
 
@@ -94,8 +96,8 @@ public final class AssertEqualsByIdentity {
     /// @param message   The message to supply if the assertion fails.
     /// @throws AssertionFailedError if the iterable does not contain all the elements or if either of the arguments
     ///                              is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
-                                                  final @Nullable String message) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
+                                                                           final @Nullable String message) {
         checkEquals(expected, asIterable(actual), message);
     }
 
@@ -121,8 +123,8 @@ public final class AssertEqualsByIdentity {
    /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
    /// @throws AssertionFailedError if the iterable does not contain all the elements or if either of the
    ///                              arguments is null.
-   public static <E> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
-                                       final @Nullable Supplier<String> messageSupplier) {
+   public static <E extends @Nullable Object> void assertEqualsByIdentity(final E[] expected, final Iterable<?> actual,
+           final @Nullable Supplier<String> messageSupplier) {
         checkEquals(asIterable(expected), actual, messageSupplier);
    }
 
@@ -135,8 +137,8 @@ public final class AssertEqualsByIdentity {
     /// @param messageSupplier   The supplier to call top generate  message to supply if the assertion fails.
     /// @throws AssertionFailedError if the iterable does not contain all the elements or if either of the
     ///                              arguments is null.
-    public static <E> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
-                                                  final @Nullable Supplier<String> messageSupplier) {
+    public static <E extends @Nullable Object> void assertEqualsByIdentity(final Iterable<?> expected, final E[] actual,
+            final @Nullable Supplier<String> messageSupplier) {
         checkEquals(expected, asIterable(actual), messageSupplier);
     }
 

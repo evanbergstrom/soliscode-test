@@ -9,6 +9,27 @@ For the full list of changes in each release, see [RELEASES.md](../../RELEASES.m
 3. Read the section below for each release between yours and the new one, and make the changes it lists.
 4. Build, and fix each use of a deprecated class or member that the compiler reports.
 
+## Upgrading to 0.1.8 from 0.1.7
+
+**Summary:** the type parameters take nullable type arguments (T-0013). Java code compiles as before; the `Map.Entry` contracts gain null tests that run by default, and code checked by NullAway or written in Kotlin may need a nullable type argument in two places.
+
+- **`MapEntryContract` tests null keys and values.** Five new tests check `equals`, `hashCode` and `setValue` with a `null` key or value, where `permitNullKeys()` and `permitNullValues()` say the entry permits one, `true` by default. A test of an entry that refuses a null, whose source then throws `NullPointerException`, overrides them:
+
+  ```java
+  @Override
+  public boolean permitNullKeys() {
+      return false;   // Map.entry, or a TreeMap's entry with natural ordering
+  }
+
+  @Override
+  public boolean permitNullValues() {
+      return false;   // Map.entry
+  }
+  ```
+
+- **`CollectionTestUtils.listOf` and `AssertConsumeCount.accept` no longer take `@Nullable` arguments for a non-null type.** Java callers see no change. In NullAway-checked code, a `listOf(a, null)` assigned to a `List<String>` is now a finding: declare `List<@Nullable String>`. A Kotlin override of `accept(obj: T?)` becomes `accept(obj: T)`, with a nullable `T`.
+- **New:** a test may use `BreakableList<@Nullable String>`, `ListContract<L, @Nullable String>` and the like; `Providers.nullable` gives the provider of the nullable type ([How to supply instances and elements](how-to/supply-instances-and-elements.md#a-nullable-element-type)).
+
 ## Upgrading to 0.1.7 from 0.1.6
 
 **Summary:** some tests of `ObjectContract`, which `IterableContract`, `MapContract` and every collection and map contract extend, now check what they did not, and may fail where they passed (T-0070).

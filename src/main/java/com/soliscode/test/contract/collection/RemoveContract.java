@@ -8,6 +8,7 @@ package com.soliscode.test.contract.collection;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -55,7 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @author evanbergstrom
 /// @see Collection#remove
 /// @since 1.0.0
-public interface RemoveContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface RemoveContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [remove][Collection#remove] method returns `false` when called on an empty collection.
     ///
@@ -137,6 +139,9 @@ public interface RemoveContract<C extends Collection<E>, E> extends CollectionCo
     /// @since 1.0.0
     @DisplayName("remove(Object) handles null values correctly")
     @Test
+    // NullAway: passes a list holding null to the provider on purpose, where permitNulls() says the collection
+    // permits one.
+    @SuppressWarnings("NullAway")
     default void removeWithNullValueReturnsExpectedResults() {
         if (supportsMethod(CollectionMethods.REMOVE) && permitNulls()) {
             List<E> values = elementProvider().createUniqueInstances(2);

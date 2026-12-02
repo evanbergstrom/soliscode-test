@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.function.Executable;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -28,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <V> the value type
 /// @see ConcurrentMap
 /// @since 0.1.2
-public interface ConcurrentMapContractSupport<M extends ConcurrentMap<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface ConcurrentMapContractSupport<M extends ConcurrentMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// {@inheritDoc}
     ///
@@ -82,7 +84,8 @@ public interface ConcurrentMapContractSupport<M extends ConcurrentMap<K, V>, K, 
     /// @param expected the result the call may give instead of throwing
     /// @param call the call
     /// @param description what the call is, for the message
-    default <T> void assertResultOrNullPointer(final T expected, final Supplier<T> call, final String description) {
+    default <T extends @Nullable Object> void assertResultOrNullPointer(final T expected, final Supplier<T> call,
+            final String description) {
         try {
             assertEquals(expected, call.get(), description);
         } catch (final NullPointerException e) {

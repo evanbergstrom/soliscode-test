@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.Spliterator;
 import java.util.stream.Stream;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -55,7 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 /// @see Collection#parallelStream
 /// @see Stream
 /// @since 1.0.0
-public interface StreamContract<C extends Collection<E>, E> extends CollectionContractSupport<C, E> {
+public interface StreamContract<C extends Collection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Tests that the [stream][Collection#stream] method works for an empty collection.
     ///

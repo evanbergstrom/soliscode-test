@@ -8,6 +8,7 @@ package com.soliscode.test.contract.navigableset;
 import java.util.List;
 import java.util.NavigableSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <E> the type of elements
 /// @see java.util.NavigableSet#ceiling(Object)
 /// @since 0.1.2
-public interface CeilingContract<S extends NavigableSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface CeilingContract<S extends NavigableSet<E>,
+        E extends @Nullable Object> extends SortedSetContractSupport<S, E> {
 
     /// Tests that [ceiling(E)][NavigableSet#ceiling(Object)] returns the least element equal to or after the element,
     /// or `null` if there is none, as a [TreeSet][java.util.TreeSet] with the same elements and comparator does, for

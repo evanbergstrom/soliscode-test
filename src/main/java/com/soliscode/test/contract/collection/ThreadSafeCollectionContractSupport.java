@@ -7,6 +7,8 @@ package com.soliscode.test.contract.collection;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.support.CollectionContractSupport;
 
 import static com.soliscode.test.assertions.collection.CollectionAssertions.assertContains;
@@ -20,7 +22,7 @@ import static com.soliscode.test.assertions.collection.CollectionAssertions.asse
 /// @param <C> The collection type being tested.
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface ThreadSafeCollectionContractSupport<C extends Collection<E>, E>
+public interface ThreadSafeCollectionContractSupport<C extends Collection<E>, E extends @Nullable Object>
         extends CollectionContractSupport<C, E> {
 
     /// Asserts that a collection's size agrees with its elements, and that it holds no `null`: what a race between

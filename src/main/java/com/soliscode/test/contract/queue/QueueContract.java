@@ -7,6 +7,8 @@ package com.soliscode.test.contract.queue;
 
 import java.util.Queue;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.collection.CollectionContract;
 import com.soliscode.test.methods.QueueMethods;
 
@@ -43,7 +45,7 @@ import com.soliscode.test.methods.QueueMethods;
 /// @author evanbergstrom
 /// @see Queue
 /// @since 1.0.0
-public interface QueueContract<Q extends Queue<E>, E> extends CollectionContract<Q, E>,
+public interface QueueContract<Q extends Queue<E>, E extends @Nullable Object> extends CollectionContract<Q, E>,
         ElementContract<Q, E>,
         OfferContract<Q, E>,
         PeekContract<Q, E>,

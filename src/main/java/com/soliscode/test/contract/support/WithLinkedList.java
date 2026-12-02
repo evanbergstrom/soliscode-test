@@ -7,6 +7,8 @@ package com.soliscode.test.contract.support;
 
 import java.util.LinkedList;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.CollectionProvider;
 import com.soliscode.test.provider.CollectionProviders;
 
@@ -20,7 +22,7 @@ import com.soliscode.test.provider.CollectionProviders;
 /// @since 1.0
 /// @see CollectionProvider
 /// @see LinkedList
-public interface WithLinkedList<E> extends CollectionProviderSupport<LinkedList<E>, E> {
+public interface WithLinkedList<E extends @Nullable Object> extends CollectionProviderSupport<LinkedList<E>, E> {
 
     // Returns a collection objectProvider that can be used to create instances of [LinkedList].
     /// @return a `LinkedList` collection objectProvider.

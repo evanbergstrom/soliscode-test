@@ -7,6 +7,8 @@ package com.soliscode.test.contract.support;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.MapEntryProvider;
 
 /// Interface for contract classes that test a map entry, made by a [MapEntryProvider].
@@ -15,7 +17,8 @@ import com.soliscode.test.provider.MapEntryProvider;
 /// @param <K> the key type
 /// @param <V> the value type
 /// @since 0.1.3
-public interface MapEntryProviderSupport<T extends Map.Entry<K, V>, K, V> {
+public interface MapEntryProviderSupport<T extends Map.Entry<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> {
 
     /// Returns the provider of the sources, and the entries under test in them.
     ///

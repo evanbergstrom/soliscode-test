@@ -19,7 +19,7 @@ import org.jspecify.annotations.Nullable;
 /// @param <V> the type of its result
 /// @since 0.1.4
 /// @see FutureProvider
-public interface FutureSource<F extends Future<V>, V> {
+public interface FutureSource<F extends Future<V>, V extends @Nullable Object> {
 
     /// Returns the future.
     ///

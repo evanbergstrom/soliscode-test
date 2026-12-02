@@ -16,6 +16,8 @@ import java.util.SequencedMap;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import org.jspecify.annotations.Nullable;
+
 /// Support for the contracts of sorted, navigable and sequenced maps.
 ///
 /// A test builds the map from known entries, then compares what the map returns with what a [TreeMap] holding the
@@ -26,7 +28,8 @@ import java.util.TreeMap;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0
-public interface OrderedMapContractSupport<M extends Map<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface OrderedMapContractSupport<M extends Map<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Returns [#defaultSize()] entries with unique keys and values, in the order they were made.
     ///

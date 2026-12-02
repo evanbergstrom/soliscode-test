@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sortedset;
 import java.util.List;
 import java.util.SortedSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the type of elements
 /// @see SortedSet#addFirst(Object)
 /// @since 0.1.2
-public interface SortedAddFirstContract<S extends SortedSet<E>, E> extends AddFirstContract<S, E> {
+public interface SortedAddFirstContract<S extends SortedSet<E>, E extends @Nullable Object>
+        extends AddFirstContract<S, E> {
 
     /// Tests that [addFirst(E)][SortedSet#addFirst(Object)] throws [UnsupportedOperationException] for an element.
     // DoNotCall: the test calls addFirst on a SortedSet on purpose, to check that it throws, as SortedSet requires

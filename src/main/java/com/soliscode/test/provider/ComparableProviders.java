@@ -11,6 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /// Factories of [ComparableProvider]s: providers of given tiers, and samples of `Integer`, `String` and `BigDecimal`.
 ///
 /// @since 0.1.3
@@ -89,7 +91,8 @@ public final class ComparableProviders {
     /// @param kind  the kind of provider, for the message: `"comparable"` or `"comparator"`
     /// @param <T> the type of the samples
     /// @return an unmodifiable copy
-    static <T> List<List<T>> checkedCopy(final List<? extends List<? extends T>> tiers, final String kind) {
+    static <T extends @Nullable Object> List<List<T>> checkedCopy(final List<? extends List<? extends T>> tiers,
+            final String kind) {
         Objects.requireNonNull(tiers, "tiers");
         if (tiers.isEmpty()) {
             throw new IllegalArgumentException("no tiers: a " + kind + " provider needs at least one sample");

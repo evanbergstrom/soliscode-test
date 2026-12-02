@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.Spliterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -75,7 +76,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type being tested
 /// @see SortedSet
 /// @since 0.1.2
-public interface SortedSetContract<S extends SortedSet<E>, E> extends SetContract<S, E>, SequencedSetContract<S, E>,
+public interface SortedSetContract<S extends SortedSet<E>, E extends @Nullable Object>
+        extends SetContract<S, E>, SequencedSetContract<S, E>,
         ComparatorContract<S, E>,
         FirstContract<S, E>,
         LastContract<S, E>,

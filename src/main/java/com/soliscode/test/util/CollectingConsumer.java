@@ -11,13 +11,15 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import org.jspecify.annotations.Nullable;
+
 /// Collects the arguments for each call to the [accept()][Consumer#accept] method.
 ///
 /// @param <E> The type of the parameter for the `accept` method.
 ///
 /// @author evanbergstrom
 /// @since 1.0
-public class CollectingConsumer<E> implements Consumer<E> {
+public class CollectingConsumer<E extends @Nullable Object> implements Consumer<E> {
 
     private final List<E> collected = new ArrayList<>();
 

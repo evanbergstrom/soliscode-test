@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.SequencedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @see SequencedMap#reversed()
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface ReversedContract<M extends SequencedMap<K, V>, K, V> extends OrderedMapContractSupport<M, K, V> {
+public interface ReversedContract<M extends SequencedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends OrderedMapContractSupport<M, K, V> {
 
     /// Verifies that `reversed()` returns a reversed view of the map or throws
     /// [UnsupportedOperationException] if not supported.

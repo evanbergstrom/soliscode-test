@@ -8,6 +8,7 @@ package com.soliscode.test.contract.sequencedmap;
 import java.util.SequencedMap;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -46,7 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @see SequencedMap#sequencedKeySet()
 /// @author evanbergstrom
 /// @since 1.0.0
-public interface SequencedKeySetContract<M extends SequencedMap<K, V>, K, V> extends MapContractSupport<M, K, V> {
+public interface SequencedKeySetContract<M extends SequencedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends MapContractSupport<M, K, V> {
 
     /// Verifies that `sequencedKeySet()` returns a sequenced set of keys or
     /// throws [UnsupportedOperationException] if not supported.

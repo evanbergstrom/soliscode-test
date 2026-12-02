@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.SortedMap;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <K> the type of keys
 /// @param <V> the type of values
 /// @since 1.0
-public interface SubMapContract<M extends SortedMap<K, V>, K, V> extends OrderedMapContractSupport<M, K, V> {
+public interface SubMapContract<M extends SortedMap<K, V>, K extends @Nullable Object,
+        V extends @Nullable Object> extends OrderedMapContractSupport<M, K, V> {
 
     /// Tests that [subMap(Object, Object)][SortedMap#subMap(Object, Object)] returns the entries from the first key,
     /// included, to the second, excluded, as a [TreeMap][java.util.TreeMap] with the same entries and comparator does.

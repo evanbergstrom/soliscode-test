@@ -13,6 +13,8 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /// A collection objectProvider that uses a set of functions to construct instances of the collection. There are four
 /// elements required to create a collection objectProvider using this class:
 /// - Default constructor function
@@ -29,7 +31,8 @@ import java.util.function.Supplier;
 /// @param <I> the iterable type.
 /// @author evanbergstrom
 /// @since 1.0.0
-public class FunctionalCollectionProvider<I extends Iterable<E>, E> extends FunctionalProvider<I>
+public class FunctionalCollectionProvider<I extends Iterable<E>,
+        E extends @Nullable Object> extends FunctionalProvider<I>
         implements CollectionProvider<I, E> {
 
     /// Default number of elements to use for a test.
@@ -144,7 +147,7 @@ public class FunctionalCollectionProvider<I extends Iterable<E>, E> extends Func
     /// @param elementProvider the element objectProvider.
     /// @return the collection objectProvider.
     /// @throws NullPointerException if any of the arguments are `null`
-    public static <I extends Iterable<E>, E> FunctionalCollectionProvider<I, E> from(
+    public static <I extends Iterable<E>, E extends @Nullable Object> FunctionalCollectionProvider<I, E> from(
             final Supplier<I> defaultConstructor,
             final Function<I, I> copyConstructor,
             final Function<Collection<E>, I> collectionConstructor,

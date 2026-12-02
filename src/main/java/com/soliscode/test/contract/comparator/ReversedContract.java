@@ -8,6 +8,7 @@ package com.soliscode.test.contract.comparator;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @param <T> the type the comparator compares
 /// @since 0.1.4
 /// @see Comparator#reversed()
-public interface ReversedContract<T> extends ComparatorContractSupport<T> {
+public interface ReversedContract<T extends @Nullable Object> extends ComparatorContractSupport<T> {
 
     /// Tests that `signum(reversed().compare(x, y)) == signum(compare(y, x))`, for every pair of law samples.
     @Test

@@ -5,6 +5,8 @@
 
 package com.soliscode.test.contract.support;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.provider.CollectionProvider;
 
 
@@ -13,7 +15,7 @@ import com.soliscode.test.provider.CollectionProvider;
 /// @param <E> the type of the element in the collection.
 /// @author evanbergstrom
 /// @since 1.0
-public interface CollectionProviderSupport<C extends Iterable<E>, E>
+public interface CollectionProviderSupport<C extends Iterable<E>, E extends @Nullable Object>
         extends ProviderSupport<C>, ElementProviderSupport<E> {
 
     /// Returns a collection objectProvider that can be used to create instances of the collection class being tested.

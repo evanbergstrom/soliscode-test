@@ -333,7 +333,7 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @see com.soliscode.test.methods.CollectionMethods
 /// @see BreakableSequencedCollection
 /// @see java.util.List
-public class BreakableList<E> extends BreakableSequencedCollection<E> implements List<E> {
+public class BreakableList<E extends @Nullable Object> extends BreakableSequencedCollection<E> implements List<E> {
 
     /// The [addAll][List#addAll(int,Collection)] method always return a result of `true`, even if the
     /// element is not added.
@@ -1047,7 +1047,8 @@ public class BreakableList<E> extends BreakableSequencedCollection<E> implements
 
     /// Builder for creating BreakableList instances.
     /// @param <E> the element type for the list
-    public static class Builder<E> extends AbstractBuilder<BreakableList.Builder<E>, BreakableList<E>, E> {
+    public static class Builder<E extends @Nullable Object>
+            extends AbstractBuilder<BreakableList.Builder<E>, BreakableList<E>, E> {
 
         /// Create a builder initialized with the default values.
         public Builder() {

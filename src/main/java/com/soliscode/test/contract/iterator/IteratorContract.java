@@ -7,6 +7,8 @@ package com.soliscode.test.contract.iterator;
 
 import java.util.Iterator;
 
+import org.jspecify.annotations.Nullable;
+
 /// **Contract for the [Iterator] interface.**
 ///
 /// A test class implements it with an [com.soliscode.test.provider.IteratorProvider] of the iterator under test and
@@ -37,6 +39,6 @@ import java.util.Iterator;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see Iterator
-public interface IteratorContract<I extends Iterator<E>, E>
+public interface IteratorContract<I extends Iterator<E>, E extends @Nullable Object>
         extends HasNextContract<I, E>, NextContract<I, E>, RemoveContract<I, E>, ForEachRemainingContract<I, E> {
 }

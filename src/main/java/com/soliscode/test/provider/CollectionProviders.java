@@ -14,6 +14,8 @@ import java.util.LinkedList;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /// Utility class for creating collection providers.
 /// @author evanbergstrom
 /// @since 1.0
@@ -37,7 +39,7 @@ public final class CollectionProviders {
     /// @param elementProvider the element objectProvider.
     /// @return the collection objectProvider.
     /// @throws NullPointerException if any of the arguments are `null`
-    public static <C extends Iterable<E>, E> CollectionProvider<C, E> from(
+    public static <C extends Iterable<E>, E extends @Nullable Object> CollectionProvider<C, E> from(
             final Supplier<C> defaultConstructor,
             final Function<C, C> copyConstructor,
             final Function<Collection<E>, C> collectionConstructor,
@@ -52,7 +54,7 @@ public final class CollectionProviders {
     /// @return the collection objectProvider.
     // NonApiType: this provides ArrayList itself, to test it.
     @SuppressWarnings("NonApiType")
-    public static <E> CollectionProvider<ArrayList<E>, E> provideArrayList(
+    public static <E extends @Nullable Object> CollectionProvider<ArrayList<E>, E> provideArrayList(
             final ObjectProvider<E> elementProvider) {
         return CollectionProviders.from(ArrayList::new, ArrayList::new, ArrayList::new, elementProvider);
     }
@@ -63,7 +65,7 @@ public final class CollectionProviders {
     /// @return the collection objectProvider.
     // NonApiType, JdkObsolete: this provides LinkedList itself, to test it.
     @SuppressWarnings({"NonApiType", "JdkObsolete"})
-    public static <E> CollectionProvider<LinkedList<E>, E> provideLinkedList(
+    public static <E extends @Nullable Object> CollectionProvider<LinkedList<E>, E> provideLinkedList(
             final ObjectProvider<E> elementProvider) {
         return CollectionProviders.from(LinkedList::new, LinkedList::new, LinkedList::new, elementProvider);
     }
@@ -74,7 +76,7 @@ public final class CollectionProviders {
     /// @return the collection objectProvider.
     // NonApiType: this provides HashSet itself, to test it.
     @SuppressWarnings("NonApiType")
-    public static <E> CollectionProvider<HashSet<E>, E> provideHashSet(
+    public static <E extends @Nullable Object> CollectionProvider<HashSet<E>, E> provideHashSet(
             final ObjectProvider<E> elementProvider) {
         return CollectionProviders.from(HashSet::new, HashSet::new, HashSet::new, elementProvider);
     }
@@ -90,7 +92,7 @@ public final class CollectionProviders {
     ///                        Must not be `null`.
     /// @return a [CollectionProvider] that provides thread-safe synchronized collections.
     /// @throws NullPointerException if `elementProvider` is `null`.
-    public static <E> CollectionProvider<Collection<E>, E> provideSynchronizedCollection(
+    public static <E extends @Nullable Object> CollectionProvider<Collection<E>, E> provideSynchronizedCollection(
             final ObjectProvider<E> elementProvider) {
         return CollectionProviders.wrap(provideArrayList(elementProvider), Collections::synchronizedCollection);
     }
@@ -102,12 +104,13 @@ public final class CollectionProviders {
     /// @param provider the underlying objectProvider.
     /// @param wrapper the function used to wrap the provided collection.
     /// @return the wrapped collection.
-    public static <E, C extends Collection<E>, W extends Collection<E>>
+    public static <E extends @Nullable Object, C extends Collection<E>, W extends Collection<E>>
         CollectionProvider<W, E> wrap(final CollectionProvider<C, E> provider, final Function<C, W> wrapper)  {
         return new WrappedCollectionProvider<>(provider, wrapper);
     }
 
-    private record WrappedCollectionProvider<E, C extends Collection<E>, W extends Collection<E>>(
+    private record WrappedCollectionProvider<E extends @Nullable Object, C extends Collection<E>,
+            W extends Collection<E>>(
             CollectionProvider<C, E> provider, Function<C, W> wrapper)
                 implements CollectionProvider<W, E> {
 

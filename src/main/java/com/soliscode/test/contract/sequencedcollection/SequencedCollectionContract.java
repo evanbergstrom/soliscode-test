@@ -7,6 +7,8 @@ package com.soliscode.test.contract.sequencedcollection;
 
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
+
 import com.soliscode.test.contract.collection.CollectionContract;
 import com.soliscode.test.methods.SequencedCollectionMethods;
 
@@ -39,7 +41,7 @@ import com.soliscode.test.methods.SequencedCollectionMethods;
 /// @author evanbergstrom
 /// @see SequencedCollection
 /// @since 1.0.0
-public interface SequencedCollectionContract<C extends SequencedCollection<E>, E>
+public interface SequencedCollectionContract<C extends SequencedCollection<E>, E extends @Nullable Object>
         extends CollectionContract<C, E>,
         AddFirstContract<C, E>,
         AddLastContract<C, E>,

@@ -11,6 +11,8 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
+
 /// A map objectProvider that uses a set of functions to construct instances of the map.
 ///
 /// @param <K> the type of keys maintained by the map
@@ -18,7 +20,8 @@ import java.util.function.Supplier;
 /// @param <M> the map type
 /// @author evanbergstrom
 /// @since 1.0.0
-public class FunctionalMapProvider<K, V, M extends Map<K, V>> extends FunctionalProvider<M>
+public class FunctionalMapProvider<K extends @Nullable Object, V extends @Nullable Object, M extends Map<K, V>>
+        extends FunctionalProvider<M>
         implements MapProvider<K, V, M> {
 
     /// Default number of entries to use for a test.

@@ -5,6 +5,7 @@
 
 package com.soliscode.test.contract.comparator;
 
+import org.jspecify.annotations.Nullable;
 /// **Contract for the [java.util.Comparator] interface.**
 ///
 /// A test class implements it with a [com.soliscode.test.provider.ComparatorProvider] of the comparator under test and
@@ -48,6 +49,7 @@ package com.soliscode.test.contract.comparator;
 /// @param <T> the type the comparator compares
 /// @since 0.1.4
 /// @see java.util.Comparator
-public interface ComparatorContract<T> extends CompareContract<T>, ReversedContract<T>, ThenComparingContract<T>,
+public interface ComparatorContract<T extends @Nullable Object>
+        extends CompareContract<T>, ReversedContract<T>, ThenComparingContract<T>,
         NullsFirstAndNullsLastContract<T> {
 }

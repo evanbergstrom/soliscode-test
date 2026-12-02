@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.SequencedCollection;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -49,7 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @author evanbergstrom
 /// @see SequencedCollection#getLast
 /// @since 1.0.0
-public interface GetLastContract<C extends SequencedCollection<E>, E> extends CollectionContractSupport<C, E> {
+public interface GetLastContract<C extends SequencedCollection<E>,
+        E extends @Nullable Object> extends CollectionContractSupport<C, E> {
 
     /// Verifies that [getLast][SequencedCollection#getLast] returns the last element when the collection is not empty.
     ///

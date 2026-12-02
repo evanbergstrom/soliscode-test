@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -26,7 +27,7 @@ import static com.soliscode.test.assertions.collection.CollectionAssertions.asse
 /// @param <C> the type of collection
 /// @param <E> the type of elements
 /// @since 1.0
-public interface ThreadSafeRetainAllContract<C extends Collection<E>, E>
+public interface ThreadSafeRetainAllContract<C extends Collection<E>, E extends @Nullable Object>
         extends ThreadSafeCollectionContractSupport<C, E> {
 
     /// How many times ({@value}) each thread of the retainAll test runs its operation.

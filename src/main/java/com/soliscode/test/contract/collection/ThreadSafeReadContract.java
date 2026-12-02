@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 
 import com.soliscode.test.annotations.ConcurrencyTest;
@@ -30,7 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <C> the type of collection
 /// @param <E> the type of elements
 /// @since 1.0
-public interface ThreadSafeReadContract<C extends Collection<E>, E> extends ThreadSafeCollectionContractSupport<C, E> {
+public interface ThreadSafeReadContract<C extends Collection<E>,
+        E extends @Nullable Object> extends ThreadSafeCollectionContractSupport<C, E> {
 
     /// How many elements ({@value}) are ahead of the one the contains test looks for, and are removed under it.
     int CONTAINS_PRECEDING_ELEMENTS = 2_000;
@@ -102,7 +104,7 @@ public interface ThreadSafeReadContract<C extends Collection<E>, E> extends Thre
         }
     }
 
-    private static <E> void checkElements(final Object[] elements, final Set<E> added) {
+    private static <E extends @Nullable Object> void checkElements(final Object[] elements, final Set<E> added) {
         for (final Object e : elements) {
             assertNotNull(e, "toArray returned a null that was never added");
             assertTrue(added.contains(e), "toArray returned an element that was never added");

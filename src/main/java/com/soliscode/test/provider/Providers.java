@@ -5,6 +5,8 @@
 
 package com.soliscode.test.provider;
 
+import org.jspecify.annotations.Nullable;
+
 
 /// Factory utility class for creating instances of object providers for standard Java types.
 ///
@@ -234,5 +236,30 @@ public final class Providers {
     /// @see ObjectProvider
     public static StringProvider stringProvider() {
         return new StringProvider();
+    }
+
+    /// Returns a provider of a nullable type over a provider of a non-null one: an `ObjectProvider<@Nullable T>`, for
+    /// a contract whose element, key or value type is nullable, as `ListContract<L, @Nullable String>` (#13). Type
+    /// arguments are invariant under JSpecify, so an `ObjectProvider<String>` is not an
+    /// `ObjectProvider<@Nullable String>`, and a NullAway- or Kotlin-checked test needs this to supply one.
+    ///
+    /// The provider delegates every method to `provider`, the defaults included, and makes no `null` itself. One
+    /// departure: its `copyInstance(null)` returns `null`, where [ObjectProvider#copyInstance] throws
+    /// [NullPointerException].
+    ///
+    /// ```java
+    /// @Override
+    /// public ObjectProvider<@Nullable String> elementProvider() {
+    ///     return Providers.nullable(Providers.stringProvider());
+    /// }
+    /// ```
+    ///
+    /// @param provider the provider of the non-null instances
+    /// @param <T> the instances' type
+    /// @return the provider, typed `@Nullable`
+    /// @throws NullPointerException if `provider` is `null`
+    /// @since 0.1.8
+    public static <T> ObjectProvider<@Nullable T> nullable(final ObjectProvider<T> provider) {
+        return new NullableProvider<>(provider);
     }
 }

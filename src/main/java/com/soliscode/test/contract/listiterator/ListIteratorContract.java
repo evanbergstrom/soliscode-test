@@ -7,6 +7,7 @@ package com.soliscode.test.contract.listiterator;
 
 import java.util.ListIterator;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -43,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the element type
 /// @since 0.1.3
 /// @see ListIterator
-public interface ListIteratorContract<I extends ListIterator<E>, E>
+public interface ListIteratorContract<I extends ListIterator<E>, E extends @Nullable Object>
         extends IteratorContract<I, E>, HasPreviousContract<I, E>, PreviousContract<I, E>, NextIndexContract<I, E>,
             PreviousIndexContract<I, E>, ListIteratorSetContract<I, E>, ListIteratorAddContract<I, E>,
             ListIteratorRemoveContract<I, E> {

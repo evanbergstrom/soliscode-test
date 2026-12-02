@@ -43,7 +43,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 /// @param <V> the type of its result
 /// @see Future#cancel(boolean)
 /// @since 0.1.4
-public interface ThreadSafeCancelContract<F extends Future<V>, V> extends FutureContractSupport<F, V> {
+public interface ThreadSafeCancelContract<F extends Future<V>,
+        V extends @Nullable Object> extends FutureContractSupport<F, V> {
 
     /// The number of threads ({@value}) that cancel each future at once.
     int CANCELLERS = 4;

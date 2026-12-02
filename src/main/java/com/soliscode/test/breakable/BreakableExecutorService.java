@@ -561,7 +561,7 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     @Override
     // NullAway: SUBMIT_CALLABLE_RETURNS_NULL and SUBMIT_CALLABLE_SWALLOWS_THE_EXCEPTION return null for T, on purpose.
     @SuppressWarnings("NullAway")
-    public <T> Future<T> submit(final Callable<T> task) {
+    public <T extends @Nullable Object> Future<T> submit(final Callable<T> task) {
         if (task == null && hasBreak(SUBMIT_CALLABLE_ACCEPTS_NULL)) {
             return nullFuture();
         }
@@ -627,7 +627,7 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     @Override
     // NullAway: SUBMIT_RUNNABLE_WITH_RESULT_RETURNS_NULL gives null for T, on purpose.
     @SuppressWarnings("NullAway")
-    public <T> Future<T> submit(final Runnable task, final T result) {
+    public <T extends @Nullable Object> Future<T> submit(final Runnable task, final T result) {
         if (task == null && hasBreak(SUBMIT_RUNNABLE_WITH_RESULT_ACCEPTS_NULL)) {
             return CompletableFuture.completedFuture(result);
         }
@@ -825,7 +825,7 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// @throws NullPointerException       if `tasks` or a task is null
     /// @throws RejectedExecutionException if the executor has been shut down
     @Override
-    public <T> List<Future<T>> invokeAll(final Collection<? extends Callable<T>> tasks)
+    public <T extends @Nullable Object> List<Future<T>> invokeAll(final Collection<? extends Callable<T>> tasks)
             throws InterruptedException {
         if (tasks == null && hasBreak(INVOKE_ALL_ACCEPTS_NULL)) {
             return new ArrayList<>();
@@ -845,7 +845,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
 
     /// Waits for every future to be done, and returns them. If interrupted, it cancels them and throws, unless
     /// [#INVOKE_ALL_IGNORES_INTERRUPT] is set.
-    private <T> List<Future<T>> awaitAll(final List<Future<T>> futures) throws InterruptedException {
+    private <T extends @Nullable Object> List<Future<T>> awaitAll(final List<Future<T>> futures)
+            throws InterruptedException {
         boolean interrupted = false;
         try {
             for (final Future<T> future : futures) {
@@ -889,7 +890,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// @throws NullPointerException       if `tasks`, a task or `unit` is null
     /// @throws RejectedExecutionException if the executor has been shut down
     @Override
-    public <T> List<Future<T>> invokeAll(final Collection<? extends Callable<T>> tasks, final long timeout,
+    public <T extends @Nullable Object> List<Future<T>> invokeAll(final Collection<? extends Callable<T>> tasks,
+            final long timeout,
             final TimeUnit unit) throws InterruptedException {
         long deadline = System.nanoTime() + unit.toNanos(timeout);
         List<Future<T>> futures = submitAll(tasks, false);
@@ -937,7 +939,7 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// @throws NullPointerException       if `tasks` or a task is null
     /// @throws RejectedExecutionException if the executor has been shut down
     @Override
-    public <T> T invokeAny(final Collection<? extends Callable<T>> tasks)
+    public <T extends @Nullable Object> T invokeAny(final Collection<? extends Callable<T>> tasks)
             throws InterruptedException, ExecutionException {
         try {
             return any(tasks, false, 0L);
@@ -965,7 +967,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// @throws NullPointerException       if `tasks`, a task or `unit` is null
     /// @throws RejectedExecutionException if the executor has been shut down
     @Override
-    public <T> T invokeAny(final Collection<? extends Callable<T>> tasks, final long timeout, final TimeUnit unit)
+    public <T extends @Nullable Object> T invokeAny(final Collection<? extends Callable<T>> tasks, final long timeout,
+            final TimeUnit unit)
             throws InterruptedException, ExecutionException, TimeoutException {
         return any(tasks, true, unit.toNanos(timeout));
     }
@@ -1126,7 +1129,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
         }
     }
 
-    private <T> List<Future<T>> submitAll(final Collection<? extends Callable<T>> tasks, final boolean skipNulls) {
+    private <T extends @Nullable Object> List<Future<T>> submitAll(final Collection<? extends Callable<T>> tasks,
+            final boolean skipNulls) {
         Objects.requireNonNull(tasks, "tasks");
         List<Callable<T>> all = new ArrayList<>(tasks.size());
         for (final Callable<T> task : tasks) {
@@ -1159,7 +1163,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// `invokeAny`, timed or not, over an [ExecutorCompletionService] on this executor.
     // NullAway: the invokeAny breaks return null for T, on purpose.
     @SuppressWarnings("NullAway")
-    private <T> T any(final Collection<? extends Callable<T>> tasks, final boolean timed, final long nanos)
+    private <T extends @Nullable Object> T any(final Collection<? extends Callable<T>> tasks, final boolean timed,
+            final long nanos)
             throws InterruptedException, ExecutionException, TimeoutException {
         List<Callable<T>> all = nonNullTasks(tasks, !timed && hasBreak(INVOKE_ANY_ACCEPTS_NULL));
         if (all.isEmpty()) {
@@ -1203,7 +1208,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
 
     /// The tasks given to `invokeAny`, checked for null: a null task throws, or, with `skipNulls`, is left out, as
     /// is a null collection.
-    private static <T> List<Callable<T>> nonNullTasks(final Collection<? extends Callable<T>> tasks,
+    private static <T extends @Nullable Object> List<Callable<T>> nonNullTasks(
+            final Collection<? extends Callable<T>> tasks,
             final boolean skipNulls) {
         Collection<? extends Callable<T>> given = tasks == null && skipNulls ? List.of() : tasks;
         Objects.requireNonNull(given, "tasks");
@@ -1222,7 +1228,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
 
     /// The next task done in a timed `invokeAny`, waiting until the deadline; `null` if none is done by then and
     /// [#TIMED_INVOKE_ANY_DOES_NOT_TIME_OUT] is set.
-    private <T> @Nullable Future<T> timedNext(final ExecutorCompletionService<T> completion, final long deadline)
+    private <T extends @Nullable Object> @Nullable Future<T> timedNext(final ExecutorCompletionService<T> completion,
+            final long deadline)
             throws InterruptedException, TimeoutException {
         Future<T> next = hasBreak(TIMED_INVOKE_ANY_DOES_NOT_WAIT) ? completion.poll()
                 : completion.poll(deadline - System.nanoTime(), TimeUnit.NANOSECONDS);
@@ -1234,7 +1241,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
 
     /// What `invokeAny` returns or throws once every task is done and none was returned on the way: the result of
     /// the last task that succeeded, or else the last failure.
-    private <T> @Nullable T outcome(final boolean waitForAll, final @Nullable ExecutionException failure,
+    private <T extends @Nullable Object> @Nullable T outcome(final boolean waitForAll,
+            final @Nullable ExecutionException failure,
             final @Nullable Future<T> succeeded, final boolean timed) throws InterruptedException, ExecutionException {
         if (waitForAll && failure != null) {
             throw failure;
@@ -1250,7 +1258,8 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     }
 
     /// Takes the next completed future, ignoring interrupts with [#INVOKE_ANY_IGNORES_INTERRUPT].
-    private <T> Future<T> take(final ExecutorCompletionService<T> completion) throws InterruptedException {
+    private <T extends @Nullable Object> Future<T> take(final ExecutorCompletionService<T> completion)
+            throws InterruptedException {
         if (!hasBreak(INVOKE_ANY_IGNORES_INTERRUPT)) {
             return completion.take();
         }
@@ -1273,7 +1282,7 @@ public class BreakableExecutorService extends AbstractBreakable implements Execu
     /// A future already succeeded with `null`, for the breaks that accept a null task.
     // NullAway: the ACCEPTS_NULL breaks give a future of null for T, on purpose.
     @SuppressWarnings("NullAway")
-    private static <T> Future<T> nullFuture() {
+    private static <T extends @Nullable Object> Future<T> nullFuture() {
         return CompletableFuture.completedFuture(null);
     }
 

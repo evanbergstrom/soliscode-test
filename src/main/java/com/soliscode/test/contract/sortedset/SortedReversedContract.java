@@ -10,6 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.SortedSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// @param <E> the type of elements
 /// @see SortedSet#reversed()
 /// @since 0.1.2
-public interface SortedReversedContract<S extends SortedSet<E>, E>
+public interface SortedReversedContract<S extends SortedSet<E>, E extends @Nullable Object>
         extends ReversedContract<S, E>, SortedSetContractSupport<S, E> {
 
     /// Tests that [reversed()][SortedSet#reversed()] returns the elements in reverse order, as a sorted set whose

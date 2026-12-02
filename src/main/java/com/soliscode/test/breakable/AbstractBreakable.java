@@ -516,7 +516,8 @@ public abstract class AbstractBreakable extends MethodSupport implements Breakab
     /// @param safetyBreak the break that disables safety
     /// @param supplier the supplier to execute
     /// @return the result from the supplier
-    protected <T> T getWithBreakableSafety(final Break safetyBreak, final Supplier<T> supplier) {
+    protected <T extends @Nullable Object> T getWithBreakableSafety(final Break safetyBreak,
+            final Supplier<T> supplier) {
         final ReentrantLock theLock = lock;
         if (theLock != null && !hasBreak(safetyBreak)) {
             theLock.lock();

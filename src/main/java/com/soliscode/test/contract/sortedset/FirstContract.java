@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.SortedSet;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /// @param <E> the type of elements
 /// @see java.util.SortedSet#first()
 /// @since 0.1.2
-public interface FirstContract<S extends SortedSet<E>, E> extends SortedSetContractSupport<S, E> {
+public interface FirstContract<S extends SortedSet<E>, E extends @Nullable Object>
+        extends SortedSetContractSupport<S, E> {
 
     /// Tests that [first()][SortedSet#first()] throws [NoSuchElementException] for an empty set.
     @Test
