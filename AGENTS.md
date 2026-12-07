@@ -8,6 +8,8 @@ This project's instructions are written for Claude Code and apply to every agent
 - `~/.claude/plugins/marketplaces/soliscode-0.1.19/claude-plugin/skills/` (`proceed`, `commit-and-merge`, `gitlab-task`, `codex-review`, `docs`) and [`.claude/skills/`](.claude/skills/) (`gates`, `release`): the procedures.
 - [`docs/design/`](docs/design/): the system design and the reference docs.
 
+Codex has no setup of its own here: no skills, agent briefs or hooks. Use the files above. `.agents/` and `.codex/` are git-ignored, because Codex appears to recreate copies of `.claude/skills` in `.agents/skills/`, with paths changed to ones that don't exist. Don't read or follow them (#78).
+
 When reviewing, verify each finding against the code and cite `path:line`. Give each a severity (Blocker, Major, Minor, Nit) and end with a verdict (APPROVE or CHANGES REQUESTED). A wrong finding costs more than a missed nit. A review reports: change nothing and write nothing to GitLab unless the user asks for a fix.
 
 The `LSP` tool CLAUDE.md mentions is Claude Code's. You have no semantic Java tooling: find every use of a symbol with a text search across `src`, main and test, and get compile errors from `mvn -B -Djacoco.check.skip=true -DskipTests install`.

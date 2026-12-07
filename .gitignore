@@ -42,3 +42,8 @@ Thumbs.db
 .claude/scheduled_tasks.lock
 .claude/worktrees/
 .mcp.json
+
+# Codex: no setup of its own; AGENTS.md points it at the plugin's rules and skills. Codex appears to recreate
+# .agents/skills/ from .claude/skills, so both directories are ignored; delete them if they appear (#78)
+.agents/
+.codex/
