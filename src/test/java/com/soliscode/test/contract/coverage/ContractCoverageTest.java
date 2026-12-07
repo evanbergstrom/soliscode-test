@@ -77,6 +77,7 @@ import com.soliscode.test.breakable.BreakableSpliterator;
 import com.soliscode.test.breakable.BreakableSpliteratorOfDouble;
 import com.soliscode.test.breakable.BreakableSpliteratorOfInt;
 import com.soliscode.test.breakable.BreakableSpliteratorOfLong;
+import com.soliscode.test.breakable.BreakableStream;
 import com.soliscode.test.breakable.BreakableTransferQueue;
 import com.soliscode.test.contract.CollectionContractConfig;
 import com.soliscode.test.contract.DoesNotPermitNulls;
@@ -136,6 +137,7 @@ import com.soliscode.test.contract.spliterator.SpliteratorContract;
 import com.soliscode.test.contract.spliterator.SpliteratorOfDoubleContract;
 import com.soliscode.test.contract.spliterator.SpliteratorOfIntContract;
 import com.soliscode.test.contract.spliterator.SpliteratorOfLongContract;
+import com.soliscode.test.contract.stream.StreamContract;
 import com.soliscode.test.contract.support.WithIntegerElement;
 import com.soliscode.test.contract.support.WithIntegerKeyAndStringValue;
 import com.soliscode.test.contract.transferqueue.ThreadSafeTransferQueueContract;
@@ -404,6 +406,17 @@ public class ContractCoverageTest {
                         (key, b) -> () -> AppendableSubjects.broken(b)),
                 AppendableSubjects.moreSubjects(),
                 AppendableSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
+    }
+
+    @TestFactory
+    @DisplayName("StreamContract")
+    Stream<DynamicNode> streamContract() {
+        List<Class<?>> sources = ContractRuns.withSuperclasses(BreakableStream.class);
+        return Stream.of(
+                coverage(StreamContract.class, "ArrayList.stream()", StreamSubjects::arrayListStream, sources,
+                        (key, b) -> () -> StreamSubjects.broken(b)),
+                StreamSubjects.moreSubjects(),
+                StreamSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
     }
 
     @TestFactory
