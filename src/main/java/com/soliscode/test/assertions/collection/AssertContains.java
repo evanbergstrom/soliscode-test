@@ -6,6 +6,7 @@
 package com.soliscode.test.assertions.collection;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
@@ -71,7 +72,7 @@ final class AssertContains {
             }
         } else {
             for (final Object e : actual) {
-                if (e.equals(expected)) {
+                if (Objects.equals(expected, e)) {
                     return;
                 }
             }

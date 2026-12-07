@@ -5,9 +5,11 @@
 
 package com.soliscode.test.assertions.collection;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.AssertionFailedError;
@@ -15,6 +17,7 @@ import org.opentest4j.AssertionFailedError;
 import com.soliscode.test.interfaces.IterableOnly;
 
 import static com.soliscode.test.assertions.collection.CollectionAssertions.assertContains;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -31,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class AssertContainsTest {
 
     private static final String TEST_MESSAGE = "Test message";
+
+    private static final String MISSING_REASON = "missing element: 4, expected: <4> but was: <[1, 2, 3]>";
 
     /// Default constructor.
     public AssertContainsTest() {}
@@ -75,6 +80,54 @@ public class AssertContainsTest {
         assertContains(3, collection);
 
         assertThrows(AssertionFailedError.class, () -> assertContains(4, collection));
+    }
+
+    /// Without a message, the failure names the missing element and gives the expected element and the iterable.
+    @DisplayName("assertContains fails with a message that names the missing element")
+    @Test
+    void assertContainsFailureMessage() {
+        AssertionFailedError error = assertThrows(AssertionFailedError.class,
+                () -> assertContains(4, List.of(1, 2, 3)));
+        assertEquals(MISSING_REASON, error.getMessage());
+        assertEquals(4, error.getExpected().getValue());
+        assertEquals(List.of(1, 2, 3), error.getActual().getValue());
+    }
+
+    /// The message overload puts its message before the reason, for a collection and for an iterable that is not one.
+    @DisplayName("assertContains with a message fails with that message")
+    @Test
+    void assertContainsWithMessageFails() {
+        AssertionFailedError onCollection = assertThrows(AssertionFailedError.class,
+                () -> assertContains(4, List.of(1, 2, 3), TEST_MESSAGE));
+        assertEquals(TEST_MESSAGE + " ==> " + MISSING_REASON, onCollection.getMessage());
+
+        AssertionFailedError onIterable = assertThrows(AssertionFailedError.class,
+                () -> assertContains(4, IterableOnly.of(1, 2, 3), TEST_MESSAGE));
+        assertEquals(TEST_MESSAGE + " ==> " + MISSING_REASON, onIterable.getMessage());
+    }
+
+    /// The message-supplier overload puts the supplied message before the reason, for a collection and for an
+    /// iterable that is not one.
+    @DisplayName("assertContains with a message supplier fails with the supplied message")
+    @Test
+    void assertContainsWithMessageSupplierFails() {
+        AssertionFailedError onCollection = assertThrows(AssertionFailedError.class,
+                () -> assertContains(4, List.of(1, 2, 3), () -> TEST_MESSAGE));
+        assertEquals(TEST_MESSAGE + " ==> " + MISSING_REASON, onCollection.getMessage());
+
+        AssertionFailedError onIterable = assertThrows(AssertionFailedError.class,
+                () -> assertContains(4, IterableOnly.of(1, 2, 3), () -> TEST_MESSAGE));
+        assertEquals(TEST_MESSAGE + " ==> " + MISSING_REASON, onIterable.getMessage());
+    }
+
+    /// An iterable that is not a collection may hold null elements; the search passes over them, as
+    /// `Collection.contains` does.
+    @DisplayName("assertContains passes over null elements of an iterable")
+    @Test
+    void assertContainsOnIterableWithNullElements() {
+        Iterable<@Nullable Integer> iterable = new IterableOnly<>(Arrays.asList(null, 1, null));
+        assertContains(1, iterable);
+        assertThrows(AssertionFailedError.class, () -> assertContains(2, iterable));
     }
 
     /**

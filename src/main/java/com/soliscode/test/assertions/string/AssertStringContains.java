@@ -32,7 +32,8 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 ///
 /// ### Case-Insensitive Matching
 /// Case-insensitive containment checking by converting both the target string and expected
-/// substrings to lowercase before comparison using `String.toLowerCase()`.
+/// substrings to lowercase before comparison using `String.toLowerCase(Locale.ROOT)`, so the
+/// result is the same in every default locale.
 ///
 /// ## Method Variants
 ///
@@ -48,7 +49,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 ///
 /// ### Basic String Containment
 /// ```java
-/// List<String> requiredTerms = List.of("error", "database", "connection");
+/// List<String> requiredTerms = List.of("Error", "Database", "connection");
 /// String logMessage = "Error: Database connection failed during startup";
 ///
 /// // Case-sensitive checking
@@ -164,7 +165,8 @@ public final class AssertStringContains {
     ///
     /// This method verifies that every substring in the expected list appears somewhere within
     /// the actual string, ignoring case differences. Both the actual string and each expected
-    /// substring are converted to lowercase using `String.toLowerCase()` before comparison.
+    /// substring are converted to lowercase using `String.toLowerCase(Locale.ROOT)` before comparison,
+    /// so the result is the same in every default locale.
     ///
     /// ## Case-Insensitive Matching
     ///
@@ -295,7 +297,7 @@ public final class AssertStringContains {
     ///     validCommands,
     ///     userInput,
     ///     "User input contains invalid commands - only start/stop/restart/status allowed"
-    /// );  // Passes despite case differences
+    /// );  // Fails: "stop" and "restart" are missing
     ///
     /// // Email domain validation with business context
     /// List<String> allowedDomains = List.of("company.com", "partner.org", "vendor.net");
@@ -418,7 +420,7 @@ public final class AssertStringContains {
     ///     userScript,
     ///     () -> "Script validation failed. User: " + getCurrentUser() +
     ///           ", Full script history: " + getUserScriptHistory()  // Expensive query
-    /// );  // Passes despite case differences
+    /// );  // Passes despite case differences; the supplier is not called
     ///
     /// // Log analysis with complex diagnostic information
     /// List<String> errorIndicators = List.of("error", "exception", "failed", "timeout");
@@ -467,9 +469,9 @@ public final class AssertStringContains {
     private static void checkStringContainsIgnoreCase(final List<String> expected,
                                                       final String actual,
                                                       final @Nullable Object messageOrSupplier) {
-        String actualLowerCase = actual.toLowerCase(Locale.getDefault());
+        String actualLowerCase = actual.toLowerCase(Locale.ROOT);
         for (final String e : expected) {
-            if (!actualLowerCase.contains(e.toLowerCase(Locale.getDefault()))) {
+            if (!actualLowerCase.contains(e.toLowerCase(Locale.ROOT))) {
                 throw buildException(e, actual, messageOrSupplier);
             }
         }

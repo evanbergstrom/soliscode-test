@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 /// ### Workflow Validation
 /// ```java
 /// List<String> workflowSteps = List.of("initialize", "process", "validate", "complete");
-/// String processLog = "System initialize successful\nData process started\nValidate results\nProcess complete";
+/// String processLog = "System initialize successful\nData process started\nvalidate results\nProcess complete";
 ///
 /// // Case-sensitive ordered checking
 /// Assertions.assertStringContainsInOrder(workflowSteps, processLog);  // Passes
@@ -200,8 +200,9 @@ public final class AssertStringContainsInOrder {
     ///
     /// The method performs the same ordered containment checking as the case-sensitive version,
     /// but converts both the actual string and expected substrings to lowercase using
-    /// `String.toLowerCase()` before applying the ordering algorithm. This allows for flexible
-    /// matching while still enforcing the required sequence.
+    /// `String.toLowerCase(Locale.ROOT)`, so the result is the same in every default locale, before
+    /// applying the ordering algorithm. Each search resumes after the end of the lower-cased match.
+    /// This allows for flexible matching while still enforcing the required sequence.
     ///
     /// ## Examples
     ///
@@ -554,14 +555,15 @@ public final class AssertStringContainsInOrder {
     private static void checkStringContainsInOrderIgnoreCase(final List<String> expected,
                                                              final String actual,
                                                              final @Nullable Object messageOrSupplier) {
-        String actualLowerCase = actual.toLowerCase(Locale.getDefault());
+        String actualLowerCase = actual.toLowerCase(Locale.ROOT);
         int pos = 0;
         for (final String e : expected) {
-            int index = actualLowerCase.indexOf(e.toLowerCase(Locale.getDefault()), pos);
+            String lowerCase = e.toLowerCase(Locale.ROOT);
+            int index = actualLowerCase.indexOf(lowerCase, pos);
             if (index < 0) {
                 throw buildException(expected, actual, messageOrSupplier);
             }
-            pos = index + e.length();
+            pos = index + lowerCase.length();
         }
     }
 
@@ -572,7 +574,7 @@ public final class AssertStringContainsInOrder {
                 .message(messageOrSupplier)
                 .expected(expected)
                 .actual(actual)
-                .reason("expected strings [" + expected + "] in string \"" + actual
+                .reason("expected strings " + expected + " in string \"" + actual
                         + "\" in the correct order")
                 .build();
     }

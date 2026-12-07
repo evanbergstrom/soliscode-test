@@ -19,6 +19,6 @@ public final class ArrayAssertions {
     /// @param expected the expected length of the array
     /// @param actual the actual array
     public static void assertLengthEquals(final int expected, final Object[] actual) {
-        Assertions.assertEquals(expected, actual.length);
+        Assertions.assertEquals(expected, actual.length, "array length");
     }
 }
