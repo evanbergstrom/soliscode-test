@@ -45,6 +45,7 @@ import com.soliscode.test.AbstractTest;
 import com.soliscode.test.InterfaceMethod;
 import com.soliscode.test.annotations.VerySlow;
 import com.soliscode.test.breakable.Break;
+import com.soliscode.test.breakable.BreakableAppendable;
 import com.soliscode.test.breakable.BreakableBlockingDeque;
 import com.soliscode.test.breakable.BreakableBlockingQueue;
 import com.soliscode.test.breakable.BreakableCharSequence;
@@ -81,6 +82,7 @@ import com.soliscode.test.contract.CollectionContractConfig;
 import com.soliscode.test.contract.DoesNotPermitNulls;
 import com.soliscode.test.contract.DynamicCollectionContract;
 import com.soliscode.test.contract.DynamicMapContract;
+import com.soliscode.test.contract.appendable.AppendableContract;
 import com.soliscode.test.contract.autocloseable.AutoCloseableContract;
 import com.soliscode.test.contract.blockingdeque.BlockingDequeContract;
 import com.soliscode.test.contract.blockingdeque.ThreadSafeBlockingDequeContract;
@@ -96,6 +98,12 @@ import com.soliscode.test.contract.comparator.ComparatorContract;
 import com.soliscode.test.contract.concurrentmap.ConcurrentMapContract;
 import com.soliscode.test.contract.concurrentmap.ThreadSafeConcurrentMapContract;
 import com.soliscode.test.contract.concurrentnavigablemap.ConcurrentNavigableMapContract;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.BrokenConcurrentMap;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.BrokenThreadSafeConcurrentMap;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.JdkConcurrentMap;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.JdkConcurrentSkipListMap;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.JdkThreadSafeConcurrentMap;
+import com.soliscode.test.contract.coverage.ConcurrentMapSubjects.JdkThreadSafeConcurrentSkipListMap;
 import com.soliscode.test.contract.deque.DequeContract;
 import com.soliscode.test.contract.executorservice.ExecutorServiceContract;
 import com.soliscode.test.contract.executorservice.ThreadSafeExecutorServiceContract;
@@ -385,6 +393,17 @@ public class ContractCoverageTest {
                         (key, b) -> () -> CharSequenceSubjects.broken(b)),
                 CharSequenceSubjects.moreSubjects(),
                 CharSequenceSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
+    }
+
+    @TestFactory
+    @DisplayName("AppendableContract")
+    Stream<DynamicNode> appendableContract() {
+        List<Class<?>> sources = ContractRuns.withSuperclasses(BreakableAppendable.class);
+        return Stream.of(
+                coverage(AppendableContract.class, "StringBuilder", AppendableSubjects::stringBuilders, sources,
+                        (key, b) -> () -> AppendableSubjects.broken(b)),
+                AppendableSubjects.moreSubjects(),
+                AppendableSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
     }
 
     @TestFactory
@@ -1738,58 +1757,6 @@ public class ContractCoverageTest {
         }
     }
 
-    static final class JdkConcurrentMap extends AbstractTest
-            implements ConcurrentMapContract<ConcurrentHashMap<Integer, String>, Integer, String>,
-            WithIntegerKeyAndStringValue<ConcurrentHashMap<Integer, String>> {
-        @Override
-        public MapProvider<Integer, String, ConcurrentHashMap<Integer, String>> provider() {
-            return concurrentHashMaps();
-        }
-    }
-
-    static final class JdkConcurrentSkipListMap extends AbstractTest
-            implements ConcurrentMapContract<ConcurrentSkipListMap<Integer, String>, Integer, String>,
-            WithIntegerKeyAndStringValue<ConcurrentSkipListMap<Integer, String>> {
-        @Override
-        public MapProvider<Integer, String, ConcurrentSkipListMap<Integer, String>> provider() {
-            return concurrentSkipListMaps();
-        }
-    }
-
-    static final class JdkThreadSafeConcurrentMap extends AbstractTest
-            implements ThreadSafeConcurrentMapContract<ConcurrentHashMap<Integer, String>, Integer, String>,
-            WithIntegerKeyAndStringValue<ConcurrentHashMap<Integer, String>> {
-        @Override
-        public MapProvider<Integer, String, ConcurrentHashMap<Integer, String>> provider() {
-            return concurrentHashMaps();
-        }
-    }
-
-    static final class JdkThreadSafeConcurrentSkipListMap extends AbstractTest
-            implements ThreadSafeConcurrentMapContract<ConcurrentSkipListMap<Integer, String>, Integer, String>,
-            WithIntegerKeyAndStringValue<ConcurrentSkipListMap<Integer, String>> {
-        @Override
-        public MapProvider<Integer, String, ConcurrentSkipListMap<Integer, String>> provider() {
-            return concurrentSkipListMaps();
-        }
-    }
-
-    static final class BrokenConcurrentMap
-            extends DynamicMapContract<BreakableConcurrentMap<Integer, String>, Integer, String>
-            implements ConcurrentMapContract<BreakableConcurrentMap<Integer, String>, Integer, String> {
-        BrokenConcurrentMap(final BreakableConcurrentMap.Builder<Integer, String> builder) {
-            super(builder, WithIntegerKeyAndStringValue.KEY_PROVIDER, WithIntegerKeyAndStringValue.VALUE_PROVIDER);
-        }
-    }
-
-    static final class BrokenThreadSafeConcurrentMap
-            extends DynamicMapContract<BreakableConcurrentMap<Integer, String>, Integer, String>
-            implements ThreadSafeConcurrentMapContract<BreakableConcurrentMap<Integer, String>, Integer, String> {
-        BrokenThreadSafeConcurrentMap(final BreakableConcurrentMap.Builder<Integer, String> builder) {
-            super(builder, WithIntegerKeyAndStringValue.KEY_PROVIDER, WithIntegerKeyAndStringValue.VALUE_PROVIDER);
-        }
-    }
-
     static final class JdkConcurrentNavigableMap extends AbstractTest
             implements ConcurrentNavigableMapContract<ConcurrentNavigableMap<Integer, String>, Integer, String>,
             WithIntegerKeyAndStringValue<ConcurrentNavigableMap<Integer, String>> {
@@ -1907,18 +1874,6 @@ public class ContractCoverageTest {
                     deque.addAll(c);
                     return deque;
                 }, WithIntegerElement.PROVIDER);
-    }
-
-    private static MapProvider<Integer, String, ConcurrentHashMap<Integer, String>> concurrentHashMaps() {
-        return MapProviders.from(ConcurrentHashMap::new, (m) -> new ConcurrentHashMap<>(m),
-                (m) -> new ConcurrentHashMap<>(m),
-                WithIntegerKeyAndStringValue.KEY_PROVIDER, WithIntegerKeyAndStringValue.VALUE_PROVIDER);
-    }
-
-    private static MapProvider<Integer, String, ConcurrentSkipListMap<Integer, String>> concurrentSkipListMaps() {
-        return MapProviders.from(ConcurrentSkipListMap::new, (m) -> new ConcurrentSkipListMap<>(m),
-                (m) -> new ConcurrentSkipListMap<>(m),
-                WithIntegerKeyAndStringValue.KEY_PROVIDER, WithIntegerKeyAndStringValue.VALUE_PROVIDER);
     }
 
     /// A view of a new `ConcurrentSkipListMap` in the given order, for each create, copy and from-map: the map is

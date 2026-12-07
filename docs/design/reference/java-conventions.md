@@ -13,7 +13,7 @@ Related: [build-and-test.md](build-and-test.md) for how the gates run, [dependen
 
 ## Packages
 
-Built (#9). Every package is under `com.soliscode.test` (moved from `org.soliscode.test` by #9). Package names are lowercase. Every main package has a `package-info.java` (50 on 2026-12-02, #47, with `contract.collector`; 49 on 2026-11-26, #46, with `contract.lock` and `contract.readwritelock`; this said 45 until then, a count #69's performance packages had left behind) that says what it holds and is `@NullMarked`; a new package gets one. Test packages have none, except `contract.coverage`, `guide` (the user guide's examples) and `nullness` (#13), each `@NullMarked`.
+Built (#9). Every package is under `com.soliscode.test` (moved from `org.soliscode.test` by #9). Package names are lowercase. Every main package has a `package-info.java` (51 on 2026-12-07, #48, with `contract.appendable`; 50 on 2026-12-02, #47, with `contract.collector`; 49 on 2026-11-26, #46, with `contract.lock` and `contract.readwritelock`; this said 45 until then, a count #69's performance packages had left behind) that says what it holds and is `@NullMarked`; a new package gets one. Test packages have none, except `contract.coverage`, `guide` (the user guide's examples) and `nullness` (#13), each `@NullMarked`.
 
 ## Public API
 
@@ -116,13 +116,13 @@ Not covered by the decision, and left from before #9: javac's own `unchecked`, `
 ## Javadoc and comments
 
 - Built (#9): every public and protected type, method, constructor and field has a doc comment; the Javadoc gate (doclint all, `failOnWarnings`) fails a missing one, a broken link, a missing `@param` or bad HTML. The custom block tags are `@apiNote`, `@implSpec`, `@implNote` and `@complexity`; any other fails.
-- Markdown `///` comments (JEP 467), with Markdown rather than HTML. 642 of the 645 main files use them (2026-12-02, #47); 14 still have a classic `/** ... */` comment. A new comment uses `///`.
+- Markdown `///` comments (JEP 467), with Markdown rather than HTML. 653 of the 656 main files use them (2026-12-07, #48); 14 still have a classic `/** ... */` comment. A new comment uses `///`.
 - Checkstyle cannot read `///` comments, so it counts an import that only a `///` comment uses as unused. Write such a reference fully qualified (`@throws org.opentest4j.AssertionFailedError`).
 - Habit: a public class's comment has a summary sentence, a description, and, where they apply, `## Usage Examples` (a ```` ```java ```` block), `## Thread Safety` and `## Implementation Notes`. `@param` and `@throws` name each argument's constraint and each exception's cause.
 - Habit: a `Break` constant's comment gives its **Purpose** (the fault it simulates), **Effect** (how the method's behaviour changes), and **Affected Methods**, with a `@see` to the method (`BreakableCollection`, `BreakableList`, `BreakableSequencedCollection` follow it; not every breakable does yet).
 - Habit: a contract's comment names the JDK method it tests, with a `@see`, and what its provider must supply.
 - Inline comments say why, not what. Built (#10): `FIXME:`, `HACK:` and `XXX:` fail Checkstyle; empty blocks need a comment.
-- Every Java file, main and test, starts with the SolisCode copyright header, before the `package` line and before a `package-info.java`'s `///` comment (859 files on 2026-12-02, #47: the 776 #71 gave it to and every file added since, among them the test class #71 split off, the 15 of the user guide's examples, #74, the README's, #76, #46's 34, #13's 6 and #47's 20; `LICENSE.txt`). Built (#71, parent 0.1.13): Checkstyle's `[CopyrightHeader]` fails a file without it. Put it on new files, exactly:
+- Every Java file, main and test, starts with the SolisCode copyright header, before the `package` line and before a `package-info.java`'s `///` comment (878 files on 2026-12-07, #48: the 776 #71 gave it to and every file added since, among them the test class #71 split off, the 15 of the user guide's examples, #74, the README's, #76, #46's 34, #13's 6, #47's 20 and #48's 19; `LICENSE.txt`). Built (#71, parent 0.1.13): Checkstyle's `[CopyrightHeader]` fails a file without it. Put it on new files, exactly:
 
   ```java
   /*
