@@ -50,6 +50,7 @@ import com.soliscode.test.breakable.BreakableBlockingQueue;
 import com.soliscode.test.breakable.BreakableCharSequence;
 import com.soliscode.test.breakable.BreakableCloseable;
 import com.soliscode.test.breakable.BreakableCollection;
+import com.soliscode.test.breakable.BreakableCollector;
 import com.soliscode.test.breakable.BreakableComparable;
 import com.soliscode.test.breakable.BreakableComparator;
 import com.soliscode.test.breakable.BreakableConcurrentMap;
@@ -89,6 +90,7 @@ import com.soliscode.test.contract.charsequence.CharSequenceContract;
 import com.soliscode.test.contract.closeable.CloseableContract;
 import com.soliscode.test.contract.collection.CollectionContract;
 import com.soliscode.test.contract.collection.ThreadSafeCollectionContract;
+import com.soliscode.test.contract.collector.CollectorContract;
 import com.soliscode.test.contract.comparable.ComparableContract;
 import com.soliscode.test.contract.comparator.ComparatorContract;
 import com.soliscode.test.contract.concurrentmap.ConcurrentMapContract;
@@ -166,7 +168,8 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 /// A break is applied on its own, through the breakable's builder. A break that only shows when a method is not
 /// supported, or when incompatible types are refused, is applied with that configuration too (see
 /// [#configure]). Thread-safety breaks are checked by the thread-safety contract only; its concurrency test methods are
-/// run only there, since they are slow.
+/// run only there, since they are slow. `Collector` has no thread-safety contract: its `CONCURRENT` characteristic is
+/// tested by a concurrency test of `CollectorContract`, which `collectorConcurrency()` runs (#47).
 ///
 /// soliscode/soliscode-test#6.
 @DisplayName("Each contract passes against a correct implementation and fails for each break")
@@ -350,6 +353,27 @@ public class ContractCoverageTest {
                         sources, (key, b) -> () -> ComparatorSubjects.broken(b)),
                 ComparatorSubjects.moreSubjects(),
                 ComparatorSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
+    }
+
+    @TestFactory
+    @DisplayName("CollectorContract")
+    Stream<DynamicNode> collectorContract() {
+        List<Class<?>> sources = ContractRuns.withSuperclasses(BreakableCollector.class);
+        return Stream.of(
+                coverage(CollectorContract.class, "toList()", CollectorSubjects::toList, sources,
+                        (key, b) -> () -> CollectorSubjects.broken(b)),
+                CollectorSubjects.moreSubjects(),
+                CollectorSubjects.namedChecks(ContractRuns.breaks(sources))).flatMap(s -> s);
+    }
+
+    /// The concurrency test of `CollectorContract`, which `collectorContract()` leaves out, as every concurrency test
+    /// is left out of a contract's coverage: it sees `CHARACTERISTICS_REPORT_CONCURRENT` (#47).
+    @TestFactory
+    @VerySlow
+    @DisplayName("CollectorContract's concurrency test")
+    Stream<DynamicNode> collectorConcurrency() {
+        return Stream.of(dynamicContainer("CollectorContract.concurrentHoldsWhereReported",
+                CollectorSubjects.concurrency()));
     }
 
     @TestFactory

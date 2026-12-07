@@ -57,6 +57,7 @@ Each contract tests one JDK interface, as the JDK's Javadoc documents it, and ex
 | `IntegerContract` | `Number`, for the integer classes | `contract.numeric` |
 | `ComparableContract` | `Comparable` | `contract.comparable` |
 | `ComparatorContract` | `Comparator` | `contract.comparator` |
+| `CollectorContract` | `java.util.stream.Collector` | `contract.collector` |
 | `CharSequenceContract` | `CharSequence` | `contract.charsequence` |
 | `AutoCloseableContract` | `AutoCloseable` | `contract.autocloseable` |
 | `CloseableContract` | `java.io.Closeable` | `contract.closeable` |
@@ -84,7 +85,7 @@ Each package also holds the contracts of the interface's single methods (`contra
 
 ## Breakables
 
-For the interfaces above, in `com.soliscode.test.breakable`: `BreakableIterable`, `BreakableCollection`, `BreakableSequencedCollection`, `BreakableList`, `BreakableSet`, `BreakableSequencedSet`, `BreakableSortedSet`, `BreakableNavigableSet`, `BreakableQueue`, `BreakableDeque`, `BreakableBlockingQueue`, `BreakableBlockingDeque`, `BreakableTransferQueue`, `BreakableMap`, `BreakableSortedMap`, `BreakableNavigableMap`, `BreakableConcurrentMap`, `BreakableConcurrentNavigableMap`, `BreakableMapEntry`, `BreakableIterator`, `BreakableListIterator`, `BreakableSpliterator` and its `OfInt`, `OfLong` and `OfDouble` forms, `BreakableComparable`, `BreakableComparator`, `BreakableCharSequence`, `BreakableCloseable`, `BreakableFuture`, `BreakableExecutorService`, `BreakableLock`, `BreakableReadWriteLock` and `BreakableObject`. Some serve more than one contract: `BreakableSortedMap` breaks `SequencedMapContract`, `BreakableCloseable` breaks `AutoCloseableContract` too, and `BreakableIterator`'s breaks for a changed source break `WeaklyConsistentIteratorContract`. `Serializable` and `Number` have none of their own. Each class's Javadoc lists its breaks.
+For the interfaces above, in `com.soliscode.test.breakable`: `BreakableIterable`, `BreakableCollection`, `BreakableSequencedCollection`, `BreakableList`, `BreakableSet`, `BreakableSequencedSet`, `BreakableSortedSet`, `BreakableNavigableSet`, `BreakableQueue`, `BreakableDeque`, `BreakableBlockingQueue`, `BreakableBlockingDeque`, `BreakableTransferQueue`, `BreakableMap`, `BreakableSortedMap`, `BreakableNavigableMap`, `BreakableConcurrentMap`, `BreakableConcurrentNavigableMap`, `BreakableMapEntry`, `BreakableIterator`, `BreakableListIterator`, `BreakableSpliterator` and its `OfInt`, `OfLong` and `OfDouble` forms, `BreakableComparable`, `BreakableComparator`, `BreakableCollector`, `BreakableCharSequence`, `BreakableCloseable`, `BreakableFuture`, `BreakableExecutorService`, `BreakableLock`, `BreakableReadWriteLock` and `BreakableObject`. Some serve more than one contract: `BreakableSortedMap` breaks `SequencedMapContract`, `BreakableCloseable` breaks `AutoCloseableContract` too, and `BreakableIterator`'s breaks for a changed source break `WeaklyConsistentIteratorContract`. `Serializable` and `Number` have none of their own. Each class's Javadoc lists its breaks.
 
 ## Stability and versioning
 

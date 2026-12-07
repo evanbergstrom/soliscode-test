@@ -25,6 +25,7 @@ import com.soliscode.test.contract.blockingdeque.ThreadSafeBlockingDequeContract
 import com.soliscode.test.contract.blockingqueue.BlockingQueueContract;
 import com.soliscode.test.contract.blockingqueue.ThreadSafeBlockingQueueContract;
 import com.soliscode.test.contract.collection.ThreadSafeCollectionContract;
+import com.soliscode.test.contract.collector.CollectorContract;
 import com.soliscode.test.contract.concurrentmap.ConcurrentMapContract;
 import com.soliscode.test.contract.concurrentmap.ThreadSafeConcurrentMapContract;
 import com.soliscode.test.contract.executorservice.ThreadSafeExecutorServiceContract;
@@ -109,7 +110,8 @@ final class UncheckedReasons {
     /// @return the reason, or `null`
     static String uncheckedReason(final Class<?> contract, final String key) {
         String field = key.substring(key.indexOf('.') + 1);
-        String reason = Stream.of(threadSafetyReason(contract, key), weakConsistencyReason(contract, field),
+        String reason = Stream.of(collectorConcurrencyReason(contract, field), threadSafetyReason(contract, key),
+                        weakConsistencyReason(contract, field),
                         spliteratorReason(contract, field), spliteratorComparatorReason(contract, field),
                         returnValueReason(contract, field), interleavingReason(field), orderReason(contract, field),
                         identityEqualityReason(contract, field))
@@ -117,6 +119,21 @@ final class UncheckedReasons {
                 .findFirst()
                 .orElse(null);
         return CHECKED.equals(reason) ? null : reason;
+    }
+
+    /// The reason for `BreakableCollector.CHARACTERISTICS_REPORT_CONCURRENT`, which only the concurrency test of
+    /// [CollectorContract] sees, or `null` to look further (#47).
+    ///
+    /// @param contract the contract
+    /// @param field the break's field name
+    /// @return the reason, or `null`
+    private static String collectorConcurrencyReason(final Class<?> contract, final String field) {
+        if (contract != CollectorContract.class || !"CHARACTERISTICS_REPORT_CONCURRENT".equals(field)) {
+            return null;
+        }
+        return "only concurrentHoldsWhereReported, a concurrency test, sees it: no single-thread test calls the "
+                + "accumulator from two threads, and a stream reduces an ordered source concurrently only for an "
+                + "UNORDERED collector; ContractCoverageTest.collectorConcurrency checks it";
     }
 
     /// The reason for a break that acts only between distinct, equal instances, in a contract that keeps identity
